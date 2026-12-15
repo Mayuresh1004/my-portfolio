@@ -1,0 +1,39 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import {VolumeX, Menu, X} from "lucide-react";
+import {useRef,useState} from "react";
+import {navigation,site} from "@/config/site";
+import {Tooltip} from "./tooltip";
+
+export function Navbar() {
+  const [open,setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  return <header className="relative flex items-center justify-between">
+    <Link className="brand flex items-center gap-2.5" href="/" onClick={()=>setOpen(false)}>
+      <Image src={site.avatar} alt="" width={40} height={40} loading="eager"/>
+      {site.brand}
+    </Link>
+    <nav aria-label="Main" className="flex items-center" onBlur={e=>{
+      if(!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+    }} onKeyDown={e=>{
+      if(open && e.key==="Escape"){setOpen(false);toggle.current?.focus()}
+    }}>
+      <Tooltip label="MayuFM · Coming soon">
+        <button className="round audio" aria-label="MayuFM · Coming soon" aria-disabled="true"><VolumeX size={19}/></button>
+      </Tooltip>
+      <button ref={toggle} aria-label={open?"Close menu":"Open menu"} className="round toggle"
+        aria-controls="links" aria-expanded={open} onClick={()=>setOpen(!open)}>
+        <Menu/><X/>
+      </button>
+      <div id="links" data-open={open}>
+        {navigation.map(({label,href,available})=>available ?
+          <a className="work" href={href} key={label} onClick={()=>setOpen(false)}>{label}</a> :
+          <Tooltip key={label} label={label+" · Coming soon"}>
+            <button aria-disabled="true" aria-label={label+" · Coming soon"}>{label}<small>Coming soon</small></button>
+          </Tooltip>)}
+      </div>
+    </nav>
+  </header>;
+}
