@@ -1,3 +1,4 @@
+import { SectionSprite } from "../section-sprite";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { orderedProjects } from "@/data/projects";
@@ -10,7 +11,7 @@ export function ProjectsSection() {
     <section className="project-section" aria-labelledby="projects">
       <h2 id="projects" tabIndex={-1}>
         <span className="command" aria-hidden="true"><b>$</b> ls ./projects</span>
-        Selected Projects
+        Selected Projects<SectionSprite placement="projects" />
       </h2>
       <div className="project-grid">
         {featured.map(project => <ProjectCard key={project.slug} project={project} />)}

@@ -9,6 +9,7 @@ import { MapPin } from "lucide-react";
 import {Navbar} from "@/components/navbar";
 import {HeroBanner} from "@/components/hero-banner";
 import {Actions} from "@/components/actions";
+import { SectionSprite } from "@/components/section-sprite";
 import {site} from "@/config/site";
 
 export default function Home() {
@@ -18,8 +19,11 @@ export default function Home() {
       <HeroBanner/>
       <section aria-labelledby="name" className="intro">
         <div className="identity">
-          <div className="prompt" aria-hidden="true">
-            <span>mayuresh@mayulabs</span>:<i>~</i><b>$</b> whoami
+          <div className="identity-prompt">
+            <SectionSprite placement="hero"/>
+            <div className="prompt" aria-hidden="true">
+              <span>mayuresh@mayulabs</span>:<i>~</i><b>$</b> whoami
+            </div>
           </div>
           <h1 id="name">Hey, I&rsquo;m {site.name}<span className="cursor-mark" aria-hidden="true" /></h1>
           <p className="role">{site.role}</p>
@@ -30,8 +34,8 @@ export default function Home() {
         </div>
         <Actions/>
       </section>
-      <AboutSection />
-      <TechStack />
+      <AboutSection mascot={<SectionSprite placement="about" />} />
+      <TechStack mascot={<SectionSprite placement="stack" />} />
       <ProjectsSection />
       <GitHubActivity />
       <ExperienceSection />

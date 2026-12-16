@@ -195,3 +195,10 @@ The likely implementation is Next.js with TypeScript and Tailwind, MDX for writi
 - [ ] Confirm the project order, hero copy, social links and résumé.
 - [ ] Decide on Trainerbook authentication, moderation and optional signatures.
 - [ ] Profile scrolling with rain, companion and audio active together. Simplify effects before adding more.
+
+## Phase 8.1: Section sprites
+
+- Homepage: Lucario above the greeting alongside `$ whoami`; Eevee on the About divider; Rotom beside Tech Stack; Gliscor on the Selected Projects divider; Charizard in Experience’s right-hand heading space; Mew beside Writings. GitHub Activity retains its existing independent theme system.
+- Sleeping Snorlax rests on the footer divider, using both 40×24 frames from the supplied 80×24 sheet. It cycles every 2.6 seconds and stops when offscreen or the document is hidden.
+- Use local artwork from `public/assets/sprites/`. Below-fold GIFs use native lazy loading. Reserve artwork boxes and adjust their relative positions for transparent padding at narrow widths. Never substitute missing originals or show a broken image.
+- Reduced motion selects locally generated first-frame PNGs, stops the sheet and disables tooltip movement. The footer control pauses these decorative section sprites for the session. Pokémon are decorative, open no links, and add no tab stops. Hover labels use the shared tooltip.

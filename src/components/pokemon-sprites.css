@@ -1,0 +1,47 @@
+.pokemon-sprite {
+  width:var(--sprite-width);aspect-ratio:var(--sprite-ratio);display:inline-block;
+  position:relative;vertical-align:middle;flex:none;font-weight:400;letter-spacing:0;
+}
+.pokemon-sprite > .hint,.pokemon-sprite picture,.pokemon-sprite img,.pokemon-sheet {
+  display:block;width:100%;height:100%;
+}
+.pokemon-sprite img,.pokemon-sheet {image-rendering:pixelated}
+.pokemon-sprite img {object-fit:contain}
+.pokemon-sprite .tip {
+  font:11.5px/17px var(--mono),monospace;color:var(--fg);background:#1b1b1f;
+  padding:3px 7px;transition:opacity 150ms ease-out,transform 150ms ease-out,visibility 150ms ease-out;
+}
+.pokemon-sprite .tip[data-open=true] {transition-delay:120ms}
+.pokemon-sprite .tip-prefix {color:var(--secondary)}
+.identity-prompt {display:flex;align-items:end;gap:10px}
+.pokemon-hero {--sprite-width:48px;--sprite-ratio:47/63}
+.about,.project-section h2,#experience h2 {position:relative}
+.pokemon-about,.pokemon-projects,.pokemon-experience,.pokemon-footer {position:absolute}
+.pokemon-about,.pokemon-projects,.pokemon-footer {right:3%;bottom:100%}
+.pokemon-about {--sprite-width:48px;--sprite-ratio:48/47}
+.pokemon-stack {--sprite-width:48px;--sprite-ratio:89/60;margin-left:10px}
+.pokemon-projects {--sprite-width:64px;--sprite-ratio:84/82;translate:0 18%}
+.pokemon-experience {--sprite-width:66px;--sprite-ratio:500/510;right:3%;bottom:20px}
+.pokemon-writings {--sprite-width:54px;--sprite-ratio:77/53;margin-left:10px}
+.pokemon-footer {--sprite-width:80px;--sprite-ratio:40/24;translate:0 20%}
+.pokemon-sheet {background-size:200% 100%;background-repeat:no-repeat}
+.pokemon-sheet[data-playing=true]:not([data-paused]) {animation:snorlax-sleep 2.6s steps(1,end) infinite}
+@keyframes snorlax-sleep {50% {background-position:100% 0}}
+.sprite-motion {min-height:44px;color:var(--secondary);font:11px/1.3 var(--mono),monospace;text-align:left;cursor:pointer}
+.sprite-motion:hover {color:var(--fg)}
+.site-footer:has(.pokemon-footer) {margin-top:26px}
+@media (max-width:639px) {
+  .pokemon-hero {--sprite-width:38px}
+  .pokemon-about {--sprite-width:40px}
+  .pokemon-stack {--sprite-width:41px}
+  .pokemon-projects {--sprite-width:49px}
+  .pokemon-experience {--sprite-width:52px}
+  .pokemon-writings {--sprite-width:46px}
+  .pokemon-footer {--sprite-width:64px;right:0}
+  .site-footer:has(.pokemon-footer) {margin-top:20px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .pokemon-sheet {animation:none!important}
+  .pokemon-sprite .tip {transform:translateX(-50%)}
+  .sprite-motion {display:none}
+}

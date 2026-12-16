@@ -1,3 +1,4 @@
+import { SectionSprite } from "../section-sprite";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Cloud, FileCode2, Network, Server, Terminal } from "lucide-react";
@@ -45,7 +46,7 @@ export function Empty() {
 export function WritingsSection() {
   const latest = writings(true).slice(0,3);
   return <section id="writings" aria-labelledby="writings-title">
-    <h2 id="writings-title"><span className="command" aria-hidden="true"><b>$</b> ls ./writings</span>Writings</h2>
+    <h2 id="writings-title"><span className="command" aria-hidden="true"><b>$</b> ls ./writings</span>Writings<SectionSprite placement="writings" /></h2>
     {latest.length ? latest.map(item=><Row item={item} key={item.slug}/>) : <Empty/>}
     <Link className="all-projects" href="/writings">View all writings <ArrowUpRight aria-hidden="true" size={16}/></Link>
   </section>;

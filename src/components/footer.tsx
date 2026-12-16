@@ -1,21 +1,11 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-import Image from "next/image";
+import { SectionSprite, hasSectionSprites } from "./section-sprite";
+import { SpriteMotionControl } from "./pokemon-sprite";
 import { GitBranch, Mail } from "lucide-react";
 import { site } from "@/config/site";
 import { SocialLinks } from "./social-links";
 import { BackToTop, CopyEmailButton } from "./footer-controls";
 import "./footer.css";
 
-function FooterSprite() {
-  const src = "/sprites/snorlax.png";
-  if (!existsSync(join(process.cwd(), "public", src))) return null;
-  return (
-    <span className="footer-sprite" aria-hidden="true">
-      <Image src={src} alt="" fill unoptimized sizes="76px"/>
-    </span>
-  );
-}
 
 function CommitInfo() {
   const sha = process.env.SITE_BUILD_COMMIT;
@@ -36,7 +26,7 @@ function CommitInfo() {
 export function Footer() {
   return (
     <footer className="site-footer">
-      <FooterSprite/>
+      <SectionSprite placement="footer" />
       <div className="footer-contact">
         <div className="footer-email">
           <a href={"mailto:" + site.email}><Mail size={16} aria-hidden="true"/>{site.email}</a>
@@ -49,6 +39,7 @@ export function Footer() {
         <CommitInfo/>
         <BackToTop/>
       </div>
+      {hasSectionSprites() && <SpriteMotionControl />}
       <span className="command" aria-hidden="true"><b>$</b> exit</span>
     </footer>
   );

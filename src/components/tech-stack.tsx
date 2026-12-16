@@ -9,7 +9,7 @@ const symbols: Partial<Record<string, LucideIcon>> = {
   cicd: Loop, framermotion: Wind,
 };
 
-export function TechStack() {
+export function TechStack({ mascot }: { mascot?: React.ReactNode }) {
   const [active, setActive] = useState<Filter>("All");
   const visible = technologies.filter(
     tech => active === "All" || tech.categories.includes(active)
@@ -17,7 +17,7 @@ export function TechStack() {
 
   return (
     <section className="stack" aria-labelledby="stack">
-      <h2 id="stack"><span className="command" aria-hidden="true"><b>$</b> cat skills.json</span>Tech Stack</h2>
+      <h2 id="stack"><span className="command" aria-hidden="true"><b>$</b> cat skills.json</span>Tech Stack{mascot}</h2>
       <div className="filters" role="group" aria-label="Filter technologies">
         {categories.map(category => (
           <button key={category} type="button" aria-pressed={active === category}

@@ -46,11 +46,11 @@
 .back-top {grid-column:3;justify-self:end;color:var(--secondary)}
 .site-footer .command {margin:0}
 .footer-sprite {position:absolute;bottom:100%;right:3%;width:76px;height:76px;pointer-events:none}
-.site-footer:has(.footer-sprite) {margin-top:16px}
+
 .footer-sprite img {object-fit:contain;object-position:center bottom;image-rendering:pixelated}
 @media (max-width:639px) {
-  .footer-sprite {width:54px;height:54px;right:0}
-  .site-footer:has(.footer-sprite) {margin-top:8px}
+
+
   .footer-contact {align-items:flex-start;flex-direction:column}
   .footer-contact .social-links {margin:0 0 0 -12px}
 }

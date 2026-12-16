@@ -2,8 +2,8 @@
 
 import {useLayoutEffect, useRef, useState} from "react";
 
-export function Tooltip({label, children, feedback=""}: {
-  label:string; children:React.ReactNode; feedback?:string;
+export function Tooltip({label, children, feedback="", prefix}: {
+  label:string; children:React.ReactNode; feedback?:string; prefix?:string;
 }) {
   const tip = useRef<HTMLSpanElement>(null);
   const [trigger,setTrigger] = useState<"hover"|"focus"|null>(null);
@@ -46,6 +46,6 @@ export function Tooltip({label, children, feedback=""}: {
     onPointerLeave={()=>setTrigger(null)}>
     {children}
     <span className="tip" aria-hidden="true" ref={tip} data-open={open}
-      data-immediate={Boolean(feedback) || trigger==="focus"}>{text}</span>
+      data-immediate={Boolean(feedback) || trigger==="focus"}>{!feedback && prefix && <span className="tip-prefix">{prefix}</span>}{text}</span>
   </span>;
 }

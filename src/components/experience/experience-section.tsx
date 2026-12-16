@@ -1,3 +1,4 @@
+import { SectionSprite } from "../section-sprite";
 import type { CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { experiences, type Experience } from "@/data/experience";
@@ -58,7 +59,7 @@ export function ExperienceSection() {
     <section id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">
         <span className="command" aria-hidden="true"><b>$</b> git log --graph</span>
-        Experience
+        Experience<SectionSprite placement="experience" />
       </h2>
       <ol role="list">
         {sorted.map(job => <ExperienceItem key={job.id} job={job} />)}
