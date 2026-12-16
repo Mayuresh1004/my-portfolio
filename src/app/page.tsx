@@ -1,4 +1,5 @@
 import { AboutSection } from "@/components/about-section";
+import { ProjectsSection } from "@/components/projects/projects-section";
 import { TechStack } from "@/components/tech-stack";
 import { MumbaiClock } from "@/components/mumbai-clock";
 import { MapPin } from "lucide-react";
@@ -28,7 +29,7 @@ export default function Home() {
       </section>
       <AboutSection />
       <TechStack />
-      <h2 id="projects" tabIndex={-1}><span className="command" aria-hidden="true"><b>$</b> ls ./projects</span>Selected Projects</h2>
+      <ProjectsSection />
     </main>
   </>;
 }

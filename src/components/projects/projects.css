@@ -1,0 +1,88 @@
+.project-section {padding-bottom:64px}
+.project-section h2 {padding-bottom:22px}
+.project-section .command {
+  display:block; margin-bottom:6px; color:var(--muted);
+  font:12px/18px var(--mono),monospace; letter-spacing:0;
+}
+.project-section .command b {color:var(--accent);font-weight:500}
+.project-grid {
+  --visible:3;
+  position:relative;display:grid;gap:20px;grid-template-columns:minmax(0,1fr);
+}
+.project-card {
+  display:flex;flex-direction:column;min-width:0;
+  border-radius:12px;border:1px solid var(--border);background:#0d0d10;
+  transition:background-color var(--normal),border-color var(--normal),opacity var(--duration-medium);
+}
+.project-card:focus-visible {outline-offset:-3px}
+.project-card:focus-within {border-color:#515159}
+.project-preview {
+  position:relative;aspect-ratio:16/9;overflow:hidden;
+  border-radius:11px 11px 0 0;background:var(--surface);
+  border-bottom:1px solid var(--subtle);
+}
+.project-preview img {object-fit:cover;transition:transform 400ms var(--ease-smooth)}
+.project-placeholder {
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:13px;color:#c4c4cd;
+}
+.project-placeholder code {color:var(--secondary);font:clamp(11px,1.5vw,13px)/1.5 var(--mono),monospace}
+.project-placeholder span {color:var(--accent)}
+.project-body {display:flex;flex:1;flex-direction:column;padding:15px}
+.project-title {display:flex;align-items:center;gap:4px;min-height:28px}
+.project-title h3 {margin-right:auto;font-size:19px;line-height:1.35;font-weight:600;letter-spacing:-.03em}
+.project-title .hint {margin-block:-8px}
+.project-title .hint:last-child {margin-right:-10px}
+.project-title a,.project-toggle {
+  display:flex;align-items:center;justify-content:center;color:var(--secondary);
+  transition:color var(--quick),background-color var(--quick),border-color var(--quick),transform var(--quick);
+}
+.project-title a {width:44px;height:44px;border-radius:8px}
+.project-title svg,.project-toggle svg {transition:transform var(--normal)}
+.project-title a:focus-visible {color:var(--fg)}
+.project-body p {margin:8px 0 18px;color:var(--secondary);font-size:14px;line-height:1.65}
+.project-body ul {margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.project-body li {
+  display:flex;align-items:center;gap:5px;padding:3px 7px;
+  font-size:12px;line-height:17px;color:#cdced4;
+  background:var(--raised);border:1px solid var(--border);border-radius:5px;
+}
+.project-body li svg {width:13px;height:13px;color:#b4b4be}
+@media(min-width:728px) {
+  .project-grid {--visible:4;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 22px}
+  .project-body {padding:18px}
+}
+.project-panel {--reveal:380ms var(--ease-smooth);overflow-anchor:none}
+.project-clip {position:relative}
+[data-ready=true] > .project-clip {height:var(--fold);overflow:clip;transition:height var(--reveal)}
+[data-ready=true][data-expanded=true] > .project-clip {height:var(--full)}
+[data-ready=true] > .project-clip::after {
+  content:"";position:absolute;inset:auto 0 0;height:112px;pointer-events:none;
+  background:linear-gradient(transparent,rgba(9,9,11,.45) 30%,rgba(9,9,11,.9) 70%,var(--bg));
+  transition:opacity var(--duration-medium);
+}
+[data-expanded=true] > .project-clip::after {opacity:0}
+.project-card[inert] {opacity:.72;pointer-events:none}
+.project-toggle {
+  position:relative;gap:8px;min-height:44px;margin:-46px auto 0;padding:0 21px;
+  background:var(--raised);border:1px solid #36363d;border-radius:999px;cursor:pointer;
+  color:var(--fg);font-size:13px;font-weight:500;transition:margin-top var(--reveal),background-color var(--quick),border-color var(--quick),transform var(--quick);
+}
+.project-toggle[hidden] {display:none}
+.project-toggle[aria-expanded=true] {margin-top:24px}
+.project-toggle[aria-expanded=true] svg {transform:rotate(180deg)}
+@media(hover:hover) and (pointer:fine) {
+  .project-card:hover {background:var(--surface);border-color:#414147}
+  .project-title a:hover,.project-toggle:hover {color:var(--fg);background:#232329;border-color:#52525b}
+  @media(prefers-reduced-motion:no-preference) {
+    .project-preview:hover img {transform:scale(1.025)}
+    .project-title a:hover .lucide-external-link {transform:translate(2px,-2px)}
+    .project-toggle[aria-expanded=false]:hover svg {transform:translateY(2px)}
+  }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .project-toggle:active,.project-title a:active {transform:scale(.97)}
+}
+.project-title .tip {
+  left:auto!important;right:0;transform:none;
+}
