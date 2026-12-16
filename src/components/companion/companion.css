@@ -1,0 +1,41 @@
+.pet-slot {display:none}
+@media (any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .pet-slot:not([hidden]) {display:flex;margin-inline:-10px}
+}
+.pet-switch {cursor:pointer;color:var(--accent)}
+.pet-switch[aria-pressed=false] {color:var(--secondary);opacity:.65}
+.pet-switch:hover {background:var(--raised);opacity:1}
+.pet-switch:active {transform:scale(.94)}
+.pet-slot .tip {
+  white-space:pre-line;line-height:18px;max-width:calc(100vw - 24px);width:max-content;
+  top:calc(100% + 5px);bottom:auto;left:-80px;padding:6px 10px
+}
+@media(max-width:639px) {.pet-slot:not([hidden]) {margin:0}}
+.cursor-pet {
+  position:fixed;left:0;top:0;z-index:1;pointer-events:none;user-select:none;
+  width:60px;height:94px;margin:-60px 0 0 -30px;overflow:clip;visibility:hidden;
+}
+.cursor-pet i {
+  position:absolute;left:50%;top:60px;background-repeat:no-repeat;image-rendering:pixelated
+}
+.cursor-pet[data-live][data-action=Sleep]::after {
+  content:"Zzz";position:absolute;right:2px;top:22px;font:10px var(--mono),monospace;
+  color:#d4d4d8;animation:pet-nap 6.5s linear infinite;opacity:0
+}
+@keyframes pet-nap {
+  0%,72% {opacity:0;transform:translateY(7px)}
+  80% {opacity:.8}
+  100% {opacity:0;transform:translateY(-4px)}
+}
+/* Keep native double-click word selection inside the 968px content column.
+   Without explicit gutters Chromium selects the nearest line from empty space. */
+html:has(.cursor-pet)::before,html:has(.cursor-pet)::after {
+  content:"";position:fixed;inset-block:0;width:max(0px,50% - 484px);user-select:none
+}
+html:has(.cursor-pet)::before {left:0}
+html:has(.cursor-pet)::after {right:0}
+.cursor-pet[data-action=Run]::before {
+  content:"";position:absolute;left:50%;top:calc(60px + var(--paw-offset,0px));width:1px;height:1px;
+  transform-origin:0 0;transform:scale(var(--run-scale)) translate(-20px,-28px);
+  box-shadow:var(--paws,none);filter:drop-shadow(0 1px 0 #000)
+}

@@ -1,4 +1,5 @@
 "use client";
+import { Companion } from "./companion/companion";
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -22,6 +23,7 @@ export function Navbar() {
     }} onKeyDown={e=>{
       if(open && e.key==="Escape"){setOpen(false);toggle.current?.focus()}
     }}>
+      <Companion key={pathname} path={pathname}/>
       <Tooltip label="MayuFM · Coming soon">
         <button className="round audio" aria-label="MayuFM · Coming soon" aria-disabled="true"><VolumeX size={19}/></button>
       </Tooltip>

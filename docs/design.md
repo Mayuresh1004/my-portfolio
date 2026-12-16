@@ -112,15 +112,16 @@ Prefer layered SVG with CSS or a short GSAP timeline. Remove the overlay complet
 
 ## 5. Sprites and companion
 
-Place a 32–48px sprite above each major heading. Use consistent pixel density and occasional idle frames. The intended cursor companion is a 24–32px Pikachu sprite. Use original placeholders while final sprite assets are being selected.
+The section sprites follow the Phase 8.1 assignments below. Their pause control and GitHub Activity’s theme selector are independent of the cursor companion.
 
-- Keep the system pointer visible. Offset the companion from it and allow clicks to pass through.
-- Follow movement with a small delay. Settle when the pointer stops and sleep after roughly ten seconds.
-- Try a tiny spark on click and a greeting near another mascot. Drop either if it distracts from links.
-- Hide the follower over forms and on coarse pointers. Disable it for reduced motion and provide a persistent off switch.
-- Stop the animation loop when settled. Keep decorative sprites out of the accessibility tree.
+### Phase 8.2 — Cursor companion
 
-Optional discoveries include waking Snorlax, opening the Trainerbook through Smeargle and finding a hidden badge. A confused Psyduck can accompany the 404 page with a clear **Return home** link.
+- On Home, Projects and Writings, a fine pointer with hover and normal motion enables the companion by default. The Poké Ball beside MayuFM saves only the enabled preference in `mayulabs-companion-enabled`. Articles never mount the controller.
+- The first mouse movement brings the companion into view. It follows a short delayed path, catches up directly over 195px and settles at 44px. Motion resumes past 56px. Quiet periods progress from glances to sitting, occasional snacks and sleep after 25 seconds.
+- Double-click empty space to walk there, sit briefly and sleep at that document position. Double-click empty space again to recall, including during the walk. Recall from outside the viewport starts at the nearest edge. Navigation resets the temporary state.
+- Next config runs `scripts/companion.ts` to validate frame sizes, rows and durations against local PNGs and AnimData.xml under `public/sprites/companion/`. Restart after changing sheets. Walk and Idle load first. Eight optional sheets load on demand. Missing essentials disable the companion. Unavailable special poses fall back to Idle.
+- The renderer uses PMD rows S, SE, E, NE, N, NW, W, SW and 60 ticks per second. The sheet center anchors each frame, with foot adjustments for Sit, Sleep and Wake. Only movement uses requestAnimationFrame. Timers advance stationary frames. Hidden tabs and offscreen sleepers suspend playback. The noninteractive layer sits below navigation.
+- Tune speed, delay, scale, distance thresholds, idle times, direction hysteresis and probabilities in `src/components/companion/motion.ts`. The controller uses viewport coordinates while following and document coordinates during Stay.
 
 ## 6. Projects and writing
 
