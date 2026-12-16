@@ -5,7 +5,7 @@ const backgrounds="html,body,main,section,footer,.intro,.details,.identity,.acti
 function eligible(e:MouseEvent) {
   const target=e.target;
   if (!(target instanceof HTMLElement) || !target.matches(backgrounds) || target.isContentEditable ||
-    target.closest("a,button,nav,header,article,dialog,form,label,pre,code,[role],[tabindex],.hint,.project-card,.filters,#activity,.gh-options") ||
+    target.closest("[data-companion-ignore],a,button,nav,header,article,dialog,form,label,pre,code,[role],[tabindex],.hint,.project-card,.filters,#activity,.gh-options") ||
     !window.getSelection()?.isCollapsed) return false;
   return !Array.from(target.childNodes).some(n=>n.nodeType===3 && n.textContent?.trim());
 }

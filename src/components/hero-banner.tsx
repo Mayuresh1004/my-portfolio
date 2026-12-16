@@ -1,9 +1,26 @@
-import Image from "next/image";
-import {site} from "@/config/site";
+import {getImageProps} from "next/image";
+import {HeroWorkspace} from "./workspace/hero-workspace";
+import {art,scene,sizes,storageKey} from "./workspace/config";
+
+// Start just the preferred responsive image while the client bundle loads.
+// The only interpolated values are static build-time configuration.
+const {props}=getImageProps({src:art(true),alt:"",fill:true,sizes});
+const warm=JSON.stringify(props.srcSet ?? "");
+const preload=`(()=>{
+  let srcset=${warm};
+  try {
+    if (${scene.enabled.lamp} && localStorage.getItem("${storageKey}")==="off")
+      srcset=srcset.replaceAll("lamp-on.png","lamp-off.png");
+  } catch {}
+  const image=new Image();
+  image.fetchPriority="high";
+  image.sizes=${JSON.stringify(sizes)};
+  image.srcset=srcset;
+})()`;
 
 export function HeroBanner() {
-  return <div className="scene relative overflow-hidden rounded-[10px]">
-    <Image src={site.banner} alt={site.alt} fill preload
-      className="object-cover" sizes="(max-width: 639px) 148vw, (max-width: 968px) calc(100vw - 48px), 920px"/>
-  </div>;
+  return <>
+    <script dangerouslySetInnerHTML={{__html:preload}}/>
+    <HeroWorkspace/>
+  </>;
 }

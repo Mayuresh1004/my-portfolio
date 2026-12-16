@@ -203,3 +203,23 @@ The likely implementation is Next.js with TypeScript and Tailwind, MDX for writi
 - Sleeping Snorlax rests on the footer divider, using both 40×24 frames from the supplied 80×24 sheet. It cycles every 2.6 seconds and stops when offscreen or the document is hidden.
 - Use local artwork from `public/assets/sprites/`. Below-fold GIFs use native lazy loading. Reserve artwork boxes and adjust their relative positions for transparent padding at narrow widths. Never substitute missing originals or show a broken image.
 - Reduced motion selects locally generated first-frame PNGs, stops the sheet and disables tooltip movement. The footer control pauses these decorative section sprites for the session. Pokémon are decorative, open no links, and add no tab stops. Hover labels use the shared tooltip.
+
+## Phase 9.1 — Living workspace
+
+The banner uses the paired 2151 × 731 originals in `public/images/workspace/hero-lamp-on.png` and `hero-lamp-off.png`. Next Image serves responsive optimized variants. A small pre-hydration request selects the saved light from `mayulabs-workspace-lamp` (default on). The second image loads at low priority after the first loads or on interaction. Keep `public/assets/illustrations/workspace.webp` for image failures and browsers without JavaScript.
+
+The outer frame retains 2048:695 on desktop and 2:1 below 640px. The inner plane fits the artwork at 45% horizontal positioning. Apply hover scale to this plane as a unit. Its overlays, pointer target and clipped rain share source coordinates. The 380 ms opacity change excludes both monitor faces and the skyline, fading out before the rack. The initial image stays beneath the mask.
+
+In `src/components/workspace/config.ts`, use `scene.enabled` to switch individual effects on or off. The lamp center is (470,352), the mug opening is (512,565), and the LED, caret and pane geometry use the same grid. Update the mask and geometry if replacing the art. Keep the lamp button at least 44px across. The lights are decorative.
+
+The workspace pause button controls only ambient motion. Reduced motion, document visibility and intersection gate the canvas and CSS animations. Rain is confined to the glass with 44 desktop or 20 mobile streaks, targeting 22 fps with DPR capped at 2 or 1.5. Mobile uses one steam path and three LEDs. Data saver and devices reporting 1 GB of memory or less use static lighting. Keep the companion and sprite controls independent.
+
+## Phase 9.2 — Workspace discoveries
+
+The seven controls in `src/components/workspace/hotspots.ts` use the existing 2151 × 731 plane. Each entry specifies its label, hover text, action, source rectangle, local clip shape and enabled flag. Their shared cover-plane bounds are measured on resize only; fully cropped controls leave the DOM and tab order. On narrow screens the books are cropped, and the remaining visible part of the postcard frame is still interactive.
+
+The left display is a normal Projects link. The right display and technical books scroll to the existing GitHub Activity and Tech Stack anchors, preserving the theme and filter. The lamp retains the Phase 9.1 lighting controls. The mug adds a short steam burst and announces the next coffee message. The hat reveals a line of dialogue, with a special fifth discovery. The postcard mounts the existing Mumbai clock only while open.
+
+`WorkspaceObjects` owns one disclosure at a time. It places the shared tooltip bubble or nonmodal panel outside the cropped artwork. Escape, outside interactions, scrolling and resizing dismiss it. Controls use native links or buttons and visible keyboard focus. Motion preferences suppress transitions and steam. The companion ignores controls and disclosures through its existing exclusion selector and the data-companion-ignore attribute.
+
+Session keys are `mayulabs-coffee-count` and `mayulabs-hat-count`, with a `-last` suffix for the most recent line. Local storage records `mayulabs-workspace-discovered` to retire the wide-screen hint. Storage failures fall back to mounted component state. Edit the message arrays, timing, milestone and hint switch in `hotspots.ts`. Future objects can reuse the same geometry and disclosure controller without another render loop or artwork copy.

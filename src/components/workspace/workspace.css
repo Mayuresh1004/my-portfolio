@@ -1,0 +1,47 @@
+/* Both aspect ratios use the same cover plane and 45% horizontal crop anchor. */
+.workspace-plane {
+  position:absolute;left:45%;top:50%;translate:-45% -50%;width:100%;aspect-ratio:2151/731;
+  transition:transform var(--duration-slow) var(--ease-smooth)
+}
+.scene.workspace img,.ambience {pointer-events:none;transform:none}
+.scene.workspace .workspace-light {transition:opacity 380ms ease-out;mask-size:100% 100%}
+.ambience,.ambience svg,.ambience canvas {position:absolute;inset:0;width:100%;height:100%}
+.ambience {visibility:hidden}
+.ambience[data-playing] {visibility:visible}
+.coffee-steam {stroke:#ffe4c3;stroke-width:3.5;fill:none;stroke-linecap:round}
+[data-warm=false] .coffee-steam {stroke:#b5c4da;opacity:.72}
+.coffee-steam path {animation:brew 4.7s ease-in-out infinite;transform-origin:0 0}
+.coffee-steam path+path {animation-duration:5.6s;animation-delay:-2.4s}
+@keyframes brew {
+  0% {opacity:0;transform:scale(.7,.25)}
+  34% {opacity:.19}
+  100% {opacity:0;transform:skewX(-6deg) scale(1.15,1.38)}
+}
+.rack-led {animation:rack-activity linear infinite}
+@keyframes rack-activity {
+  0%,60%,78%,100% {opacity:0}
+  65%,73% {opacity:.8;fill:#1b2025}
+  76% {opacity:.85}
+}
+.terminal-caret {animation:terminal-ready 1.9s steps(1) infinite}
+@keyframes terminal-ready {0% {opacity:.64} 48% {opacity:0}}
+.ambience:not([data-playing]) :is(path,rect,circle) {animation-play-state:paused}
+.workspace-pause {
+  position:absolute;bottom:0;right:0;width:44px;height:44px;display:grid;place-items:center;
+  color:#e0e7ef;opacity:.62;cursor:pointer;transition:opacity var(--normal)
+}
+.workspace-pause:focus-visible {outline-offset:-6px;opacity:1}
+@media (hover:hover) and (pointer:fine) {
+  .workspace-pause {opacity:0}
+  .workspace:hover .workspace-pause {opacity:.76}
+  .workspace .workspace-pause:hover {opacity:1}
+  .workspace:hover .workspace-plane {transform:scale(1.01)}
+}
+@media (max-width:639px) {
+  .workspace-plane {width:auto;height:100%}
+  .rack-led:nth-of-type(n+4),.coffee-steam path+path,.terminal-caret {display:none}
+}
+@media (prefers-reduced-motion:reduce) {
+  .workspace:hover .workspace-plane {transform:none}
+  .workspace-pause,.ambience {display:none}
+}

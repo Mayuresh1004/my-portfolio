@@ -1,0 +1,64 @@
+.workspace-shell {position:relative}
+.desk-objects,.sip-steam {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.desk-object {
+  display:block;position:absolute;translate:-50% -50%;clip-path:var(--shape);
+  cursor:pointer;pointer-events:auto;transition:background-color 175ms ease-out;
+}
+.desk-object:focus-visible {
+  outline:none;background-color:#ffdb6230;
+  box-shadow:inset 0 0 0 3px var(--accent);
+}
+.desk-object:focus-visible::after {
+  content:"";position:absolute;inset:25%;border:2px solid var(--accent);border-radius:3px
+}
+@media (hover:hover) and (pointer:fine) {
+  .desk-object:hover {background-color:rgb(255 235 188 / 8%)}
+  .desk-projects-target:hover,.desk-activity-target:hover {background-color:rgb(206 243 255 / 8%)}
+}
+#stack,#github-activity {scroll-margin-top:24px}
+.desk-lamp-target {min-width:36px;min-height:36px}
+@media(max-width:639px){
+  .desk-lamp-target {min-width:27px;min-height:27px}
+}
+.desk-panel {
+  position:fixed;z-index:4;width:max-content;max-width:min(284px,calc(100vw - 24px));box-sizing:border-box;
+  color:var(--fg);font:12px/1.6 var(--mono),monospace;
+  animation:desk-reveal 160ms ease-out backwards;
+}
+.desk-panel:not(.desk-tip),.desk-panel .tip {
+  background:#19191d;border:1px solid #39393e;border-radius:8px;box-shadow:0 3px 9px #0003
+}
+.desk-panel:not(.desk-tip) {padding:11px 14px}
+.desk-tip {pointer-events:auto}
+.desk-coffee {pointer-events:none}
+.desk-tip .tip[data-open=true] {
+  display:block;position:static;transform:none;transition:none;opacity:1;visibility:visible;
+  font:11.5px/17px var(--mono),monospace;padding:5px 9px;border-radius:6px
+}
+.desk-hat::before {content:"> ";color:var(--accent)}
+.desk-panel.desk-photo {border-color:#564331;background:#211d19;color:#e0d8d0}
+.desk-photo strong {display:flex;align-items:center;gap:6px;color:#ffe4ae;margin-bottom:4px}
+.desk-photo time {display:block;color:#f4cb8c;margin-top:8px;padding-top:6px;border-top:1px dotted #5b4935}
+.desk-panel.desk-coffee {color:#ffd465;padding:5px 10px;animation:sip var(--sip-duration) ease-out both}
+.workspace-plane .sip-steam path {animation:brew 1.25s ease-out both;stroke-width:5}
+@keyframes sip {
+  0% {opacity:0;transform:translateY(4px)}
+  10%,75% {opacity:1}
+  100% {opacity:0;transform:translateY(-8px)}
+}
+@keyframes desk-reveal {from {opacity:0;transform:translateY(3px)}}
+.desk-hint {display:none}
+@media(min-width:1340px){
+  .desk-hint {
+    display:block;position:absolute;top:24%;left:calc(100% + 18px);width:150px;
+    transform:rotate(-6deg);pointer-events:none;user-select:none;
+    color:var(--secondary);font:italic 15px/1.35 "Segoe Print","Bradley Hand",cursive;
+    opacity:0;transition:opacity 340ms ease-out
+  }
+  .desk-hint svg {width:90px;margin:2px 0 0 -10px}
+  .workspace-shell:has([data-discover=true]) .desk-hint {opacity:.8}
+}
+@media(prefers-reduced-motion:reduce){
+  .sip-steam {display:none}
+  .desk-panel,.desk-object,.desk-hint {transition:none;animation:none}
+}

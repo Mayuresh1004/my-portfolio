@@ -1,6 +1,10 @@
 "use client";
 
-import {useLayoutEffect, useRef, useState} from "react";
+import {useLayoutEffect, useRef, useState, type ComponentPropsWithRef} from "react";
+
+export function TooltipBubble(props:ComponentPropsWithRef<"span">) {
+  return <span aria-hidden="true" {...props} className={("tip "+(props.className??"")).trim()}/>;
+}
 
 export function Tooltip({label, children, feedback="", prefix}: {
   label:string; children:React.ReactNode; feedback?:string; prefix?:string;
@@ -45,7 +49,7 @@ export function Tooltip({label, children, feedback="", prefix}: {
     }}
     onPointerLeave={()=>setTrigger(null)}>
     {children}
-    <span className="tip" aria-hidden="true" ref={tip} data-open={open}
-      data-immediate={Boolean(feedback) || trigger==="focus"}>{!feedback && prefix && <span className="tip-prefix">{prefix}</span>}{text}</span>
+    <TooltipBubble ref={tip} data-open={open}
+      data-immediate={Boolean(feedback) || trigger==="focus"}>{!feedback && prefix && <span className="tip-prefix">{prefix}</span>}{text}</TooltipBubble>
   </span>;
 }
