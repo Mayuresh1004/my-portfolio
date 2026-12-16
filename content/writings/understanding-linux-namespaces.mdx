@@ -1,0 +1,43 @@
+---
+title: Understanding Linux Namespaces
+description: How two processes can see different views of the same machine.
+publishedAt: "2026-12-08"
+category: Linux
+tags: [Linux, Containers]
+draft: true
+---
+
+A process asks for its hostname. Another process on the same computer asks the same question and gets a different answer. A UTS namespace makes that possible.
+
+## A process has a point of view
+
+Linux groups different kinds of system resources into separate namespaces. Two processes may share one namespace while belonging to different namespaces of another type.
+
+| Namespace | What can differ |
+| --- | --- |
+| UTS | Hostname and domain name |
+| PID | Visible process IDs |
+| Mount | Mount points |
+| Network | Network devices and routes |
+
+### Reading a namespace reference
+
+On Linux, the directory `/proc/self/ns` exposes references to the calling process's namespaces.
+
+```bash filename="inspect.sh"
+for kind in uts pid mnt net; do
+  readlink "/proc/self/ns/$kind"
+done
+```
+
+## Comparing two processes
+
+Compare the same namespace type for two processes. Matching references indicate that the two processes share that namespace at the time of observation.
+
+<Callout type="warning">
+  A different hostname alone does not establish that all resources are isolated.
+</Callout>
+
+## A question to explore
+
+If two processes share a network namespace but have different mount namespaces, which parts of their environment would you expect to match?

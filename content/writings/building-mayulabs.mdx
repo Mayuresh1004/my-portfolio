@@ -1,0 +1,78 @@
+---
+title: What Happens When You Visit MayuLabs?
+description: Follow a request from the address bar to the first pixels on the screen.
+category: Networking
+publishedAt: "2026-12-16"
+tags: [DNS, HTTP, Browser]
+draft: true
+cover: /assets/writings/building-mayulabs/cover.webp
+coverAlt: A desk overlooking Mumbai at night
+---
+
+Type a domain into your browser and press Enter. How many machines need to do something before the page appears? The answer depends on what your browser already knows.
+
+<Callout type="note">
+  This draft follows an example request. Replace it with an observed trace before publishing.
+</Callout>
+
+## Finding the destination
+
+The browser needs an address for the hostname. A cached result may already be available. Otherwise, a resolver can look up the address on its behalf.
+
+### A name and an address
+
+Try looking up the reserved example domain from a terminal. An A record describes an IPv4 address. An AAAA record describes an IPv6 address.
+
+```bash
+dig +short example.com A
+dig +short example.com AAAA
+```
+
+A result tells you where a connection might go. It cannot tell you which machines behind that endpoint will generate the response.
+
+## Reading the request
+
+A simplified HTTP/1.1 request for an article might look like this. Notice the distinction between the path and the hostname.
+
+```http
+GET /writings HTTP/1.1
+Host: example.com
+Accept: text/html
+```
+
+### Inspecting headers
+
+Open the Network panel in your browser and select the document. Compare the request headers with the response headers.
+
+| Header | Question |
+| --- | --- |
+| Host | Which site is being requested? |
+| Content-Type | How should the response body be interpreted? |
+| Cache-Control | Under which conditions can the response be reused? |
+
+> The document is only the beginning. Fonts, stylesheets and images can each have their own request history.
+
+## From bytes to pixels
+
+1. Parse the document into a tree of elements.
+2. Combine the relevant style rules.
+3. Work out sizes and positions.
+4. Paint the visible result.
+
+The steps overlap as more bytes arrive. A browser can start fetching resources while it is still parsing the document.
+
+### A small experiment
+
+- Open the same page twice with the Network panel visible.
+- Compare the amount transferred for the main document and one image.
+- Try again with the browser cache disabled.
+
+<Callout type="tip">
+  Use the timing view to distinguish waiting for a response from downloading its body.
+</Callout>
+
+## What to measure next
+
+Repeat the experiment with a slow connection preset. Which resource changes the moment you can first read the title? Which one changes the moment you can interact with the page?
+
+Return to [all writings](/writings).

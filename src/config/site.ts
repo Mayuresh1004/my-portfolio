@@ -11,11 +11,17 @@ export const site = {
   alt: "A warmly lit developer workspace overlooking Mumbai’s Sea Link on a rainy evening.",
   projects: "#projects",
   resume: "",
-  socials: { GitHub: "", LinkedIn: "", X: "" },
+  email: "devopmayu18@gmail.com",
+  repository: "https://github.com/Mayuresh1004/my-portfolio",
+  socials: {
+    GitHub: "https://github.com/Mayuresh1004",
+    LinkedIn: "https://www.linkedin.com/in/mayuresh-mhatre-a698b5291/",
+    X: "https://x.com/Coder_Mayu18",
+  },
 };
 
 export const navigation = [
   { label: "Work", href: "/projects", available: true },
-  { label: "Journal", href: "/journal", available: false },
+  { label: "Writings", href: "/writings", available: true },
   { label: "Trainerbook", href: "/trainerbook", available: false },
 ];

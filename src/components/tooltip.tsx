@@ -1,32 +1,51 @@
 "use client";
 
-import {useRef} from "react";
+import {useLayoutEffect, useRef, useState} from "react";
 
-export function Tooltip({label, children}: {label:string; children:React.ReactNode}) {
+export function Tooltip({label, children, feedback=""}: {
+  label:string; children:React.ReactNode; feedback?:string;
+}) {
   const tip = useRef<HTMLSpanElement>(null);
+  const [trigger,setTrigger] = useState<"hover"|"focus"|null>(null);
+  const [dismissed,setDismissed] = useState(false);
+  const open = !dismissed && Boolean(trigger || feedback);
+  const text = feedback || label;
 
-  function show() {
+  useLayoutEffect(()=>{
     const node = tip.current;
-    if (!node) return;
-    const box = node.parentElement!.getBoundingClientRect();
-    const half = node.offsetWidth / 2 + 8;
-    const center = Math.max(half, Math.min(innerWidth-half, box.left+box.width/2));
-    node.style.left = (center-box.left)+"px";
-    node.dataset.below = String(box.top < 44);
-    node.dataset.open = "true";
-    document.addEventListener("keydown", dismiss);
-  }
-  function hide() {
-    if (tip.current) tip.current.dataset.open = "false";
-    document.removeEventListener("keydown", dismiss);
-  }
-  function dismiss(e:KeyboardEvent) {
-    if (e.key === "Escape") hide();
-  }
-  return <span className="hint" onFocus={show} onBlur={hide}
-    onPointerEnter={e=>{if(e.pointerType==="mouse") show()}}
-    onPointerLeave={hide}>
+    if (!open || !node) return;
+    function position() {
+      if (!node) return;
+      const box = node.parentElement!.getBoundingClientRect();
+      const half = node.offsetWidth / 2 + 8;
+      const center = Math.max(half,Math.min(document.documentElement.clientWidth-half,box.left+box.width/2));
+      node.style.left = (center-box.left)+"px";
+      node.dataset.below = String(box.top < node.offsetHeight + 12);
+    }
+    function dismiss(e:KeyboardEvent) {
+      if (e.key==="Escape") setDismissed(true);
+    }
+    position();
+    document.addEventListener("keydown",dismiss);
+    window.addEventListener("resize",position);
+    return ()=>{
+      document.removeEventListener("keydown",dismiss);
+      window.removeEventListener("resize",position);
+    };
+  },[open,text]);
+
+  return <span className="hint" onFocus={e=>{
+    if(e.target.matches(":focus-visible")) {setTrigger("focus");setDismissed(false);}
+  }} onBlur={()=>setTrigger(null)}
+    onPointerDown={()=>setDismissed(false)}
+    onPointerEnter={e=>{
+      if(e.pointerType==="mouse" && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+        setTrigger("hover");setDismissed(false);
+      }
+    }}
+    onPointerLeave={()=>setTrigger(null)}>
     {children}
-    <span className="tip" aria-hidden="true" ref={tip}>{label}</span>
+    <span className="tip" aria-hidden="true" ref={tip} data-open={open}
+      data-immediate={Boolean(feedback) || trigger==="focus"}>{text}</span>
   </span>;
 }

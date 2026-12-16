@@ -1,3 +1,4 @@
+import { Footer } from "@/components/footer";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import {site} from "@/config/site";
@@ -11,7 +12,7 @@ const images = [{url: site.banner, alt: site.alt}];
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.domain), title, description,
-  alternates: {canonical: "/"},
+  alternates: {canonical: "/", types: {"application/rss+xml": "/rss.xml"}},
   openGraph: {type:"website", siteName:site.brand, url:"/", title, description, images},
   twitter: {card:"summary_large_image", title, description, images},
 };
@@ -19,6 +20,9 @@ export const viewport: Viewport = {themeColor:"#09090B"};
 
 export default function Layout({children}: {children: React.ReactNode}) {
   return <html lang="en" className={sans.variable + " " + mono.variable}>
-    <body className="mx-auto max-w-[968px] px-4 sm:px-6">{children}</body>
+    <body id="top" className="mx-auto max-w-[968px] px-4 sm:px-6">
+      {children}
+      <Footer />
+    </body>
   </html>;
 }

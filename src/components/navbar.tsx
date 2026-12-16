@@ -31,7 +31,7 @@ export function Navbar() {
       </button>
       <div id="links" data-open={open}>
         {navigation.map(({label,href,available})=>available ?
-          <Link aria-current={pathname === href ? "page" : undefined} className="work" href={href} key={label} onClick={()=>setOpen(false)}>{label}</Link> :
+          <Link aria-current={pathname === href ? "page" : pathname.startsWith(href + "/") ? "location" : undefined} className="work" href={href} key={label} onClick={()=>setOpen(false)}>{label}</Link> :
           <Tooltip key={label} label={label+" · Coming soon"}>
             <button aria-disabled="true" aria-label={label+" · Coming soon"}>{label}<small>Coming soon</small></button>
           </Tooltip>)}

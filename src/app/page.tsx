@@ -1,3 +1,5 @@
+import { WritingsSection } from "@/components/writings/list";
+import { ExperienceSection } from "@/components/experience/experience-section";
 import { GitHubActivity } from "@/components/github/github-activity";
 import { AboutSection } from "@/components/about-section";
 import { ProjectsSection } from "@/components/projects/projects-section";
@@ -32,6 +34,8 @@ export default function Home() {
       <TechStack />
       <ProjectsSection />
       <GitHubActivity />
+      <ExperienceSection />
+      <WritingsSection />
     </main>
   </>;
 }

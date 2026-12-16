@@ -1,8 +1,8 @@
 #github-activity {border-top:1px dashed var(--border);padding:32px 0 48px;scroll-margin-top:16px;--gh-font:11px/1 var(--mono),monospace}
-#github-activity h2 {display:flex;gap:9px;align-items:center;padding:0;border:0;min-height:40px}
+#github-activity h2 {display:flex;gap:9px;align-items:center;padding:0;border:0;min-height:50px}
 .gh-head,.gh-controls,.gh-options,.gh-year,.gh-legend,.gh-stats {display:flex;align-items:center}
 .gh-head {justify-content:space-between;margin-bottom:21px}
-.gh-buddy {width:36px;height:36px;image-rendering:pixelated}
+.gh-buddy {width:50px;height:50px;object-fit:contain;image-rendering:pixelated}
 .gh-controls {color:var(--secondary)}
 .gh-controls button,.gh-controls a {display:grid;place-items:center;position:relative;width:34px;height:40px;cursor:pointer}
 .gh-controls a {margin-right:-7px;transition:color var(--quick)}
@@ -52,7 +52,8 @@
   .gh-head {align-items:flex-start;flex-direction:column;gap:7px;margin-bottom:17px}
   .gh-controls {width:100%}
   .gh-options {margin-right:auto}
-  .gh-buddy {width:30px;height:30px}
+  #github-activity h2 {min-height:42px}
+  .gh-buddy {width:42px;height:42px}
   .gh-stats {display:grid;grid-template-columns:1fr 1fr;row-gap:15px}
   .gh-stats li:nth-child(odd) {margin:0;padding:0;border:0}
   .gh-stats li:nth-child(even) {margin:0;padding-left:12px}

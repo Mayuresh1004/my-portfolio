@@ -47,7 +47,7 @@ Use a single illustrated base with subtle overlays. Restrict rain to the window.
 > Backend Developer & DevOps Enthusiast  
 > I build web apps and write about what happens after deployment.
 
-Place a small section sprite above the name. Follow the introduction with **View projects**, **Résumé**, GitHub and LinkedIn. Leave space on the right for the cursor companion. Mumbai and local time can appear as compact metadata if the layout feels balanced.
+Place a small section sprite above the name. Follow the introduction with **View projects**, **Résumé**, and unboxed GitHub, LinkedIn, X and copy-email controls. Leave space on the right for the cursor companion. Mumbai and local time can appear as compact metadata if the layout feels balanced.
 
 ### Content order
 
@@ -62,10 +62,15 @@ Keep projects close to the introduction. This draft moves them ahead of the long
 | Achievements | Verified milestones with small badge artwork | Charizard |
 | Journal | Recent technical articles with dates and reading time | Alakazam |
 | Trainerbook | A few recent trainer cards and a link to join | Smeargle |
-| Contact | Email and social links | Pelipper |
-| Footer | Back to top, audio status and motion preferences | Snorlax |
+| Footer | Email, social links, copyright, optional commit, Back to top and `$ exit` | Snorlax |
 
 Keep labels familiar. Use a small Pokédex number such as #001 as a secondary detail on project cards. Avoid skill percentages and decorative uptime figures.
+
+### Contact and footer
+
+Writings flows directly into the global footer. The hero and footer share monochrome social icons with 44px targets, short monospace tooltips and subtle platform colours on hover. The hero mail icon copies the address. In the footer the address opens a mail client and its separate copy button gives the same two-second feedback. Keyboard focus reveals hints, Escape dismisses them and touch activates controls immediately.
+
+The footer keeps contact details above the copyright row and the left-aligned `$ exit` sign-off. Show a linked revision only when build metadata is available. The optional static `public/sprites/snorlax.png` rests on the right end of the dashed divider. Omit the sprite when absent. On narrow screens stack the contact rows, keeping copyright and Back to top together. Respect reduced motion throughout.
 
 ## 3. Visual system
 

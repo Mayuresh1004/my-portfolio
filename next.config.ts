@@ -1,4 +1,32 @@
 import type { NextConfig } from "next";
-const config: NextConfig = {devIndicators: false, experimental: {cpus: 2}};
+import { execFileSync } from "node:child_process";
+
+function buildCommit() {
+  const valid = (value?: string) => value && /^(?:[a-f0-9]{7,12}|[a-f0-9]{40})$/i.test(value);
+  const revision = [
+    process.env.VERCEL_GIT_COMMIT_SHA, process.env.CF_PAGES_COMMIT_SHA,
+    process.env.COMMIT_REF, process.env.GITHUB_SHA, process.env.CI_COMMIT_SHA,
+    process.env.RENDER_GIT_COMMIT, process.env.GIT_COMMIT,
+  ].find(valid);
+  if (revision) return revision;
+  try {
+    const sha = execFileSync("git", ["rev-parse", "--verify", "HEAD"], {
+      encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 1500,
+    }).trim();
+    return valid(sha) ? sha : "";
+  } catch {
+    return "";
+  }
+}
+
+const config: NextConfig = {
+  devIndicators: false,
+  experimental: {cpus: 2},
+  // Keep the dynamic homepage in sync with the static archive until the next build.
+  env: {
+    WRITINGS_BUILD_DATE: new Date().toISOString().slice(0, 10),
+    SITE_BUILD_COMMIT: buildCommit(),
+  },
+};
 export default config;
 

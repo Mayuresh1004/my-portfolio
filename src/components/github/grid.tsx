@@ -13,14 +13,17 @@ function details(start:string,i:number,count:number) {
 }
 
 const Cells = memo(function Cells({data,offset}:{data:Calendar;offset:number}) {
-  let lastLabel = -3;
+  // Keep the first full month aligned even when the leading month is short.
+  const start = new Date(data.start);
+  const nextMonth = new Date(data.start);
+  nextMonth.setUTCMonth(start.getUTCMonth()+1, 1);
+  const leadingWeeks = Math.floor((offset + (nextMonth.getTime()-start.getTime()) / 86400000) / 7);
   const labels: React.ReactNode[] = [];
   const cells = data.days.map(([count,level],i)=>{
     const {label,date,month,first} = details(data.start,i,count);
     const col = Math.floor((offset+i)/7);
-    if ((first || (!i && new Date(data.start).getUTCDate()<20)) && col-lastLabel>=2 && col<52) {
+    if ((first || (i === 0 && leadingWeeks >= 3)) && col < 52) {
       labels.push(<span key={col} style={{gridColumn:col+1,gridRow:1}}>{months[month]}</span>);
-      lastLabel = col;
     }
     return <button type="button" key={i} data-day={i} tabIndex={i===data.days.length-1?0:-1}
       aria-label={label+", "+date} style={{gridColumn:col+1,gridRow:2+(offset+i)%7,backgroundColor:"var(--l"+level+")"}}/>;

@@ -1,0 +1,64 @@
+#experience {padding-bottom:48px;scroll-margin-top:16px}
+#experience h2 {padding-bottom:22px}
+.job {position:relative;padding-left:30px;color:var(--secondary);font-size:14px}
+.job:not(:last-child) {padding-bottom:32px}
+/* Each segment ends at the next node centre, including the entry spacing. */
+.job::before {
+  content:"";position:absolute;left:6px;top:13.5px;bottom:-13.5px;width:1px;
+  color:#3f3f46;background:currentColor;transition:color var(--normal);pointer-events:none
+}
+.job:last-child::before {
+  bottom:-16px;
+  background:linear-gradient(to bottom,currentColor calc(100% - 36px),transparent)
+}
+.job::after {
+  content:"";position:absolute;left:1px;top:8px;width:11px;height:11px;
+  border:1px solid var(--muted);border-radius:50%;background:var(--bg);
+  box-shadow:inset 0 0 0 2px var(--bg);
+  transition:border-color var(--normal),background-color var(--normal)
+}
+.job[data-current="true"]::after {
+  border-color:var(--accent);background-color:var(--accent)
+}
+.job-heading {display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 16px}
+.job-heading h3 {font-size:18px;line-height:27px;letter-spacing:-.025em;font-weight:600;color:var(--fg)}
+.job-dates {grid-area:1/2;color:var(--muted);font:12px/20px var(--mono),monospace;font-variant-numeric:tabular-nums}
+.job-company {grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 9px;line-height:22px}
+.job-company > :first-child {font-weight:500;color:#d4d4d8;transition:color var(--normal)}
+.job-location::before {content:"·";margin-right:9px;color:var(--muted)}
+.job-company a {display:inline-flex;align-items:center;gap:3px;text-decoration:underline transparent;text-underline-offset:4px}
+.job-company a:first-child {transition:color var(--normal),text-decoration-color var(--normal)}
+.job-company svg {transition:transform var(--normal)}
+.job-tasks {margin:14px 0 16px;line-height:1.7;list-style:disc;padding-left:17px;text-wrap:pretty}
+.job-tasks li {padding-left:3px}
+.job-tasks li+li {margin-top:6px}
+.job-tasks li::marker {color:var(--muted);font-size:11px}
+.job-tools {display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
+.job-tools li {display:flex;align-items:center;gap:6px;transition:color var(--normal)}
+.job-tools svg {transition:color var(--normal),transform var(--normal)}
+.job:focus-within::after {border-color:var(--accent)}
+.job-company a:focus-visible {text-decoration-color:currentColor}
+@media (hover:hover) {
+  .job:hover::before {color:#595960}
+  .job:hover::after {border-color:var(--accent);background-color:var(--accent)}
+  .job:hover .job-company > :first-child,.job-tools li:hover {color:var(--fg)}
+  .job-tools li:hover svg {color:var(--brand);transform:translateY(-1px)}
+  .job-company a:hover {text-decoration-color:currentColor}
+  .job-company a:hover svg {transform:translate(2px,-2px)}
+}
+@media (max-width:639px) {
+  .job {padding-left:23px}
+  .job-heading {grid-template-columns:1fr}
+  .job-heading h3 {font-size:17px}
+  .job-dates {grid-area:auto}
+  .job-tools {column-gap:16px}
+  .job-location {font-size:13px}
+}
+@media (max-width:365px) {
+  .job-location {flex-basis:100%}
+  .job-location::before {content:none}
+}
+@media (prefers-reduced-motion:reduce) {
+  .job *,.job::before,.job::after {transition:none}
+  .job-tools li:hover svg,.job-company a:hover svg {transform:none}
+}

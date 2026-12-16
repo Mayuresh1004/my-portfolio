@@ -63,7 +63,7 @@ h1 {font-size:48px;font-weight:650;letter-spacing:-.055em;line-height:1.14;margi
 .btn svg {transition:transform var(--normal)}
 .primary {background:var(--fg);color:var(--bg)}
 .secondary {border:1px solid #37373e;color:#e7e7ea}
-.social {margin-left:6px}
+.actions .social-links {margin-left:6px}
 h2 {padding:32px 0 96px;border-top:1px dashed var(--border);font-size:23px;font-weight:600;letter-spacing:-.035em}
 @keyframes fade {from{opacity:.45}}
 @keyframes enter {from{opacity:.4;transform:translateY(6px)}}
@@ -73,15 +73,14 @@ h2 {padding:32px 0 96px;border-top:1px dashed var(--border);font-size:23px;font-
   .brand:hover img {transform:rotate(-6deg) scale(1.06);border-color:var(--fg)}
   .work:hover::after {transform:none}
   .round:hover {background:var(--raised);color:var(--fg)}
-  .social .round:hover {transform:translateY(-2px)}
   .primary:hover {background:#dedee2}
   .primary:hover svg {transform:translate(2px,-2px)}
-  a.secondary:hover {border-color:var(--muted);background:var(--surface)}
-  a.secondary:hover svg {transform:translateY(2px)}
+  .actions .secondary:hover {border-color:var(--muted);background:var(--surface)}
+  .actions .secondary:hover svg {transform:translateY(2px)}
   .scene:hover img {transform:scale(1.01)}
 }
-header .brand:active img,.social .round:active {transform:scale(.94)}
-a.btn:active {transform:scale(.98)}
+header .brand:active img {transform:scale(.94)}
+.actions .btn:active {transform:scale(.98)}
 @media(max-width:639px) {
   header {height:64px;margin:2px 0 8px}
   .brand {font-size:17px}
@@ -109,12 +108,12 @@ a.btn:active {transform:scale(.98)}
   .details {margin-top:10px}
   .actions {gap:10px;margin-top:20px}
   .btn {padding:0 14px;gap:8px}
-  .social {margin-left:-10px;flex-basis:100%}
+  .actions .social-links {margin-left:-10px;flex-basis:100%}
   h2 {padding-top:24px;font-size:21px}
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::after {animation:none!important;transition:none!important}
-  .brand img,.btn,.btn svg,.social .round,.scene img,.toggle svg {transform:none!important}
+  .brand img,.btn,.btn svg,.scene img,.toggle svg {transform:none!important}
   .tip {transform:translateX(-50%)}
 }
 

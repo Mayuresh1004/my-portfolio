@@ -1,0 +1,54 @@
+---
+title: My First Deployment on AWS EC2
+description: A small Node.js service and the path between a reverse proxy and its upstream.
+category: DevOps
+publishedAt: "2026-12-12"
+tags: [AWS, EC2, Nginx]
+draft: true
+---
+<Callout type="important">
+  Draft outline. Add the deployment context, decisions and verified observations before publishing.
+</Callout>
+
+## Start with one response
+
+A local example makes the application boundary easy to see. The program below accepts requests on the loopback interface and returns a short text response.
+
+```javascript filename="server.mjs" numbered {3-6}
+import { createServer } from "node:http";
+
+const server = createServer((request, response) => {
+  response.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
+  response.end("Hello from the application");
+});
+
+server.listen(8080, "127.0.0.1", () => {
+  console.log("Server listening on port 8080");
+});
+```
+
+<TerminalOutput>
+Server listening on port 8080
+</TerminalOutput>
+
+Stop the example with <kbd>Ctrl</kbd> + <kbd>C</kbd>.
+
+## Follow the request
+
+A reverse proxy can accept a request and forward it to a local process. There are two distinct connections to reason about.
+
+- The browser connects to the public endpoint.
+- The proxy sends a request to the application.
+- The application returns a response to the proxy.
+
+<Figure src="/assets/writings/deploying-on-aws/flow.svg" alt="Browser → reverse proxy → local application" caption="A simplified request path for the example."/>
+
+### Questions for the deployment notes
+
+Which component terminates TLS? Which process owns the application port? Where can a developer read the application logs?
+
+## Before publishing
+
+- [ ] Add a sanitized diagram of the actual deployment.
+- [ ] Describe one issue and the observation that explained it.
+- [ ] Check every example against the final configuration.
