@@ -34,8 +34,3 @@ html:has(.cursor-pet)::before,html:has(.cursor-pet)::after {
 }
 html:has(.cursor-pet)::before {left:0}
 html:has(.cursor-pet)::after {right:0}
-.cursor-pet[data-action=Run]::before {
-  content:"";position:absolute;left:50%;top:calc(60px + var(--paw-offset,0px));width:1px;height:1px;
-  transform-origin:0 0;transform:scale(var(--run-scale)) translate(-20px,-28px);
-  box-shadow:var(--paws,none);filter:drop-shadow(0 1px 0 #000)
-}

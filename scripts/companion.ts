@@ -9,6 +9,15 @@ export function companionManifest() {
   const root = "public/"+dir+"/";
   const xml = readFileSync(root+"AnimData.xml","utf8");
   const result:Record<string,unknown> = {};
+  const run = "public/assets/sprites/pikachu.gif";
+  if (existsSync(run)) {
+    try {
+      const {type,width,height}=imageSize(readFileSync(run));
+      if (type==="gif" && width && height) {
+        result.Run={src:"/assets/sprites/pikachu.gif",w:width,h:height,rows:1,ticks:[1]};
+      }
+    } catch { console.warn("Skipping invalid running GIF"); }
+  }
   for (const [block] of xml.matchAll(/<Anim>[^]*?<\/Anim>/g)) {
     const field = (key:string) => block.match(new RegExp("<"+key+">([^<]+)</"+key+">"))?.[1].trim();
     const name = field("Name");
