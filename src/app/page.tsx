@@ -1,6 +1,5 @@
 import { AboutSection } from "@/components/about-section";
 import { TechStack } from "@/components/tech-stack";
-import Image from "next/image";
 import { MumbaiClock } from "@/components/mumbai-clock";
 import { MapPin } from "lucide-react";
 import {Navbar} from "@/components/navbar";
@@ -15,8 +14,10 @@ export default function Home() {
       <HeroBanner/>
       <section aria-labelledby="name" className="intro">
         <div className="identity">
-          <Image src={site.mascot} alt="" width={36} height={33} unoptimized />
-          <h1 id="name">{site.name}</h1>
+          <div className="prompt" aria-hidden="true">
+            <span>mayuresh@mayulabs</span>:<i>~</i><b>$</b> whoami
+          </div>
+          <h1 id="name">Hey, I&rsquo;m {site.name}<span className="cursor-mark" aria-hidden="true" /></h1>
           <p className="role">{site.role}</p>
         </div>
         <div className="details">
@@ -27,7 +28,7 @@ export default function Home() {
       </section>
       <AboutSection />
       <TechStack />
-      <h2 id="projects" tabIndex={-1}>Selected Projects</h2>
+      <h2 id="projects" tabIndex={-1}><span className="command" aria-hidden="true"><b>$</b> ls ./projects</span>Selected Projects</h2>
     </main>
   </>;
 }

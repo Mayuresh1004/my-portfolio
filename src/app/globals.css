@@ -43,9 +43,16 @@ body:has(#projects:target) .work::after,.work:focus-visible::after {transform:no
 .hint:focus-within .tip {transition-delay:0ms}
 .scene {aspect-ratio:2048/695;background:var(--surface)}
 .scene img {transition:transform var(--duration-slow) var(--ease-smooth)}
-.intro {padding:32px 0 52px}
+.intro {padding:30px 0 38px;border-bottom:1px dashed var(--border)}
+.about {padding-top:36px}
+.prompt {font:14px/20px var(--mono),monospace;color:#ddd}
+.prompt span {color:#9ac8ae}
+.prompt i {color:#8dbfd5;font-style:normal}
+.command {display:block;margin-bottom:6px;font:12px/18px var(--mono),monospace;letter-spacing:0;color:var(--muted)}
+.prompt b,.command b {color:var(--accent);font-weight:500}
+.cursor-mark {display:inline-block;width:.45em;height:.084em;margin-left:.09em;background:var(--accent)}
 .identity,.details,.actions {animation:enter var(--duration-medium) var(--ease-out) backwards}
-h1 {font-size:44px;font-weight:600;letter-spacing:-.055em;line-height:1.14;margin:10px 0 6px}
+h1 {font-size:48px;font-weight:650;letter-spacing:-.055em;line-height:1.14;margin:10px 0 6px}
 .role {font-size:18px;color:#dedee3;letter-spacing:-.025em;font-weight:500;line-height:1.4}
 .details {animation-delay:50ms;color:var(--secondary);font-size:16px;max-width:56ch;line-height:1.65;margin-top:12px}
 .location {margin-top:16px;font:13px/20px var(--mono),monospace;color:var(--secondary)}
@@ -96,7 +103,9 @@ a.btn:active {transform:scale(.98)}
   .scene img {object-position:45% center}
   .intro {padding:24px 0 36px}
   .role {font-size:clamp(16px,4.5vw,18px)}
-  h1 {font-size:36px}
+  h1 {font-size:clamp(30px,9.3vw,40px)}
+  .prompt {font-size:12px}
+  .about {padding-top:28px}
   .details {margin-top:10px}
   .actions {gap:10px;margin-top:20px}
   .btn {padding:0 14px;gap:8px}
@@ -154,24 +163,26 @@ a.btn:active {transform:scale(.98)}
 }
 .filters button[aria-pressed=true] {color:var(--fg)}
 .filters button[aria-pressed=true]::after {transform:scaleX(1)}
-.stack ul {gap:10px}
+.stack ul {gap:8px}
 .stack li {
   display:inline-flex;
   align-items:center;
-  gap:8px;
+  gap:6px;
   white-space:nowrap;
   color:#dadade;
   background:#1c1c1f;
   border:1px solid #343438;
-  border-radius:10px;
-  padding:9px 14px;
+  border-radius:5px;
+  padding:4px 9px;
   font-weight:500;
-  font-size:14px;
+  font-size:13px;
+  line-height:18px;
   transition:color var(--quick),border-color var(--quick),background-color var(--quick);
 }
-.stack svg {width:20px;height:20px;color:var(--brand);transition:transform var(--normal)}
+.stack svg {width:15px;height:15px;color:#b4b4be;transition:color var(--quick),transform var(--normal)}
 @media (hover:hover) and (pointer:fine) {
   .filters button:hover, .stack li:hover {color:var(--fg)}
+  .stack li:hover svg {color:var(--brand)}
   .stack li:hover {background:#242427;border-color:#48484e}
 }
 @media (prefers-reduced-motion:no-preference) {
@@ -185,8 +196,8 @@ a.btn:active {transform:scale(.98)}
   .about p {font-size:15px;margin-top:12px}
   .stack {margin:32px 0 36px}
   .filters {column-gap:16px;margin:3px 0 12px}
-  .filters button,.stack li {font-size:13px}
+  .filters button {font-size:13px}
   .stack ul {gap:8px}
-  .stack li {padding:8px 11px;border-radius:9px}
-  .stack svg {width:18px;height:18px}
+  .stack li {padding:4px 7px;font-size:12px;gap:5px}
+  .stack svg {width:14px;height:14px}
 }
