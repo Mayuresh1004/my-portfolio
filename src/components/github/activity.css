@@ -1,0 +1,79 @@
+#github-activity {border-top:1px dashed var(--border);padding:32px 0 48px;scroll-margin-top:16px;--gh-font:11px/1 var(--mono),monospace}
+#github-activity h2 {display:flex;gap:9px;align-items:center;padding:0;border:0;min-height:40px}
+.gh-head,.gh-controls,.gh-options,.gh-year,.gh-legend,.gh-stats {display:flex;align-items:center}
+.gh-head {justify-content:space-between;margin-bottom:21px}
+.gh-buddy {width:36px;height:36px;image-rendering:pixelated}
+.gh-controls {color:var(--secondary)}
+.gh-controls button,.gh-controls a {display:grid;place-items:center;position:relative;width:34px;height:40px;cursor:pointer}
+.gh-controls a {margin-right:-7px;transition:color var(--quick)}
+.gh-options svg {opacity:.74;transition:opacity var(--quick),transform var(--normal)}
+.gh-options [aria-pressed=true] svg,.gh-options :focus-visible svg {opacity:1}
+.gh-options [aria-pressed=true]::after {content:"";position:absolute;bottom:2px;background:currentColor;width:17px;height:2px;border-radius:2px}
+.gh-year {position:relative;margin-inline:11px 5px;padding-left:16px;font:12px var(--mono),monospace}
+.gh-year::before {content:"";position:absolute;left:0;background:#35353a;width:1px;height:17px}
+.gh-year select {appearance:none;cursor:pointer;background:transparent;height:40px;padding-right:19px}
+.gh-year option {background:var(--raised)}
+.gh-year svg {position:absolute;right:0;pointer-events:none}
+.gh-plot {display:flex;container-type:inline-size;color:var(--secondary);font:var(--gh-font)}
+.gh-scroll {overflow-x:auto;scrollbar-width:none;flex:1}
+.gh-scroll::-webkit-scrollbar {display:none}
+.gh-days,.gh-axis {
+  --size:max(11px,calc((100cqw - 31px + 3px) / var(--cols) - 3px));
+  display:grid;gap:3px;grid-template-rows:19px repeat(7,var(--size));align-items:center
+}
+.gh-axis {width:31px}
+.gh-days {grid-template-columns:repeat(var(--cols),var(--size));width:max-content}
+.gh-days span {align-self:start}
+.gh-days button,.gh-legend i {border-radius:2.5px;transition:background-color var(--normal),filter var(--quick)}
+.gh-days button {width:var(--size);height:var(--size);cursor:pointer}
+.gh-days button:focus-visible,.gh-days button:hover {outline:1px solid #fafafa;outline-offset:-1px;filter:brightness(1.25)}
+.gh-tip {position:fixed;z-index:20;transform:translateX(-50%);width:162px;pointer-events:none;text-align:center;
+  font-size:12px;line-height:19px;background:var(--raised);color:var(--secondary);border:1px solid #3b3b40;
+  border-radius:8px;box-shadow:0 4px 14px #0005;padding:8px;animation:gh-in .12s}
+.gh-tip strong {display:block;color:var(--fg);font-weight:500}
+@keyframes gh-in {from{opacity:0}}
+.gh-legend {justify-content:flex-end;gap:4px;color:var(--secondary);font:var(--gh-font);margin:12px 0 19px}
+.gh-legend i {width:11px;height:11px}
+.gh-legend i:first-child {margin-left:3px}
+.gh-legend i:last-child {margin-right:3px}
+.gh-stats,.gh-status {font-size:13px;color:var(--secondary)}
+.gh-stats li {display:flex;align-items:baseline;gap:6px;line-height:18px}
+.gh-stats li+li {padding-left:clamp(12px,2vw,26px);margin-left:clamp(12px,2vw,26px);border-left:1px solid var(--border)}
+.gh-stats strong {font-size:17px;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
+.gh-status button {color:var(--accent);cursor:pointer;margin-left:5px}
+.gh-loading h2 {margin-bottom:21px}
+.gh-placeholder {height:190px;background:linear-gradient(var(--raised),var(--raised)) top/100% 126px no-repeat;opacity:.57;border-radius:4px}
+@media (hover:hover) {
+  .gh-options button:hover svg {transform:translateY(-2px) scale(1.08);opacity:1}
+  .gh-controls a:hover,.gh-year select:hover {color:var(--fg)}
+}
+.gh-options button:active svg {transform:scale(.94)}
+@media(max-width:767px) {
+  .gh-head {align-items:flex-start;flex-direction:column;gap:7px;margin-bottom:17px}
+  .gh-controls {width:100%}
+  .gh-options {margin-right:auto}
+  .gh-buddy {width:30px;height:30px}
+  .gh-stats {display:grid;grid-template-columns:1fr 1fr;row-gap:15px}
+  .gh-stats li:nth-child(odd) {margin:0;padding:0;border:0}
+  .gh-stats li:nth-child(even) {margin:0;padding-left:12px}
+  .gh-placeholder {height:202px}
+  .gh-loading h2 {margin-bottom:64px}
+}
+@media(max-width:420px) {
+  .gh-options button {width:clamp(24px,7.7vw,32px)}
+  .gh-year {font-size:11px;padding-left:8px;margin-inline:4px 0}
+  .gh-year select {padding-right:14px}
+  .gh-controls a {width:29px;margin-right:-3px}
+  .gh-stats {font-size:12px;grid-template-columns:46% 54%}
+  .gh-stats strong {font-size:16px}
+  .gh-stats li {gap:4px;flex-wrap:wrap}
+  .gh-stats li:nth-child(even) {padding-left:7px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #github-activity * {transition:none;animation:none}
+  #github-activity .gh-options svg {transform:none}
+}
+.gh-controls > .hint .tip {right:0;left:auto!important;transform:none}
+@media(min-width:768px) and (max-width:840px) {
+  .gh-days,.gh-axis {--size:calc((100cqw - 28px) / var(--cols) - 3px)}
+}

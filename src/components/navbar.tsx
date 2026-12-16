@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {VolumeX, Menu, X} from "lucide-react";
 import {useRef,useState} from "react";
@@ -8,6 +9,7 @@ import {navigation,site} from "@/config/site";
 import {Tooltip} from "./tooltip";
 
 export function Navbar() {
+  const pathname = usePathname();
   const [open,setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   return <header className="relative flex items-center justify-between">
@@ -29,7 +31,7 @@ export function Navbar() {
       </button>
       <div id="links" data-open={open}>
         {navigation.map(({label,href,available})=>available ?
-          <a className="work" href={href} key={label} onClick={()=>setOpen(false)}>{label}</a> :
+          <Link aria-current={pathname === href ? "page" : undefined} className="work" href={href} key={label} onClick={()=>setOpen(false)}>{label}</Link> :
           <Tooltip key={label} label={label+" · Coming soon"}>
             <button aria-disabled="true" aria-label={label+" · Coming soon"}>{label}<small>Coming soon</small></button>
           </Tooltip>)}

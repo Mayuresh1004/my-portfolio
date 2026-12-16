@@ -27,8 +27,8 @@ nav,#links {gap:28px;font-weight:500;font-size:14px;color:var(--secondary)}
 #links button,.work {min-height:44px;display:flex;align-items:center;position:relative;transition:color var(--quick)}
 #links small {display:none}
 .work::after {content:"";position:absolute;bottom:8px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--normal)}
-body:has(#projects:target) .work {color:var(--fg)}
-body:has(#projects:target) .work::after,.work:focus-visible::after {transform:none}
+.work[aria-current="page"] {color:var(--fg)}
+.work[aria-current="page"]::after,.work:focus-visible::after {transform:none}
 .round {width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--secondary);
   transition:color var(--quick),background var(--quick),transform var(--quick)}
 .audio {margin-inline:-10px}
