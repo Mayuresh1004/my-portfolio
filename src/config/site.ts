@@ -23,5 +23,5 @@ export const site = {
 export const navigation = [
   { label: "Work", href: "/projects", available: true },
   { label: "Writings", href: "/writings", available: true },
-  { label: "Trainerbook", href: "/trainerbook", available: false },
+  { label: "Trainerbook", href: "/trainerbook", available: true },
 ];

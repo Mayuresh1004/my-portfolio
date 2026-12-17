@@ -2,6 +2,7 @@
   "name": "mayulabs",
   "private": true,
   "scripts": {
+    "generate:pokemon": "node scripts/generate-pokemon-data.mjs",
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",

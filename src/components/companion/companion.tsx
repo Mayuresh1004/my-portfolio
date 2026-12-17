@@ -10,7 +10,7 @@ const key="mayulabs-companion-enabled";
 const media="(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference)";
 
 export function Companion({path}:{path:string}) {
-  if (!available || !["/","/projects","/writings"].includes(path)) return null;
+  if (!available || !["/","/projects","/writings","/trainerbook"].includes(path)) return null;
   return <Control/>;
 }
 

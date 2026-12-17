@@ -137,19 +137,17 @@ For example, Duel Code could explain the path from submission to Judge0 and how 
 
 Use /journal for writing and /projects/<slug> for deeper case studies. Hide empty sections until they have useful content.
 
-## 7. Trainerbook
+## 7. Trainerbook · Phase 12.1
 
-**/trainerbook replaces the guestbook at launch.** The homepage contains a preview. The full page lets visitors browse trainer cards and leave their own.
+The navbar links to `/trainerbook`. A server page loads Silkscreen locally under its bundled OFL license. Geist Mono handles the inset identity rows and Geist Sans keeps the dialogue readable. Six independent themes use stepped frames, horizontal texture and a faint ball watermark. Show eight cards per page, two columns above 760px, newest first. Long messages expand in place.
 
-1. Choose an avatar and display name.
-2. Pick up to six favourite Pokémon. Allow fewer so casual visitors can participate.
-3. Add a short message, optional GitHub link and regional badge.
-4. Preview the public card, then select **Sign Trainerbook**.
-5. Confirm submission and show the assigned trainer ID or moderation status.
+The client book opens a lazy native modal. The five steps cover optional name and trainer, partner, color, required message and final review. Both views render the same TrainerCard. Names default to Anonymous Trainer. The limits are 24 and 280 respectively. Blank messages cannot be saved. Local cards show dashes for their ID. Dates use Mumbai time.
 
-Make cards readable without hover. Stack them on phones. Provide an inviting empty state, clear validation and a retry that preserves the draft. A drawing canvas, random trainer discovery and community favourites can follow later.
+The ten example cards run only in development. In production the initial list is empty. All signatures are browser previews stored under `mayulabs-trainerbook-preview-v1`, with an in-memory fallback. No post leaves the browser. For Phase 12.2 replace the repository with paginated Supabase reads and validated writes. Assign IDs and timestamps on the server, restrict access, rate-limit writes and decide moderation, consent and removal policies before publishing. Do not automatically upload private previews.
 
-Decide whether posting requires GitHub sign-in. Keep browsing public. Before enabling submissions, include spam controls, server-side validation, moderation and a removal request path. Explain which fields become public before submission.
+Run `pnpm generate:pokemon` to refresh the 1,025-species snapshot using the paginated PokéAPI species endpoint. Normal builds use the checked-in data. The picker searches locally and renders 24 choices per page. The 24 popular sprites are local copies of the static front sprites from https://github.com/PokeAPI/sprites. Other IDs load from that repository on demand. Change the sprite resolver in `model.ts` to switch hosts. Failed images use a neutral fallback. Credit and review the artwork permissions before public release.
+
+The visitor picker uses twelve local 80 × 80 PNGs under `public/sprites/trainers/` with six columns on desktop and four on mobile. Filename stems are stable IDs. Red is reserved for the owner. Old local previews map placeholder keys to the matching slot. The card scales each sprite from its visible pixel bounds to a shared baseline. Popular partner bounds are local. Other partners use browser pixel measurements when available and a centered fallback otherwise.
 
 ## 8. MayuFM · Phase 11.2
 
