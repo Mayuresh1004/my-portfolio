@@ -1,21 +1,22 @@
-import {demoUrl} from "./demo";
-import {channels,tracks} from "./tracks";
+import {tracks,type Catalog} from "./tracks";
 
+export const catalog:Catalog=JSON.parse(process.env.MAYUFM_CATALOG!);
+const available=tracks.filter(t=>!catalog.unavailable.includes(t.id));
 const key="mayulabs-fm-v1";
 const modes=["off","all","one"] as const;
 type Mode=typeof modes[number];
 type Status="paused"|"loading"|"playing"|"error";
 type Preferences={id:string;volume:number;muted:boolean;shuffle:boolean;repeat:Mode};
-type State=Preferences & {status:Status;durations:Record<string,number>};
-const initial:State={id:tracks[0].id,volume:channels.music.volume,muted:false,shuffle:false,
-  repeat:"off",status:"paused",durations:{}};
+type State=Preferences & {status:Status;unavailable:string[];durations:Record<string,number>};
+const initial:State={id:(available[0]??tracks[0]).id,volume:30,muted:false,shuffle:false,
+  repeat:"off",status:"paused",durations:catalog.durations,unavailable:catalog.unavailable};
 
 export class Radio {
   private state=initial;
   private listeners=new Set<()=>void>();
   private bag:string[]|null=null;
   private history:string[]=[];
-  private url="";
+
   private revision=0;
   private wanted=false;
   private covered=false;
@@ -44,17 +45,12 @@ export class Radio {
   private status(status:Status){
     if(this.state.status!==status) this.update({status});
   }
-  private release(){
-    if(this.url) URL.revokeObjectURL(this.url);
-    this.url="";
-  }
-
   mount=(audio:HTMLAudioElement)=>{
     this.audio=audio;
     try {
       const p=JSON.parse(localStorage.getItem(key)??"{}");
       this.update({
-        id:tracks.some(t=>t.id===p.id)?p.id:initial.id,
+        id:available.some(t=>t.id===p.id)?p.id:initial.id,
         volume:Number.isInteger(p.volume)&&p.volume>0&&p.volume<=100?p.volume:initial.volume,
         muted:p.muted===true,shuffle:p.shuffle===true,repeat:modes.includes(p.repeat)?p.repeat:"off",
       });
@@ -88,19 +84,21 @@ export class Radio {
       }
     },options);
     audio.addEventListener("ended",()=>{
-      if(!audio.ended) return;
+      if(!audio.ended||!this.wanted) return;
       if(this.state.repeat==="one"){audio.currentTime=0;this.start();}
       else this.next(true);
     },options);
-    audio.addEventListener("error",()=>{if(audio.error) this.fail();},options);
+    audio.addEventListener("error",()=>{if(audio.error) this.fail(true);},options);
     return ()=>{
       controller.abort();
       this.revision++;
       audio.pause();
-      this.release();
     };
   };
-  private fail(){
+  private fail(invalid=false){
+    if(invalid&&!this.state.unavailable.includes(this.state.id)){
+      this.update({unavailable:[...this.state.unavailable,this.state.id]});
+    }
     this.wanted=false;
     this.status("error");
   }
@@ -108,16 +106,11 @@ export class Radio {
     const audio=this.audio;
     const track=tracks.find(t=>t.id===this.state.id)!;
     const revision=++this.revision;
+    if(this.state.unavailable.includes(track.id)) return this.fail();
     this.wanted=true;
     this.status("loading");
     try {
-      if(!audio.hasAttribute("src")||audio.error){
-        this.release();
-        if(track.isPlaceholder) this.url=demoUrl(tracks.indexOf(track));
-        const src=this.url||track.src;
-        if(!src) return this.fail();
-        audio.src=src;
-      }
+      if(!audio.hasAttribute("src")||audio.error) audio.src=track.src;
       if(audio.ended) audio.currentTime=0;
       audio.play().catch(()=>{if(this.revision===revision) this.fail();});
     } catch {this.fail();}
@@ -150,31 +143,36 @@ export class Radio {
       this.audio.pause();
       this.audio.removeAttribute("src");
       this.audio.load();
-      this.release();
       this.preferences({id});
       this.status("paused");
-    } else if(this.audio.readyState) this.audio.currentTime=0;
+    } else if(this.wanted) return;
     if(play) this.start();
   };
   previous=()=>{
-    if(this.audio.currentTime>3){this.audio.currentTime=0;return;}
+    if(this.audio.currentTime>3&&!this.audio.ended){this.audio.currentTime=0;return;}
     const index=tracks.findIndex(t=>t.id===this.state.id);
     if(this.bag&&!this.bag.includes(this.state.id)) this.bag.push(this.state.id);
-    this.select(this.history.pop()??tracks[(index+tracks.length-1)%tracks.length].id,this.wanted,false);
+    const previous=this.history.pop()??tracks[(index+tracks.length-1)%tracks.length].id;
+    this.select(previous,this.wanted,false);
   };
   next=(ended=false)=>{
     const {shuffle,id,repeat}=this.state;
-    const index=tracks.findIndex(t=>t.id===id);
-    if(ended&&repeat==="off"&&(shuffle?this.bag?.length===0:index===tracks.length-1)){
+    // Never chain failed requests. Only automatic advance skips known failures.
+    const queue=ended?tracks.filter(t=>!this.state.unavailable.includes(t.id)):tracks;
+    const index=queue.findIndex(t=>t.id===id);
+    if(index<0) return this.fail();
+    if(ended&&this.bag) this.bag=this.bag.filter(item=>!this.state.unavailable.includes(item));
+    if(ended&&repeat==="off"&&(shuffle?this.bag?.length===0:index===queue.length-1)){
       this.wanted=false;
       this.status("paused");
       return;
     }
-    let next=tracks[(index+1)%tracks.length].id;
-    if(shuffle&&tracks.length>1){
-      if(!this.bag?.length) this.bag=tracks.map(t=>t.id).filter(item=>item!==id);
+    let next=queue[(index+1)%queue.length].id;
+    if(shuffle&&queue.length>1){
+      if(!this.bag?.length) this.bag=queue.map(t=>t.id).filter(item=>item!==id);
       next=this.bag.splice(Math.floor(Math.random()*this.bag.length),1)[0];
     }
+    if(next===id&&ended) return this.start();
     this.select(next,this.wanted);
   };
 }

@@ -1,9 +1,9 @@
-import Image from "next/image";
+import {catalog} from "./engine";
 import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from "react";
-import {AudioLines,ChevronDown,CloudRain,ListMusic,Music,Pause,Play,Repeat,Repeat1,
+import {ChevronDown,ListMusic,Volume,Volume1,Volume2,Pause,Play,Repeat,Repeat1,
   Shuffle,SkipBack,SkipForward,VolumeX,X} from "lucide-react";
 import {Tooltip} from "../tooltip";
-import {channels,tracks} from "./tracks";
+import {tracks} from "./tracks";
 import {Meter,useRadio} from "./radio";
 import "./panel.css";
 
@@ -46,7 +46,7 @@ function Controls(){
   return <div className="fm-controls">
     <button aria-label="Shuffle" aria-pressed={state.shuffle} title="Shuffle" onClick={radio.shuffle}><Shuffle/></button>
     <button aria-label="Previous" title="Previous" onClick={radio.previous}><SkipBack fill="currentColor"/></button>
-    <button aria-label={active?"Pause":"Play"} className="fm-play" data-active={active} onClick={radio.toggle}>
+    <button disabled={state.unavailable.includes(state.id)} aria-label={active?"Pause":"Play"} className="fm-play" data-active={active} onClick={radio.toggle}>
       <Play fill="currentColor"/><Pause fill="currentColor"/>
     </button>
     <button aria-label="Next" title="Next" onClick={()=>radio.next()}><SkipForward fill="currentColor"/></button>
@@ -56,24 +56,16 @@ function Controls(){
   </div>;
 }
 
-function Mixer(){
+function VolumeControl(){
   const {radio,state}=useRadio();
   const volume=state.muted?0:state.volume;
-  return <div className="fm-mix">
-    <div className="fm-channel">
-      <button aria-label="Mute music" aria-pressed={state.muted} onClick={radio.mute}>
-        {state.muted?<VolumeX/>:<Music/>} Music
-      </button>
-      <input aria-label="Music volume" type="range" value={volume} style={fill(volume)}
-        aria-valuetext={volume+"%"} onChange={e=>radio.volume(e.target.valueAsNumber)}/>
-    </div>
-    {([["Rain",CloudRain,channels.rain],["SFX",AudioLines,channels.sfx]] as const).map(([name,Icon,channel])=>
-      <Tooltip key={name} label={channel.hint}>
-        <span className="fm-channel" tabIndex={0} role="group" aria-label={channel.hint} aria-disabled="true">
-          <span><Icon/>{name}</span>
-          <input type="range" aria-label={name+" volume"} disabled value={channel.volume} style={fill(channel.volume)}/>
-        </span>
-      </Tooltip>)}
+  const Speaker=state.muted?VolumeX:volume<34?Volume:volume<67?Volume1:Volume2;
+  return <div className="fm-channel">
+    <button aria-label="Mute music" aria-pressed={state.muted} onClick={radio.mute}>
+      <Speaker/>
+    </button>
+    <input aria-label="Music volume" type="range" value={volume} style={fill(volume)}
+      aria-valuetext={volume+"%"} onChange={e=>radio.volume(e.target.valueAsNumber)}/>
   </div>;
 }
 
@@ -85,7 +77,13 @@ function Playlist(){
     if(!expanded) return;
     const node=list.current!;
     const panel=node.closest("dialog")!;
-    const reveal=()=>{panel.scrollTop=panel.scrollHeight;};
+    const reveal=()=>{
+      panel.scrollTop=panel.scrollHeight;
+      const row=node.querySelector<HTMLElement>("[aria-current]");
+      const viewport=node.firstElementChild!;
+      if(row) viewport.scrollTop+=row.getBoundingClientRect().top-viewport.getBoundingClientRect().top
+        -(viewport.clientHeight-row.offsetHeight)/2;
+    };
     const observer=new ResizeObserver(reveal);
     observer.observe(node);
     return ()=>observer.disconnect();
@@ -97,30 +95,53 @@ function Playlist(){
     <div className="fm-list" id="fm-list" ref={list} inert={!expanded}>
       <div>{tracks.map((item,index)=>{
         const selected=item.id===state.id;
-        return <button key={item.id} aria-current={selected?"true":undefined} onClick={()=>radio.select(item.id)}>
-          {selected&&state.status==="playing"?<Meter active={expanded}/>:<span>{String(index+1).padStart(2,"0")}</span>}
+        const disabled=state.unavailable.includes(item.id);
+        return <button key={item.id} aria-label={item.title+(disabled?", unavailable":"")} aria-current={selected?"true":undefined} onClick={()=>radio.select(item.id)}>
+          <span>{String(index+1).padStart(2,"0")}</span>
           <span>{item.title}</span><small>{item.region}</small>
-          {state.durations[item.id]&&<small>{time(state.durations[item.id])}</small>}
+          {selected&&(state.status==="playing"?<Meter active={expanded}/>:<Pause aria-label="Paused" className="fm-paused"/>)}
+          {disabled?<small title="Unavailable">N/A</small>:state.durations[item.id]&&<small>{time(state.durations[item.id])}</small>}
         </button>;
       })}</div>
     </div>
   </>;
 }
 
-function Artwork({src}:{src:string}){
-  const [last,setLast]=useState("");
-  return <div className="fm-art" style={last?{backgroundImage:'url("'+last+'")'}:undefined}>
-    <Image key={src} fill unoptimized alt="" src={src} onLoad={e=>{
-      e.currentTarget.dataset.ready="";
-      if(matchMedia("(prefers-reduced-motion:reduce)").matches) setLast(src);
-    }} onTransitionEnd={()=>setLast(src)} onError={e=>{e.currentTarget.hidden=true;}}/>
-  </div>;
+function Artwork({id,src}:{id:string;src:string}){
+  const frame=useRef<HTMLDivElement>(null);
+  useLayoutEffect(()=>{
+    const host=frame.current!;
+    if(catalog.missingArt.includes(id)){host.replaceChildren();return;}
+    const image=new Image();
+    image.alt="";
+    image.src=src;
+    let disposed=false;
+    let fade:Animation|undefined;
+    image.decode().then(()=>{
+      if(disposed) return;
+      const previous=host.lastElementChild;
+      host.append(image);
+      if(!previous||matchMedia("(prefers-reduced-motion:reduce)").matches){
+        previous?.remove();
+        return;
+      }
+      fade=image.animate([{opacity:0},{opacity:1}],{duration:300,easing:"ease-out"});
+      fade.onfinish=()=>previous.remove();
+    }).catch(()=>{if(!disposed) host.replaceChildren();});
+    return ()=>{
+      disposed=true;
+      fade?.cancel();
+      if(host.childElementCount>1) host.firstElementChild?.remove();
+    };
+  },[id,src]);
+  return <div ref={frame} className="fm-art" aria-hidden="true"/>;
 }
 
 export default function Panel({anchor,close,closing}:{anchor:HTMLButtonElement;close:()=>void;closing:boolean}){
   const {state,track}=useRadio();
   const ref=useRef<HTMLDialogElement>(null);
   const playing=state.status==="playing";
+  const missing=state.unavailable.includes(track.id);
   useLayoutEffect(()=>{
     const panel=ref.current!;
     const mobile=matchMedia("(max-width:639px)");
@@ -163,19 +184,19 @@ export default function Panel({anchor,close,closing}:{anchor:HTMLButtonElement;c
   return <dialog ref={ref} aria-label="MayuFM" className="fm-panel" data-closing={closing}
     data-companion-ignore="" onCancel={e=>{e.preventDefault();close();}}>
     <div className="fm-title"><Meter active={playing}/>MayuFM<button aria-label="Close player" onClick={close}><X/></button></div>
-    <Artwork src={track.artwork}/>
+    <Artwork id={track.id} src={track.artwork}/>
     <div className="fm-track" key={track.id}>
       <div><strong title={track.title}>{track.title}</strong>
-        <small>{track.region}{track.isPlaceholder&&" · Demo audio"}{state.status==="loading"&&" · Buffering…"}</small></div>
+        <small>{track.region} · {track.version}{state.status==="loading"&&" · Buffering…"}</small></div>
       {playing&&<Meter active/>}
     </div>
-    <div role="status" className={state.status==="error"?"fm-message":"sr-only"}>
-      {state.status==="error"?"Audio unavailable. Retry or choose another track.":state.status==="loading"?"Buffering…":
+    <div role="status" className={missing||state.status==="error"?"fm-message":"sr-only"}>
+      {missing?"Track unavailable.":state.status==="error"?"Couldn’t play this track. Try again.":state.status==="loading"?"Buffering…":
         (playing?"Playing ":"Paused ")+track.title}
     </div>
     <Progress key={"progress-"+track.id}/>
     <Controls/>
-    <Mixer/>
+    <VolumeControl/>
     <Playlist/>
   </dialog>;
 }

@@ -1,3 +1,4 @@
+import { musicCatalog } from "./scripts/mayufm";
 import { companionManifest } from "./scripts/companion";
 import type { NextConfig } from "next";
 import { execFileSync } from "node:child_process";
@@ -25,6 +26,7 @@ const config: NextConfig = {
   experimental: {cpus: 2},
   // Keep the dynamic homepage in sync with the static archive until the next build.
   env: {
+    MAYUFM_CATALOG: JSON.stringify(musicCatalog()),
     COMPANION_MANIFEST: JSON.stringify(companionManifest()),
     WRITINGS_BUILD_DATE: new Date().toISOString().slice(0, 10),
     SITE_BUILD_COMMIT: buildCommit(),

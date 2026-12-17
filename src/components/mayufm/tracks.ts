@@ -1,30 +1,31 @@
-import {site} from "@/config/site";
-
 export interface Track {
   id:string;
   title:string;
   region:string;
-  src:string|null;
+  version:"Original"|"Lo-fi";
+  src:string;
   artwork:string;
-  artist?:string;
-  isPlaceholder?:boolean;
 }
 
-function demo(id:string,title:string,region:string):Track {
-  return {id,title,region,src:null,artwork:site.banner,isPlaceholder:true};
+function track(id:string,title:string,region:string,version:Track["version"]="Lo-fi"):Track {
+  return {id,title,region,version,src:"/audio/music/"+id+".mp3",artwork:"/images/mayufm/"+id+".webp"};
 }
 
 export const tracks:readonly Track[]=[
-  demo("littleroot-town","Littleroot Town","Hoenn"),
-  demo("pokemon-center","Pokémon Center","Various"),
-  demo("national-park","National Park","Johto"),
-  demo("ecruteak-city","Ecruteak City","Johto"),
-  demo("route-209","Route 209","Sinnoh"),
-  demo("driftveil-city","Driftveil City","Unova"),
+  track("littleroot-town","Littleroot Town","Hoenn"),
+  track("pokemon-center","Pokémon Center","Sinnoh","Original"),
+  track("national-park","National Park","Johto"),
+  track("ecruteak-city","Ecruteak City","Johto"),
+  track("route-209","Route 209","Sinnoh"),
+  track("driftveil-city","Driftveil City","Unova","Original"),
+  track("accumula-town","Accumula Town","Unova","Original"),
+  track("twinleaf-town","Twinleaf Town","Sinnoh"),
+  track("pokemon-league","Pokémon League","Sinnoh"),
+  track("laverre-city","Laverre City","Kalos"),
 ];
 
-export const channels={
-  music:{volume:35,enabled:true},
-  rain:{volume:20,enabled:false,hint:"Rain ambience coming soon"},
-  sfx:{volume:25,enabled:false,hint:"Sound effects coming soon"},
-};
+export interface Catalog {
+  unavailable:string[];
+  missingArt:string[];
+  durations:Record<string,number>;
+}

@@ -151,15 +151,30 @@ Make cards readable without hover. Stack them on phones. Provide an inviting emp
 
 Decide whether posting requires GitHub sign-in. Keep browsing public. Before enabling submissions, include spam controls, server-side validation, moderation and a removal request path. Explain which fields become public before submission.
 
-## 8. MayuFM · Phase 11.1
+## 8. MayuFM · Phase 11.2
 
-The Hybrid layout uses a 352px floating surface below the existing speaker button. At widths below 640px it becomes a modal bottom sheet with a safe-area inset. The artwork, track details, transport, mixer and expandable queue share a single surface. Geist Mono labels and yellow controls match the portfolio. Four CSS bars animate when visible during playback and respect reduced motion.
+The Hybrid layout uses a 352px floating surface below the existing speaker button. At widths below 640px it becomes a modal bottom sheet with a safe-area inset. The artwork, track details, transport, speaker slider and expandable queue share a single surface. Geist Mono labels and yellow controls match the portfolio. Four CSS bars animate when visible during playback and respect reduced motion.
 
 The server layout mounts a small RadioProvider with one persistent audio element. Navigation and dismissal leave playback intact. The panel loads on demand. Only the seek control listens to time updates. Audio begins on Play or explicit playlist selection. Playback pauses on reload. Storage key `mayulabs-fm-v1` retains track ID, last nonzero volume, mute, shuffle and repeat. Pokédex replay temporarily silences the output without changing preferences.
 
-The six entries in `src/components/mayufm/tracks.ts` use the local workspace banner and original demo arpeggios. `demo.ts` synthesizes only the selected WAV in memory. `engine.ts` releases its object URL on replacement or unmount. The native player supplies durations, seeking and end events. Shuffle draws from the remaining tracks without replacement and Previous consults playback history.
+The music-only player starts at 30% for new listeners. Clicking the speaker toggles mute and restores the last nonzero level. Rain and sound effects are outside this player. The queue draws shuffled tracks without replacement and keeps a history for Previous. It scrolls to the active row on expansion.
 
-For 11.2 replace each demo entry with a Track containing its stable ID, title, region, cleared audio URL under `/audio/music/` and local artwork under `/images/mayufm/`. Omit isPlaceholder. A null source with no demo reports unavailable. No soundtrack is included. Music defaults to 35%. Rain (20%) and SFX (25%) remain disabled until independent channels are implemented under `/audio/ambience/` and `/audio/sfx/`.
+| # | Track | Region | Version |
+| --- | --- | --- | --- |
+| 01 | Littleroot Town | Hoenn | Lo-fi |
+| 02 | Pokémon Center | Sinnoh | Original |
+| 03 | National Park | Johto | Lo-fi |
+| 04 | Ecruteak City | Johto | Lo-fi |
+| 05 | Route 209 | Sinnoh | Lo-fi |
+| 06 | Driftveil City | Unova | Original |
+| 07 | Accumula Town | Unova | Original |
+| 08 | Twinleaf Town | Sinnoh | Lo-fi |
+| 09 | Pokémon League | Sinnoh | Lo-fi |
+| 10 | Laverre City | Kalos | Lo-fi |
+
+For each entry in `src/components/mayufm/tracks.ts`, supply `public/audio/music/<id>.mp3` and `public/images/mayufm/<id>.webp`. Use 884 × 340 covers. Only the selected image is decoded on opening or changing tracks. It crossfades over 300 ms unless reduced motion is enabled.
+
+Restart development or rebuild after asset changes. At startup `scripts/mayufm.ts` checks filenames, empty files and identical MP3 bytes. When ffprobe is on PATH it checks the codec and collects durations. Without it the player learns durations from native metadata during playback. Missing tracks remain listed for browsing their artwork. The player suppresses requests for known failures and stops on a new media error. Album versions are editorial labels.
 
 ## 9. Performance and accessibility
 
