@@ -1,3 +1,8 @@
+/* Static dusk colors under the reserved image area, including before hydration. */
+.scene.workspace {
+  background:radial-gradient(ellipse at 25% 76%,#58392c,transparent 44%),
+    linear-gradient(125deg,#191619 15%,#223447 68%,#101927);
+}
 /* Both aspect ratios use the same cover plane and 45% horizontal crop anchor. */
 .workspace-plane {
   position:absolute;left:45%;top:50%;translate:-45% -50%;width:100%;aspect-ratio:2151/731;

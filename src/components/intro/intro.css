@@ -1,0 +1,74 @@
+html[data-identifying] {overflow:hidden}
+html[data-identifying="gutter"] {scrollbar-gutter:stable}
+html[data-identifying] :is(.brand img,.cursor-pet) {visibility:hidden!important}
+.trainer-intro {
+  --ice:#a5f3fc;--beam:#67e8f9;--mint:#6ee7b7;
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;padding:0;background:transparent;border:none;overflow:hidden;color:var(--ice);
+}
+.trainer-intro[open] {display:grid;place-items:center}
+.trainer-intro::backdrop {background:transparent}
+.dex-shade {position:absolute;inset:0;background:var(--bg)}
+.dex-device {
+  position:relative;width:min(280px,76vw,calc((100dvh - 136px - env(safe-area-inset-bottom)) * .489));
+  aspect-ratio:280/572;container-type:inline-size;
+}
+@media(min-width:768px) {
+  .dex-device {width:min(330px,46dvh)}
+}
+.dex-hardware,.dex-glass,.dex-lens,.dex-portrait,.dex-readout {position:absolute}
+.dex-hardware {inset:0;width:100%;height:100%;overflow:visible}
+.dex-glass {
+  inset:12% 2.4%;border-inline:2px solid var(--beam);border-radius:45% / 8%;
+  background:linear-gradient(120deg,#b9faff33 10%,transparent 30% 65%,#affaff0d 65% 74%,transparent 74%),
+    repeating-linear-gradient(#bffaff09 0 1px,transparent 1px 4px),
+    linear-gradient(#78f6ff0b 1px,transparent 1px) 50% 50% / 6cqw 6cqw,
+    linear-gradient(90deg,#78f6ff0b 1px,transparent 1px) 50% 50% / 6cqw 6cqw,#082f3bef;
+  box-shadow:inset 0 0 7cqw #22d3ee61,inset 0 0 1cqw #a5f3fc;
+  clip-path:polygon(0 12%,27% 12%,36% 0,64% 0,73% 12%,100% 12%,100% 88%,73% 88%,64% 100%,36% 100%,27% 88%,0 88%);
+}
+.dex-seam {
+  position:absolute;top:50%;left:2.5%;width:95%;height:2px;background:var(--ice);
+  box-shadow:0 0 6px var(--beam);
+}
+.dex-lens {
+  width:32%;aspect-ratio:1;left:34%;top:50%;translate:0 -50%;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#b1fbff,#2baec7 28%,#16738a 53%,#83efff 68%,#114759 72%);
+  border:1cqw solid #adfaff;box-shadow:0 0 0 1cqw #12212b;
+}
+.dex-lens i {display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(white 12%,#67e8f9 57%,white);box-shadow:0 0 5cqw cyan}
+.dex-portrait {width:38%;aspect-ratio:1;left:31%;top:27%}
+.dex-portrait img {width:100%;height:100%;border-radius:50%;border:1px solid #626268}
+.dex-frame,.dex-sweep {position:absolute;inset:-5%}
+.dex-frame i {position:absolute;width:15%;height:15%;border:solid currentColor;border-width:2px 0 0 2px}
+.dex-frame i:nth-child(2) {right:0;rotate:90deg}
+.dex-frame i:nth-child(3) {bottom:0;right:0;rotate:180deg}
+.dex-frame i:nth-child(4) {bottom:0;rotate:270deg}
+.dex-sweep {overflow:hidden}
+.dex-sweep i {display:block;height:100%;border-bottom:2px solid #caffff;background:linear-gradient(transparent 75%,#00eaff99);box-shadow:0 0 7px 2px #00dfff}
+.dex-readout {top:50%;width:100%;text-align:center;font:500 5.15cqw/1.55 var(--mono),monospace;letter-spacing:.035em}
+.dex-readout span {position:absolute;inset:0}
+.dex-readout strong {color:var(--mint)}
+.dex-readout dl {width:72%;margin:4cqw auto 0;border-top:1px solid #67e8f955;padding-top:3cqw;font-size:5cqw;letter-spacing:0}
+.dex-readout dl div {display:grid;grid-template-columns:40% 60%;text-align:left}
+.dex-readout dd {text-align:right}
+.dex-readout dt {text-transform:capitalize;color:#93d6e3}
+.dex-readout dd {color:#efffff;font-weight:600}
+.dex-skip {
+  position:absolute;right:max(20px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));
+  min-height:44px;padding:0 16px;border:1px solid #ffffff30;border-radius:9px;color:#dedee3;
+  background:#121215ed;font:500 14px var(--geist);cursor:pointer;transition:color var(--quick),border-color var(--quick);
+}
+.dex-skip:hover {color:white;border-color:#ffffff66}
+@media(max-width:600px){.dex-skip {right:50%;translate:50% 0}}
+@media(max-height:540px) and (min-aspect-ratio:1/1) {
+  .dex-device {width:min(48vw,46dvh)}
+  .dex-readout {font-size:6cqw}
+  .dex-readout dl {font-size:6cqw;width:80%;line-height:1.32}
+  .dex-skip {right:max(8px,env(safe-area-inset-right));translate:none;padding-inline:8px}
+}
+.trainer-intro[data-static] :is(.dex-lens,.dex-seam,.dex-sweep,.dex-readout span) {display:none}
+.trainer-intro[data-static] .dex-frame {color:var(--mint)}
+@media(max-width:639px) {
+  .desk-pokedex-target {min-width:36px;min-height:30px}
+}

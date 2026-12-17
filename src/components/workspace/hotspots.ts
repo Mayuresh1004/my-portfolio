@@ -24,9 +24,11 @@ export type Spot = {
   id:string; label:string; tip:string; enabled:boolean;
   // Left, top, width and height in the original artwork.
   box:readonly [number,number,number,number]; shape:string;
-} & ({type:"route"|"scroll";href:string} | {type:"hat"|"photo"|"coffee"|"lamp"});
+} & ({type:"route"|"scroll";href:string} | {type:"replay"|"hat"|"photo"|"coffee"|"lamp"});
 
 export const spots:readonly Spot[]=[
+  {id:"pokedex",type:"replay",enabled:true,label:"Replay intro",tip:"Replay intro",
+    box:[594,607,156,74],shape:"polygon(0 32%,41% 0,69% 3%,100% 41%,100% 66%,55% 100%,0 58%)"},
   {id:"hat",type:"hat",enabled:true,label:"Explore the straw hat",tip:"A familiar straw hat...",
     box:[435,105,90,140],shape:"ellipse(47% 50% at 50% 50%)"},
   {id:"photo",type:"photo",enabled:true,label:"Open the Mumbai postcard",tip:"Mumbai, India",

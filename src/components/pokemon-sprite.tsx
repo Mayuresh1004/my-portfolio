@@ -9,7 +9,7 @@ function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => { listeners.delete(listener); };
 }
-function readPause() { return paused; }
+export function readPause() { return paused; }
 function initialPause() { return false; }
 
 export function SpriteMotionControl() {

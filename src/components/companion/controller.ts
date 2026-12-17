@@ -30,7 +30,8 @@ export function startCompanion(root:HTMLElement,onStay:(stay:boolean)=>void,fail
     p.y=Math.max(inset,Math.min((stay?docHeight:height)-inset,p.y));
     return p;
   }
-  const suspended=()=>document.hidden || (!stay && !mouse) || (stay && outside && !moving);
+  const covered=()=>document.documentElement.hasAttribute("data-identifying");
+  const suspended=()=>covered() || document.hidden || (!stay && !mouse) || (stay && outside && !moving);
   function place(){
     root.style.transform="translate3d("+pos.x+"px,"+pos.y+"px,0)";
   }
@@ -38,7 +39,7 @@ export function startCompanion(root:HTMLElement,onStay:(stay:boolean)=>void,fail
     action=next;
     root.dataset.action=next;
     root.style.visibility="visible";
-    if (!suspended()) animator.play(action,motion.row);
+    if (!suspended()) animator.play(action,motion.row,motion.heading);
   }
   function stop(){
     clearTimeout(timer);
@@ -98,7 +99,7 @@ export function startCompanion(root:HTMLElement,onStay:(stay:boolean)=>void,fail
     if (done) return rest();
     const gait=motion.fast ? "Run" : "Walk";
     if (action!==gait) show(gait);
-    else animator.play(gait,motion.row);
+    else animator.play(gait,motion.row,motion.heading);
     raf=requestAnimationFrame(frame);
   }
   function go(){
@@ -128,6 +129,7 @@ export function startCompanion(root:HTMLElement,onStay:(stay:boolean)=>void,fail
     else idle();
   }
   function pointer(e:PointerEvent){
+    if(covered()) return;
     if (!started && !e.movementX && !e.movementY) {anchor={x:e.clientX,y:e.clientY};return;}
     if (e.pointerType!=="mouse" || stay || document.hidden) return;
     if (!mouse) {mouse=true;sync();}
@@ -186,6 +188,15 @@ export function startCompanion(root:HTMLElement,onStay:(stay:boolean)=>void,fail
   }
   const abort=new AbortController();
   const options={signal:abort.signal,passive:true};
+  window.addEventListener("mayulabs:intro",()=>{
+    if(covered() && !stay){
+      root.style.visibility="hidden";
+      started=moving=waking=false;
+      anchor=undefined;
+      motion.reset();
+    }
+    sync();
+  },options);
   window.addEventListener("pointermove",pointer,options);
   window.addEventListener("pointerdown",press,options);
   window.addEventListener("dblclick",doubleClick,options);

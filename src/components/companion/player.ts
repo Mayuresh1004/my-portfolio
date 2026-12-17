@@ -35,18 +35,13 @@ export function player(el:HTMLElement,fail:()=>void) {
   }
 
   // Retain the last horizontal facing during north/south movement.
-  let facing=1;
-  // South, SE, east, NE, north, NW, west, SW. Mirror after the local tilt.
-  const pitch=[15,9,0,-9,-15,-9,0,9];
+  let facing=1, pitch=0;
   function draw() {
     clearTimeout(timer);
     if (!active) return;
-    const previousFacing=facing;
-    if (row%4!==0) facing=row<4 ? 1 : -1;
+
     const run=loaded.get("Run");
     if (name==="Run" && run) {
-      // Never interpolate a left/right flip through zero width.
-      el.style.transition=shown===run && previousFacing===facing ? "transform 120ms ease-out" : "none";
       if (shown!==run) {
         shown=run;
         const width=44;
@@ -56,7 +51,7 @@ export function player(el:HTMLElement,fail:()=>void) {
           backgroundSize:"contain",imageRendering:"auto",
         });
       }
-      el.style.transform="translate(-50%,-50%) scaleX("+facing+") rotate("+pitch[row]+"deg)";
+      el.style.transform="translate(-50%,-50%) scaleX("+facing+") rotate("+pitch+"deg)";
       return;
     }
     const sheet=name==="Run" ? loaded.get("Walk") : loaded.get(name) || loaded.get("Idle");
@@ -65,7 +60,7 @@ export function player(el:HTMLElement,fail:()=>void) {
       shown=sheet;
       const {w,h,src}=sheet;
       Object.assign(el.style,{
-        transition:"none",backgroundSize:"auto",imageRendering:"pixelated",
+        backgroundSize:"auto",imageRendering:"pixelated",
         width:w+"px",height:h+"px",backgroundImage:'url("'+src+'")',
         transform:"translate(-50%,-50%) scale("+settings.scale+")",
       });
@@ -86,9 +81,20 @@ export function player(el:HTMLElement,fail:()=>void) {
   load("Walk");
   load("Run");
   return {
-    play(action:Action,direction:number) {
+    play(action:Action,direction:number,heading:number) {
+      // The walk rows have a broad horizontal dead zone. Use actual velocity
+      // for the side-view GIF while keeping the last facing near vertical.
+      if (action==="Run") {
+        const dx=Math.cos(heading), dy=Math.sin(heading);
+        const nextFacing=Math.abs(dx)<0.16 ? facing : Math.sign(dx);
+        const angle=Math.atan2(dy,Math.abs(dx))*180/Math.PI;
+        const nextPitch=Math.round(Math.max(-24,Math.min(24,angle*0.75)));
+        if (active && name===action && pitch===nextPitch && facing===nextFacing && row===direction) return;
+        pitch=nextPitch;
+        facing=nextFacing;
+      } else if(direction%4!==0) facing=direction<4 ? 1 : -1;
       if (name!==action) start=performance.now();
-      if (name===action && direction===row && active) return;
+      if (action!=="Run" && name===action && direction===row && active) return;
       name=action;
       row=direction;
       active=true;

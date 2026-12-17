@@ -1,10 +1,11 @@
 "use client";
 import { Companion } from "./companion/companion";
+import {PlayerTrigger} from "./mayufm/radio";
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import {VolumeX, Menu, X} from "lucide-react";
+import {Menu, X} from "lucide-react";
 import {useRef,useState} from "react";
 import {navigation,site} from "@/config/site";
 import {Tooltip} from "./tooltip";
@@ -24,9 +25,7 @@ export function Navbar() {
       if(open && e.key==="Escape"){setOpen(false);toggle.current?.focus()}
     }}>
       <Companion key={pathname} path={pathname}/>
-      <Tooltip label="MayuFM · Coming soon">
-        <button className="round audio" aria-label="MayuFM · Coming soon" aria-disabled="true"><VolumeX size={19}/></button>
-      </Tooltip>
+      <PlayerTrigger onOpen={()=>setOpen(false)}/>
       <button ref={toggle} aria-label={open?"Close menu":"Open menu"} className="round toggle"
         aria-controls="links" aria-expanded={open} onClick={()=>setOpen(!open)}>
         <Menu/><X/>

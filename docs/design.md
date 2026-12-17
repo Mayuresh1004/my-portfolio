@@ -94,21 +94,25 @@ Use thin rules, modest corner radii and generous whitespace. The artwork and spr
 
 On mobile preserve the sleeping companion, terminal and part of the rainy skyline. Stack cards, wrap actions naturally and keep touch targets at least 44px wide and tall. Check the layout at 320px, 390px, 768px and desktop widths.
 
-## 4. Opening sequence
+## 4. Opening sequence · Phase 10
 
-Use the uploaded Kalos Pokédex image for the closed and open silhouettes. The supplied clip around 1.8–3.1 seconds establishes the pacing. The upper and lower red shells slide vertically apart, revealing transparent glass and rotating segmented rings. The MayuLabs reveal is our adaptation.
+The Kalos reference supplies the contours and the clip guides the short mechanical slide. Two rigid instances of one SVG shell surround a cyan lens and expanding glass. The scanner uses the same monochrome asset as the navbar. All identification data is decorative and local.
 
-| Proposed time | Motion |
+| Time | Motion |
 | --- | --- |
-| 0–300ms | The closed device rises into view against near-black. |
-| 300–600ms | Both shells separate around the glowing centre. |
-| 600–950ms | Cyan and white ring segments rotate across the glass. |
-| 950–1,350ms | A trainer avatar and the MayuLabs wordmark resolve in the centre. |
-| 1,350–2,100ms | The rings expand and fade into the workspace. The page is ready underneath. |
+| 0–250 ms | The closed device settles into view. |
+| 250–500 ms | The lens lights and the seam catches the light. |
+| 500–950 ms | The two halves slide apart and settle. |
+| 950–1,650 ms | A single scan crosses the portrait. |
+| 1,650–2,050 ms | The display searches. |
+| 2,050–3,350 ms | Mint brackets lock and three trainer fields resolve. |
+| 3,350–3,850 ms | Hardware separates and the portrait travels to the measured navbar bounds. |
 
-Play once on the first homepage visit. Offer **Skip intro** immediately and support Escape. Remember completion locally. Skip on direct project links, repeat visits and reduced motion. Offer manual replay through the small device icon. Avoid a mandatory click, boot log or artificial loading delay. Keep audio silent until requested.
+Phase 10.1 uses a homepage-only script before the navbar. It checks session eligibility before paint and briefly exposes the existing Skip control over a dark background. Hydration takes over in one task. A separate five-second timeout removes the cover if hydration stalls and prevents a late start. Without JavaScript the dialog stays closed. Only the selected workspace image loads until lamp interaction.
 
-Prefer layered SVG with CSS or a short GSAP timeline. Remove the overlay completely after completion or skip. If the animation fails, the page must remain usable.
+Edit `config.automatic` in `src/components/intro/startup.ts` and the timeline, easing and trainer fields in `timeline.ts`. Age is a manually maintained value. Hardware proportions use a 280 × 572 viewBox. Display colors and viewport limits live in `intro.css`.
+
+A direct home visit plays once per session using `mayulabs-intro-seen-v1`. Deep links, internal returns and unavailable storage bypass automatic playback. The desk device replays without navigation. Reduced motion or paused sprites give a static manual view. A native modal contains focus. Skip, Escape, route changes, visibility loss and a five-second watchdog share cleanup. The workspace controller and cursor companion suspend without writing preferences. The navbar remains in layout for measurement and returns immediately on exit. No audio or identification service runs.
 
 ## 5. Sprites and companion
 
@@ -147,15 +151,15 @@ Make cards readable without hover. Stack them on phones. Provide an inviting emp
 
 Decide whether posting requires GitHub sign-in. Keep browsing public. Before enabling submissions, include spam controls, server-side validation, moderation and a removal request path. Explain which fields become public before submission.
 
-## 8. MayuFM
+## 8. MayuFM · Phase 11.1
 
-The header opens a compact radio panel with cover art, track name, region, playback controls, volume and a playlist. Offer shuffle and repeat if space allows. Keep the panel dismissible with Escape.
+The Hybrid layout uses a 352px floating surface below the existing speaker button. At widths below 640px it becomes a modal bottom sheet with a safe-area inset. The artwork, track details, transport, mixer and expandable queue share a single surface. Geist Mono labels and yellow controls match the portfolio. Four CSS bars animate when visible during playback and respect reduced motion.
 
-- Start muted. Fetch audio only after the visitor chooses to play.
-- Preserve playback across internal navigation. Remember volume and selected track without forcing playback on return.
-- Support M for mute outside editable fields. Provide labelled buttons as well.
-- Use Littleroot Town, Pokémon Center and National Park as mood references. Select original or cleared recordings for launch.
-- Explore independent rain, keyboard, city and server ambience later. Keep all layers off by default.
+The server layout mounts a small RadioProvider with one persistent audio element. Navigation and dismissal leave playback intact. The panel loads on demand. Only the seek control listens to time updates. Audio begins on Play or explicit playlist selection. Playback pauses on reload. Storage key `mayulabs-fm-v1` retains track ID, last nonzero volume, mute, shuffle and repeat. Pokédex replay temporarily silences the output without changing preferences.
+
+The six entries in `src/components/mayufm/tracks.ts` use the local workspace banner and original demo arpeggios. `demo.ts` synthesizes only the selected WAV in memory. `engine.ts` releases its object URL on replacement or unmount. The native player supplies durations, seeking and end events. Shuffle draws from the remaining tracks without replacement and Previous consults playback history.
+
+For 11.2 replace each demo entry with a Track containing its stable ID, title, region, cleared audio URL under `/audio/music/` and local artwork under `/images/mayufm/`. Omit isPlaceholder. A null source with no demo reports unavailable. No soundtrack is included. Music defaults to 35%. Rain (20%) and SFX (25%) remain disabled until independent channels are implemented under `/audio/ambience/` and `/audio/sfx/`.
 
 ## 9. Performance and accessibility
 
@@ -191,7 +195,7 @@ The likely implementation is Next.js with TypeScript and Tailwind, MDX for writi
 
 - [ ] Compare the static desktop and mobile hero before adding motion.
 - [ ] Check whether a first-time visitor can find projects and the résumé immediately.
-- [ ] Test a 2.1-second intro against direct entry and decide whether automatic playback earns its place.
+- [ ] Test the 3.85-second intro against direct entry and decide whether automatic playback earns its place.
 - [ ] Choose final banner artwork, trainer avatar, sprite sources and music permissions.
 - [ ] Confirm the project order, hero copy, social links and résumé.
 - [ ] Decide on Trainerbook authentication, moderation and optional signatures.

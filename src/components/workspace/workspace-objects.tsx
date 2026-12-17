@@ -159,6 +159,12 @@ export function WorkspaceObjects({on,lampAvailable,prepare,toggle,paused}:Props)
       try {localStorage.setItem(keys.discovered,"true");} catch { /* Session only. */ }
     }
     const kind=spot.type;
+    if(kind==="replay"){
+      clearTip();
+      target.focus({preventScroll:true});
+      window.dispatchEvent(new Event("mayulabs:replay"));
+      return;
+    }
     if(kind==="route") return;
     if(kind==="scroll"){
       if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;

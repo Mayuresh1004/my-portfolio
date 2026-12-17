@@ -1,0 +1,11 @@
+.round.audio[aria-expanded=true] {background:var(--raised);color:var(--fg)}
+.audio[aria-expanded=true] + .tip {visibility:hidden}
+.fm-meter {display:inline-flex;align-items:end;justify-content:center;gap:2px;width:20px;height:16px;color:var(--accent)}
+.fm-meter i {height:46%;width:3px;background:currentColor;transform-origin:bottom;--tempo:.56s}
+.fm-meter i:nth-child(2) {height:78%;--tempo:.38s}
+.fm-meter i:nth-child(3) {height:100%;--tempo:.49s}
+.fm-meter i:last-child {height:59%;--tempo:.31s}
+@keyframes fm-level {from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-identifying]) .fm-meter[data-visible] i {animation:fm-level var(--tempo) alternate ease-in-out infinite}
+}

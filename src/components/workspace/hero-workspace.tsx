@@ -22,7 +22,7 @@ function Ambience({paused}:{paused:boolean}) {
     let visible=false;
     let controller:ReturnType<typeof rainController>;
     function sync(){
-      const active=visible && !document.hidden && !reduced.matches;
+      const active=visible && !document.documentElement.hasAttribute("data-identifying") && !document.hidden && !reduced.matches;
       node.toggleAttribute("data-playing",active);
       if (active && canvas.current) controller??=rainController(canvas.current);
       controller?.setActive(active);
@@ -30,11 +30,13 @@ function Ambience({paused}:{paused:boolean}) {
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync();});
     observer.observe(node);
     document.addEventListener("visibilitychange",sync);
+    window.addEventListener("mayulabs:intro",sync);
     reduced.addEventListener("change",sync);
     return ()=>{
       observer.disconnect();
       controller?.dispose();
       document.removeEventListener("visibilitychange",sync);
+      window.removeEventListener("mayulabs:intro",sync);
       reduced.removeEventListener("change",sync);
       node.removeAttribute("data-playing");
     };
@@ -80,18 +82,11 @@ export function HeroWorkspace(){
 function Lighting() {
   const [base]=useState(initialLight);
   const [on,setOn]=useState(base);
-  const [loaded,setLoaded]=useState(false);
   const [request,setRequest]=useState(false);
   const [ready,setReady]=useState(false);
   const [fallback,setFallback]=useState(false);
   const [failed,setFailed]=useState(false);
   const [paused,setPaused]=useState(false);
-
-  useEffect(()=>{
-    if (!loaded || !enabled.lamp || fallback || request) return;
-    const id=window.setTimeout(()=>setRequest(true),800);
-    return ()=>clearTimeout(id);
-  },[loaded,fallback,request]);
 
   const alternate=ready && base!==on;
   function toggle(){
@@ -105,7 +100,7 @@ function Lighting() {
     <div className="workspace-plane" data-warm={alternate?!base:base}>
       <Image key={fallback?"original":String(base)} src={fallback?site.banner:art(base)}
         alt={fallback?site.alt:"A developer’s desk overlooking Mumbai and the Bandra-Worli Sea Link at night."}
-        fill sizes={sizes} loading="eager" fetchPriority="high" onLoad={()=>setLoaded(true)}
+        fill sizes={sizes} loading="eager" fetchPriority="high"
         onError={()=>setFallback(true)}/>
       {!fallback && <>
         {request && !failed && <Image src={art(!base)} alt="" fill sizes={sizes}

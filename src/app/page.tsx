@@ -1,3 +1,5 @@
+import {startup} from "@/components/intro/startup";
+import {TrainerIntro} from "@/components/intro/trainer-intro";
 import { WritingsSection } from "@/components/writings/list";
 import { ExperienceSection } from "@/components/experience/experience-section";
 import { GitHubActivity } from "@/components/github/github-activity";
@@ -14,6 +16,8 @@ import {site} from "@/config/site";
 
 export default function Home() {
   return <>
+    <TrainerIntro/>
+    <script dangerouslySetInnerHTML={{__html:startup}}/>
     <Navbar/>
     <main>
       <HeroBanner/>
