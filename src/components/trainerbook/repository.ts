@@ -1,40 +1,49 @@
-import {anonymous,avatars,popular,valid,type Draft,type Entry} from "./model";
+import "server-only";
+import {createClient} from "@supabase/supabase-js";
+import {size,type Entry,type Draft} from "./model";
 
-const key="mayulabs-trainerbook-preview-v1";
-export const examples:Entry[]=process.env.NODE_ENV==="development"?[
-  ["Aarav","Came for the projects, stayed for MayuFM."],
-  ["Riya","The rain on your window feels like home."],
-  ["Kai","That intro took me back to my first game!"],
-  ["Neha","Loved your write-up on Linux namespaces."],
-  [anonymous,"I left the lamp on for the next visitor."],
-  ["Sana","I kept my first save file on a tiny cartridge for years. The battery gave out long ago, but I can still remember every member of my team. Thanks for bringing that feeling back."],
-  ["Ira","Hello from Pune!\nGood luck with Go."],
-  ["Dev","One more cup of coffee before the next deployment."],
-  ["Ashwin","The little companion fell asleep beside my cursor."],
-  ["Mei","Saving a spot for my favourite partner."],
-].map(([name,message],i)=>({id:27-i,name,message,avatar:avatars[i],partner:popular[i],
-  theme:(["Sapphire","Emerald","Amethyst","Obsidian","Ruby","Gold"] as const)[i%6],
-  createdAt:new Date(Date.UTC(2026,11,18-i)).toISOString()})):[];
-// Keep earlier browser previews readable after the placeholder keys changed.
-const legacy=["Classic","Explorer","Hiker","Researcher","Ace","Camper","Ranger","Backpacker","Skater","Scholar","Scout","Artist"];
-function migrate(entry:Entry){
-  const index=legacy.indexOf(entry?.avatar);
-  return index<0?entry:{...entry,avatar:avatars[index]};
+const dev=process.env.NODE_ENV==="development";
+export const mock=dev&&process.env.TRAINERBOOK_MOCK==="true";
+const url=process.env.SUPABASE_URL;
+const key=process.env.SUPABASE_SECRET_KEY;
+const site=process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+export const secret=process.env.TURNSTILE_SECRET_KEY||"";
+export const salt=process.env.TRAINERBOOK_RATE_LIMIT_SECRET||"";
+export const hostname=process.env.TURNSTILE_HOSTNAME?.trim()||"";
+export const source=process.env.TRAINERBOOK_IP_SOURCE;
+function limit(raw:string|undefined,max:number){
+  const n=Number(raw||5);
+  return Number.isInteger(n)&&n>=1&&n<=max?n:0;
 }
-let memory:Entry[]=[];
-export const repository={
-  list(){
-    try {
-      const rows:Entry[]=JSON.parse(localStorage.getItem(key)??"[]");
-      if(Array.isArray(rows)) memory=rows.map(migrate).filter(e=>valid(e)&&e.id===null&&Number.isFinite(Date.parse(e.createdAt)));
-    } catch { /* Keep the in-memory preview when storage is blocked. */ }
-    return memory;
-  },
-  add(draft:Draft){
-    if(!valid(draft)) throw Error("Check your name and message.");
-    const entry:Entry={...draft,name:draft.name.trim()||anonymous,id:null,createdAt:new Date().toISOString()};
-    memory=[entry,...memory];
-    try {localStorage.setItem(key,JSON.stringify(memory));return {entries:memory,saved:true};}
-    catch {return {entries:memory,saved:false};}
-  },
-};
+export const minutes=limit(process.env.TRAINERBOOK_MINUTES,1440);
+export const daily=limit(process.env.TRAINERBOOK_DAILY,1000);
+const dummy=/^[123]x0{10}/;
+export const enabled=mock||Boolean(site&&secret&&salt.length>=32&&minutes&&daily&&
+  (source==="nginx"||(dev&&source==="local"))&&
+  (dev||(hostname&&!dummy.test(secret)&&!dummy.test(site))));
+export function database(){
+  if(!url||!key||!/^https:\/\//.test(url)) throw Error("Unavailable");
+  return createClient(url,key,{
+    auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
+    global:{fetch:(input,init)=>fetch(input,{...init,cache:"no-store",signal:AbortSignal.timeout(8000)})}
+  });
+}
+type Row={id:number;name:string;trainer_avatar:Entry["avatar"];pokemon_id:number;
+  card_theme:Draft["theme"];message:string;created_at:string;is_owner:boolean};
+export function card(row:Row):Entry{
+  return {id:row.id,name:row.name,avatar:row.trainer_avatar,partner:row.pokemon_id,
+    theme:row.card_theme,message:row.message,createdAt:row.created_at,owner:row.is_owner};
+}
+export async function readPage(page:number){
+  const start=(page-1)*size;
+  try {
+    if(mock) return {rows:[],count:0};
+    const {data,count,error}=await database().from("trainerbook_entries")
+      .select("id,name,trainer_avatar,pokemon_id,card_theme,message,created_at,is_owner",{count:"exact"})
+      .eq("is_hidden",false).order("is_owner",{ascending:false})
+      .order("created_at",{ascending:false}).order("id",{ascending:false}).range(start,start+size-1);
+    if(error?.code==="PGRST103"&&page>1) return {rows:[],count:0};
+    if(error||count===null||!data) return null;
+    return {rows:data.map(card),count};
+  } catch {return null;}
+}

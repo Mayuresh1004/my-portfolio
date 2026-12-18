@@ -1,11 +1,12 @@
 import Image from "next/image";
 import {useState} from "react";
-import {sprite,type Draft} from "./model";
+import {sprite,type Entry} from "./model";
 
 // Visible pixel bounds [left, top, right, bottom), excluding transparent padding.
 // Red is reserved for the owner and has no visitor ID.
 type Bounds=readonly [number,number,number,number];
-const trainers:Record<Draft["avatar"],Bounds>={
+const trainers:Record<Entry["avatar"],Bounds>={
+  red:[22,8,59,77],
   ethan:[24,12,60,77],
   lyra:[24,10,59,75],
   brendan:[24,9,58,77],
@@ -56,7 +57,7 @@ function placement([left,top,right,bottom]:Bounds,size:number){
   };
 }
 
-export function Avatar({id}:{id:Draft["avatar"]}){
+export function Avatar({id}:{id:Entry["avatar"]}){
   return <span className="tb-avatar">
     <Image key={id} alt="" src={"/sprites/trainers/"+id+".png"} width={80} height={80}
       style={placement(trainers[id],80)} unoptimized loading="eager"/>

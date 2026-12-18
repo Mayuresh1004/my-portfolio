@@ -1,9 +1,12 @@
 import {useLayoutEffect,useRef,useState} from "react";
 import {Check,Dices,X} from "lucide-react";
-import {all,anonymous,avatars,byId,defaults,search,themes,trainerName,valid,type Draft} from "./model";
+import {all,anonymous,avatars,byId,defaults,search,themes,trainerName,draftSchema,nameSchema,type Entry} from "./model";
 import {Avatar,Partner} from "./sprites";
 import {TrainerCard} from "./card";
 import {Pages} from "./pages";
+
+import {Challenge} from "./challenge";
+import {createTrainerEntry} from "@/app/trainerbook/actions";
 
 const steps=["What’s your name?","Choose your partner","Make it yours","Leave a message","Review your card"];
 function Mark({active}:{active:boolean}){
@@ -42,7 +45,14 @@ function Picker({id,choose}:{id:number;choose:(id:number)=>void}){
   </>;
 }
 
-export default function Editor({save,cancel}:{save:(draft:Draft)=>void;cancel:()=>void}){
+export default function Editor({save,cancel,mock}:{mock:boolean;save:(entry:Entry)=>void;cancel:()=>void}){
+  const [pending,setPending]=useState(false);
+  const [token,setToken]=useState("");
+  const [attempt,setAttempt]=useState(0);
+  const request=useRef("");
+  const trap=useRef<HTMLInputElement>(null);
+  const busy=useRef(false);
+  function reset(){setToken("");setAttempt(n=>n+1);}
   const [draft,setDraft]=useState(defaults);
   const [step,setStep]=useState(0);
   const [error,setError]=useState("");
@@ -60,29 +70,42 @@ export default function Editor({save,cancel}:{save:(draft:Draft)=>void;cancel:()
     heading.current?.closest(".tb-scroll")?.scrollTo(0,0);
   },[step]);
   function finish(action:()=>void){
-    if(closing.current) return;
+    if(busy.current||closing.current) return;
     closing.current=true;
     const node=modal.current!;
     if(matchMedia("(prefers-reduced-motion:reduce)").matches||!node.animate) return action();
     node.animate([{opacity:1},{opacity:0,transform:"scale(.99)"}],{duration:130,fill:"forwards"}).onfinish=action;
   }
-  function go(next:number){setError("");setStep(next);}
+  function go(next:number){setToken("");setError("");setStep(next);}
   const last=step===4;
   return <dialog ref={modal} className="tb-modal" data-companion-ignore="" aria-labelledby="tb-step"
     onCancel={e=>{e.preventDefault();finish(cancel);}}>
-    <form onSubmit={e=>{
+    <form onSubmit={async e=>{
       e.preventDefault();
-      if(step>=3&&!valid(draft)){setError("Write a message before continuing.");return;}
-      if(last) finish(()=>save(draft)); else go(step+1);
+      if(busy.current||closing.current) return;
+      if(step===0&&!nameSchema.safeParse(draft.name).success){setError("Please remove control characters from your name.");return;}
+      const parsed=draftSchema.safeParse(draft);
+      if(step>=3&&!parsed.success){setError("Write a message with no more than one blank line between paragraphs.");return;}
+      if(!last) return go(step+1);
+      if(!mock&&!token) return;
+      busy.current=true;setPending(true);setError("");
+      try {
+        request.current||=crypto.randomUUID();
+        const result=await createTrainerEntry({...draft,request:request.current,website:trap.current?.value??"",token:mock?"preview":token});
+        if("entry" in result){save(result.entry);return;}
+        setError(result.error);
+      } catch {setError("Couldn't reach Trainerbook. Please try again.");}
+      busy.current=false;setPending(false);reset();
     }}>
+      <input hidden style={{display:"none"}} aria-hidden="true" tabIndex={-1} autoComplete="off" name="website" ref={trap}/>
       <div className="tb-bar"><span>Sign Trainerbook</span><small>Step {step+1} / 5</small>
-        <button type="button" aria-label="Close" onClick={()=>finish(cancel)}><X size={20}/></button></div>
+        <button type="button" disabled={pending} aria-label="Close" onClick={()=>finish(cancel)}><X size={20}/></button></div>
       <div className="tb-scroll" data-last={last}>
         <div className="tb-fields" key={step}>
           <h2 id="tb-step" ref={heading} tabIndex={-1}>{steps[step]}</h2>
           {step===0&&<>
             <label>Trainer name <small>Optional</small>
-              <input value={draft.name} maxLength={24} placeholder={anonymous} onChange={e=>setDraft({...draft,name:e.target.value})}/>
+              <input value={draft.name} maxLength={24} placeholder={anonymous} onChange={e=>{setError("");setDraft({...draft,name:e.target.value});}}/>
             </label>
             <fieldset><legend>Trainer avatar</legend><div className="tb-choices tb-trainers">
               {avatars.map(name=><button key={name} type="button" aria-pressed={draft.avatar===name} onClick={()=>setDraft({...draft,avatar:name})}>
@@ -100,18 +123,22 @@ export default function Editor({save,cancel}:{save:(draft:Draft)=>void;cancel:()
                 onChange={e=>{setDraft({...draft,message:e.target.value});setError("");}}/>
             </label>
             <small id="tb-count" aria-live="polite">{draft.message.length} / 280</small>
-            {error&&<p role="alert">{error}</p>}
+
           </>}
-          {last&&<p>This preview stays in this browser. Nothing will be posted publicly.</p>}
+          {last&&<>
+            <p>{mock?"Development preview only.":"No account required. Your name, partner and message will be publicly visible."}</p>
+            {!mock&&<Challenge key={attempt} change={setToken} retry={reset}/>}
+          </>}
+          {error&&<p role="alert">{error}</p>}
         </div>
         <div className="tb-preview">
-          <small>Local preview</small>
+          <small>Card preview</small>
           <TrainerCard preview entry={{...draft,id:null,createdAt}}/>
         </div>
       </div>
       <div className="tb-bottom">
-        <button type="button" className="btn secondary" onClick={()=>step?go(step-1):finish(cancel)}>{step?"Back":"Cancel"}</button>
-        <button className="btn primary" type="submit">{last?"Sign Trainerbook":step===3?"Preview card":"Next"}</button>
+        <button type="button" disabled={pending} className="btn secondary" onClick={()=>step?go(step-1):finish(cancel)}>{step?"Back":"Cancel"}</button>
+        <button className="btn primary" type="submit" disabled={pending||(last&&!mock&&!token)}>{pending?"Signing Trainerbook…":last?"Sign Trainerbook":step===3?"Preview card":"Next"}</button>
       </div>
     </form>
   </dialog>;

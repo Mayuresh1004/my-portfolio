@@ -137,17 +137,19 @@ For example, Duel Code could explain the path from submission to Judge0 and how 
 
 Use /journal for writing and /projects/<slug> for deeper case studies. Hide empty sections until they have useful content.
 
-## 7. Trainerbook · Phase 12.1
+## 7. Trainerbook · Phase 12.2
 
-The navbar links to `/trainerbook`. A server page loads Silkscreen locally under its bundled OFL license. Geist Mono handles the inset identity rows and Geist Sans keeps the dialogue readable. Six independent themes use stepped frames, horizontal texture and a faint ball watermark. Show eight cards per page, two columns above 760px, newest first. Long messages expand in place.
+The navbar links to `/trainerbook`. A server page loads Silkscreen locally under its bundled OFL license. Geist Mono handles the inset identity rows and Geist Sans keeps the dialogue readable. Six independent themes use stepped frames, horizontal texture and a faint ball watermark. Show twelve cards per page, two columns above 760px, newest first. Long messages expand in place.
 
-The client book opens a lazy native modal. The five steps cover optional name and trainer, partner, color, required message and final review. Both views render the same TrainerCard. Names default to Anonymous Trainer. The limits are 24 and 280 respectively. Blank messages cannot be saved. Local cards show dashes for their ID. Dates use Mumbai time.
+The client book opens a lazy native modal. The five steps cover optional name and trainer, partner, color, required message and final review. Both views render the same TrainerCard. Names default to Anonymous Trainer. The limits are 24 and 280 respectively. Blank messages cannot be saved. Unsaved previews show dashes for their ID. Dates use Mumbai time.
 
-The ten example cards run only in development. In production the initial list is empty. All signatures are browser previews stored under `mayulabs-trainerbook-preview-v1`, with an in-memory fallback. No post leaves the browser. For Phase 12.2 replace the repository with paginated Supabase reads and validated writes. Assign IDs and timestamps on the server, restrict access, rate-limit writes and decide moderation, consent and removal policies before publishing. Do not automatically upload private previews.
+The server reads one uncached page with an exact visible count. The owner (0001, Red and Lucario, Obsidian) sorts first, followed by creation time and ID descending. The page lives in the URL. Only public fields cross the server boundary. Entries are signatures, not unique visitors.
+
+Final review loads a dark managed Turnstile widget. A Server Action checks the strict Zod schema, honeypot, verification result and trusted proxy address. PostgreSQL serializes inserts per HMAC digest and deduplicates request UUIDs. Success refreshes the book and highlights the saved entry. Failures preserve the draft. Dashboard moderation controls visibility. Missing credentials disable signing. Explicit development mock mode retains one preview in memory. Old previews remain private. See [setup and moderation](trainerbook-setup.md).
 
 Run `pnpm generate:pokemon` to refresh the 1,025-species snapshot using the paginated PokéAPI species endpoint. Normal builds use the checked-in data. The picker searches locally and renders 24 choices per page. The 24 popular sprites are local copies of the static front sprites from https://github.com/PokeAPI/sprites. Other IDs load from that repository on demand. Change the sprite resolver in `model.ts` to switch hosts. Failed images use a neutral fallback. Credit and review the artwork permissions before public release.
 
-The visitor picker uses twelve local 80 × 80 PNGs under `public/sprites/trainers/` with six columns on desktop and four on mobile. Filename stems are stable IDs. Red is reserved for the owner. Old local previews map placeholder keys to the matching slot. The card scales each sprite from its visible pixel bounds to a shared baseline. Popular partner bounds are local. Other partners use browser pixel measurements when available and a centered fallback otherwise.
+The visitor picker uses twelve local 80 × 80 PNGs under `public/sprites/trainers/` with six columns on desktop and four on mobile. Filename stems are stable IDs. Red is reserved for the owner. The card scales each sprite from its visible pixel bounds to a shared baseline. Popular partner bounds are local. Other partners use browser pixel measurements when available and a centered fallback otherwise.
 
 ## 8. MayuFM · Phase 11.2
 
@@ -202,7 +204,7 @@ Reserve **/playground** for a Go-powered infrastructure simulation. Visitors can
 
 Keep simulated results clearly labelled. A separate read-only infrastructure view could later show actual public uptime, deployment history, architecture and measured costs. Leave these links out of launch navigation until ready.
 
-The likely implementation is Next.js with TypeScript and Tailwind, MDX for writing, Go and PostgreSQL for the Trainerbook, and Docker, GitHub Actions, AWS and Nginx for deployment. Treat these as candidates for a later technical specification.
+The likely implementation is Next.js with TypeScript and Tailwind, MDX for writing, Next.js Server Actions and Supabase PostgreSQL for the Trainerbook, and Docker, GitHub Actions, AWS and Nginx for deployment. Treat these as candidates for a later technical specification.
 
 ## 11. First prototype review
 
@@ -211,7 +213,7 @@ The likely implementation is Next.js with TypeScript and Tailwind, MDX for writi
 - [ ] Test the 3.85-second intro against direct entry and decide whether automatic playback earns its place.
 - [ ] Choose final banner artwork, trainer avatar, sprite sources and music permissions.
 - [ ] Confirm the project order, hero copy, social links and résumé.
-- [ ] Decide on Trainerbook authentication, moderation and optional signatures.
+- [x] Accept anonymous signatures and moderate through Supabase Dashboard.
 - [ ] Profile scrolling with rain, companion and audio active together. Simplify effects before adding more.
 
 ## Phase 8.1: Section sprites

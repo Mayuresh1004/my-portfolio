@@ -1,11 +1,12 @@
-import species from "@/data/pokemon.json";
+import species from "../../data/pokemon.json" with {type:"json"};
+import {z} from "zod/v3";
 
 export const popular=[25,133,448,6,1,7,94,143,149,151,150,658,472,445,376,282,197,700,196,359,384,257,254,258];
 export const themes=["Sapphire","Ruby","Emerald","Amethyst","Obsidian","Gold"] as const;
 export const avatars=["ethan", "lyra", "brendan", "may", "lucas", "dawn", "hilbert", "hilda", "nate", "rosa", "calem", "serena"] as const;
 export type Draft={name:string;avatar:typeof avatars[number];partner:number;theme:typeof themes[number];message:string};
-export const trainerName=(id:Draft["avatar"])=>id[0].toUpperCase()+id.slice(1);
-export type Entry=Draft & {id:number|null;createdAt:string};
+export const trainerName=(id:Entry["avatar"])=>id[0].toUpperCase()+id.slice(1);
+export type Entry=Omit<Draft,"avatar"> & {avatar:Draft["avatar"]|"red";owner?:boolean;id:number|null;createdAt:string};
 export const defaults:Draft={name:"",avatar:"ethan",partner:25,theme:"Sapphire",message:""};
 export const anonymous="Anonymous Trainer";
 export const byId=new Map(species.map(p=>[p.id,p]));
@@ -20,8 +21,22 @@ export function search(text:string,onlyPopular:boolean){
   const token=normalize(q);
   return token?all.filter(p=>normalize(p.name).includes(token)||normalize(p.slug).includes(token)):[];
 }
-export function valid(entry:Draft){
-  return entry&&typeof entry.name==="string"&&entry.name.length<=24&&typeof entry.message==="string"&&
-    entry.message.trim().length>0&&entry.message.length<=280&&themes.includes(entry.theme)&&
-    avatars.includes(entry.avatar)&&byId.has(entry.partner);
+
+const unsafe=/[\p{Cc}\p{Cs}\p{Bidi_Control}\u200b\ufeff]/u;
+export const nameSchema=z.string().max(24).refine(s=>!unsafe.test(s))
+  .transform(s=>s.trim().replace(/\s+/gu," ")||anonymous);
+export const draftSchema=z.object({
+  name:nameSchema.optional().default(""),
+  avatar:z.enum(avatars),
+  partner:z.number().int().refine(id=>byId.has(id)),
+  theme:z.enum(themes),
+  message:z.string().max(280).transform(s=>s.replace(/\r\n/g,"\n").trim())
+    .refine(s=>/[^\s\p{Cf}]/u.test(s)&&!unsafe.test(s.replaceAll("\n",""))&&!/\n[^\S\n]*\n\s*\n/u.test(s))
+}).strict();
+export const submission=draftSchema.extend({
+  website:z.literal(""),request:z.string().uuid(),token:z.string().min(1).max(2048)
+});
+export const size=12;
+export function pageNumber(raw:unknown){
+  return typeof raw==="string"&&/^[1-9]\d{0,7}$/.test(raw)?Number(raw):1;
 }

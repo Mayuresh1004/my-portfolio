@@ -140,3 +140,6 @@ html:has(.tb-modal[open]) {overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .tb-choices button:hover,.tb-cards .tb-card:hover {transform:none}
 }
+.tb .tb-id .tb-owner {color:#ffda72;font-size:.76em;white-space:nowrap}
+.tb-book button:disabled,.tb-modal button:disabled {opacity:.55;cursor:not-allowed}
+.tb-fields [role=alert] button {text-decoration:underline}

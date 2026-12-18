@@ -17,7 +17,7 @@ export function TrainerCard({entry,preview=false,fresh=false}:{entry:Entry;previ
   },[entry.message]);
   return <article className="tb-card" data-theme={entry.theme} data-fresh={fresh}>
     <div className="tb-face">
-      <div className="tb-id"><strong>Trainer Card</strong><span>ID No. {entry.id===null?"----":String(entry.id).padStart(4,"0")}</span></div>
+      <div className="tb-id"><strong>Trainer Card</strong>{entry.owner&&<small className="tb-owner">★ Owner</small>}<span>ID No. {entry.id===null?"----":String(entry.id).padStart(4,"0")}</span></div>
       <div className="tb-body">
         <dl>{[["Name",entry.name.trim()||anonymous],["Partner",byId.get(entry.partner)?.name],["Signed",date.format(new Date(entry.createdAt))]].map(([label,value])=>
           <div key={label}><dt>{label}</dt><dd dir="auto">{value}</dd></div>)}</dl>
