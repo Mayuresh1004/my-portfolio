@@ -8,7 +8,7 @@ import {verify} from "@/components/trainerbook/verification";
 import {card,database,enabled,hostname,secret,salt,source,minutes,daily,mock} from "@/components/trainerbook/repository";
 
 const unavailable="Couldn't reach Trainerbook. Please try again.";
-export async function createTrainerEntry(input:unknown):Promise<{entry:Entry}|{error:string}>{
+export async function createTrainerEntry(input:unknown):Promise<({entry:Entry}|{error:string}) & {until?:number;daily?:boolean}>{
   if(!enabled) return {error:unavailable};
   const parsed=submission.safeParse(input);
   if(!parsed.success) return {error:"Please check your trainer details."};
@@ -20,14 +20,15 @@ export async function createTrainerEntry(input:unknown):Promise<{entry:Entry}|{e
     const ip=source==="local"?"127.0.0.1":(await headers()).get("x-real-ip");
     if(!ip||!isIP(ip)) return {error:unavailable};
     const hash=createHmac("sha256",salt).update(ip).digest("hex");
-    const {data,error,status}=await database().rpc("sign_trainerbook",{
+    const {data,error,status}=await database().rpc("sign_trainerbook_timed",{
       p_hash:hash,p_request:request,p_name:name,p_avatar:avatar,p_partner:partner,
       p_theme:theme,p_message:message,p_minutes:minutes,p_daily:daily
     });
     if(error||!data) return {error:status===0?unavailable:"Something went wrong while signing your card."};
-    if(data==="daily") return {error:"You've reached today's signing limit."};
-    if(data==="recent") return {error:"You've signed recently. Try again in a few minutes."};
+    const timing={until:Date.parse(data.retry_at)||0,daily:data.daily===true};
+    if(data.result==="daily") return {...timing,error:"You've reached today's signing limit."};
+    if(data.result==="recent") return {...timing,error:"You've signed recently. Try again in a few minutes."};
     revalidatePath("/trainerbook");
-    return {entry:card(data)};
+    return {...timing,entry:card(data.result)};
   } catch {return {error:unavailable};}
 }

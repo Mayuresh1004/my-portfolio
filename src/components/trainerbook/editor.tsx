@@ -20,7 +20,11 @@ function Picker({id,choose}:{id:number;choose:(id:number)=>void}){
   const grid=useRef<HTMLDivElement>(null);
   function surprise(){
     const pool=all.filter(p=>p.id!==id);
-    choose(pool[Math.floor(Math.random()*pool.length)].id);
+    const pick=pool[Math.floor(Math.random()*pool.length)];
+    setText("");setPopular(false);
+    setPage(Math.floor(all.indexOf(pick)/24)+1);
+    choose(pick.id);
+    requestAnimationFrame(()=>grid.current?.querySelector<HTMLButtonElement>('[aria-pressed=true]')?.focus());
   }
   function filter(value:string){
     setText(value);
@@ -35,7 +39,15 @@ function Picker({id,choose}:{id:number;choose:(id:number)=>void}){
         onClick={()=>{setPopular(!i);filter("");}}>{label}</button>)}
       <button type="button" onClick={surprise}><Dices size={15}/> Surprise me</button>
     </div>
-    <div ref={grid} className="tb-choices tb-species">
+    <div ref={grid} className="tb-choices tb-species" onKeyDown={e=>{
+      const buttons=Array.from(e.currentTarget.querySelectorAll("button"));
+      const columns=getComputedStyle(e.currentTarget).gridTemplateColumns.split(" ").length;
+      const moves:Record<string,number>={ArrowLeft:-1,ArrowRight:1,ArrowUp:-columns,ArrowDown:columns};
+      if(moves[e.key]){
+        e.preventDefault();
+        buttons[buttons.indexOf(e.target as HTMLButtonElement)+moves[e.key]]?.focus();
+      }
+    }}>
       {results.slice((page-1)*24,page*24).map(p=><button type="button" key={p.id} onClick={()=>choose(p.id)} aria-pressed={p.id===id}>
         <Partner id={p.id}/>{p.name}<Mark active={p.id===id}/></button>)}
     </div>
@@ -45,7 +57,8 @@ function Picker({id,choose}:{id:number;choose:(id:number)=>void}){
   </>;
 }
 
-export default function Editor({save,cancel,mock}:{mock:boolean;save:(entry:Entry)=>void;cancel:()=>void}){
+export default function Editor({save,cancel,mock,cooldown,blocked}:{mock:boolean;blocked:boolean;
+  cooldown:(time?:number,daily?:boolean)=>void;save:(entry:Entry,time?:number,daily?:boolean)=>void;cancel:()=>void}){
   const [pending,setPending]=useState(false);
   const [token,setToken]=useState("");
   const [attempt,setAttempt]=useState(0);
@@ -69,6 +82,9 @@ export default function Editor({save,cancel,mock}:{mock:boolean;save:(entry:Entr
     heading.current?.focus({preventScroll:true});
     heading.current?.closest(".tb-scroll")?.scrollTo(0,0);
   },[step]);
+  useLayoutEffect(()=>{
+    if(error) modal.current?.querySelector('[role="alert"]')?.scrollIntoView({block:"nearest"});
+  },[error]);
   function finish(action:()=>void){
     if(busy.current||closing.current) return;
     closing.current=true;
@@ -76,7 +92,8 @@ export default function Editor({save,cancel,mock}:{mock:boolean;save:(entry:Entr
     if(matchMedia("(prefers-reduced-motion:reduce)").matches||!node.animate) return action();
     node.animate([{opacity:1},{opacity:0,transform:"scale(.99)"}],{duration:130,fill:"forwards"}).onfinish=action;
   }
-  function go(next:number){setToken("");setError("");setStep(next);}
+  const [back,setBack]=useState(false);
+  function go(next:number){setBack(next<step);setToken("");setError("");setStep(next);}
   const last=step===4;
   return <dialog ref={modal} className="tb-modal" data-companion-ignore="" aria-labelledby="tb-step"
     onCancel={e=>{e.preventDefault();finish(cancel);}}>
@@ -87,21 +104,31 @@ export default function Editor({save,cancel,mock}:{mock:boolean;save:(entry:Entr
       const parsed=draftSchema.safeParse(draft);
       if(step>=3&&!parsed.success){setError("Write a message with no more than one blank line between paragraphs.");return;}
       if(!last) return go(step+1);
-      if(!mock&&!token) return;
+      if(blocked||(!mock&&!token)) return;
       busy.current=true;setPending(true);setError("");
+      let timeout:number|undefined;
       try {
         request.current||=crypto.randomUUID();
-        const result=await createTrainerEntry({...draft,request:request.current,website:trap.current?.value??"",token:mock?"preview":token});
-        if("entry" in result){save(result.entry);return;}
-        setError(result.error);
+        // Keep the UUID on retry if the browser loses the response after a commit.
+        const action=createTrainerEntry({...draft,request:request.current,website:trap.current?.value??"",token:mock?"preview":token});
+        const result=await Promise.race([action,new Promise<{error:string;until?:number;daily?:boolean}>(resolve=>{
+          timeout=window.setTimeout(()=>resolve({error:"Signing timed out. Check the book before retrying."}),25000);
+        })]);
+        if("entry" in result){save(result.entry,result.until,result.daily);return;}
+        cooldown(result.until,result.daily);
+        setError(result.error+(result.until?" Retry after "+new Date(result.until).toLocaleString()+".":""));
       } catch {setError("Couldn't reach Trainerbook. Please try again.");}
+      finally {window.clearTimeout(timeout);}
       busy.current=false;setPending(false);reset();
     }}>
       <input hidden style={{display:"none"}} aria-hidden="true" tabIndex={-1} autoComplete="off" name="website" ref={trap}/>
       <div className="tb-bar"><span>Sign Trainerbook</span><small>Step {step+1} / 5</small>
         <button type="button" disabled={pending} aria-label="Close" onClick={()=>finish(cancel)}><X size={20}/></button></div>
+      <div className="tb-progress" role="progressbar" aria-label="Card creation" aria-valuemin={1} aria-valuemax={5} aria-valuenow={step+1}>
+        {steps.map((label,i)=><i key={label} data-phase={i<step?"done":i===step?"now":"next"}/>)}
+      </div>
       <div className="tb-scroll" data-last={last}>
-        <div className="tb-fields" key={step}>
+        <div className="tb-fields" data-back={back} key={step}>
           <h2 id="tb-step" ref={heading} tabIndex={-1}>{steps[step]}</h2>
           {step===0&&<>
             <label>Trainer name <small>Optional</small>
@@ -138,7 +165,7 @@ export default function Editor({save,cancel,mock}:{mock:boolean;save:(entry:Entr
       </div>
       <div className="tb-bottom">
         <button type="button" disabled={pending} className="btn secondary" onClick={()=>step?go(step-1):finish(cancel)}>{step?"Back":"Cancel"}</button>
-        <button className="btn primary" type="submit" disabled={pending||(last&&!mock&&!token)}>{pending?"Signing Trainerbook…":last?"Sign Trainerbook":step===3?"Preview card":"Next"}</button>
+        <button className="btn primary" type="submit" aria-busy={pending} disabled={pending||(last&&(blocked||(!mock&&!token)))}>{pending?"Signing Trainerbook…":last?"Sign Trainerbook":step===3?"Preview card":"Next"}</button>
       </div>
     </form>
   </dialog>;

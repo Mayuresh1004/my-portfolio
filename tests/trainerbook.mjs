@@ -29,3 +29,23 @@ test("verification fails closed on expired, mismatched and offline responses",as
   assert.equal(await check(async()=>{throw Error()}),false);
   assert.equal(await check(async()=>Response.json(ok)),true);
 });
+
+import {trainerId,remaining,invite} from "../src/components/trainerbook/model.ts";
+test("only genuine numbers receive padding",()=>{
+  assert.equal(trainerId(null),"----");
+  assert.equal(trainerId(2),"0002");
+  assert.equal(trainerId(10000),"10000");
+});
+test("retry deadlines expire, round up and reject invalid local values",()=>{
+  assert.equal(remaining(301000,1000),"5m 0s");
+  assert.equal(remaining(1001,1000),"0m 1s");
+  assert.equal(remaining(1000,1000),"");
+  assert.equal(remaining(86400001,0),"");
+  assert.equal(remaining(NaN,0),"");
+});
+test("only an owner alone on page one invites a visitor",()=>{
+  const owner={owner:true};
+  assert.ok(invite(1,[owner]));
+  for(const rows of [[],[{}],[owner,{}]]) assert.ok(!invite(1,rows));
+  assert.ok(!invite(2,[owner]));
+});

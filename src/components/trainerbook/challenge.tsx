@@ -5,6 +5,7 @@ declare global {interface Window {turnstile?:Widget}}
 
 export function Challenge({change,retry}:{change:(s:string)=>void;retry:()=>void}){
   const host=useRef<HTMLDivElement>(null);
+  const [ready,setReady]=useState(false);
   const [failed,setFailed]=useState(false);
   useEffect(()=>{
     let active=true;
@@ -21,7 +22,7 @@ export function Challenge({change,retry}:{change:(s:string)=>void;retry:()=>void
         id=api.render(host.current,{
           sitekey:process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,theme:"dark",action:"trainerbook",
           size:host.current.clientWidth<300?"compact":"flexible",
-          callback:(token:string)=>{if(active){setFailed(false);change(token);}},
+          callback:(token:string)=>{if(active){setReady(true);setFailed(false);change(token);}},
           "expired-callback":fail,"error-callback":fail,"timeout-callback":fail
         });
       } catch {fail();}
@@ -42,6 +43,7 @@ export function Challenge({change,retry}:{change:(s:string)=>void;retry:()=>void
     };
   },[change]);
   return <>
+    {!ready&&!failed&&<small role="status">Waiting for verification…</small>}
     <div ref={host} style={{minHeight:70}}/>
     {failed&&<p role="alert">Verification unavailable. <button type="button" onClick={retry}>Try again</button></p>}
   </>;

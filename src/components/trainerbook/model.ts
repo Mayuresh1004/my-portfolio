@@ -40,3 +40,12 @@ export const size=12;
 export function pageNumber(raw:unknown){
   return typeof raw==="string"&&/^[1-9]\d{0,7}$/.test(raw)?Number(raw):1;
 }
+
+export const trainerId=(id:number|null)=>id===null?"----":String(id).padStart(4,"0");
+export const invite=(page:number,rows:Entry[])=>page===1&&rows.length===1&&rows[0].owner===true;
+export function remaining(until:number,now:number){
+  const seconds=Math.ceil((until-now)/1000);
+  if(!Number.isFinite(seconds)||seconds<=0||seconds>86400) return "";
+  if(seconds>=3600) return Math.floor(seconds/3600)+"h "+Math.floor(seconds%3600/60)+"m";
+  return Math.floor(seconds/60)+"m "+seconds%60+"s";
+}

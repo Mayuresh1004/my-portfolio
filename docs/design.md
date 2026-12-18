@@ -137,15 +137,19 @@ For example, Duel Code could explain the path from submission to Judge0 and how 
 
 Use /journal for writing and /projects/<slug> for deeper case studies. Hide empty sections until they have useful content.
 
-## 7. Trainerbook · Phase 12.2
+## 7. Trainerbook · Phase 12.3
 
 The navbar links to `/trainerbook`. A server page loads Silkscreen locally under its bundled OFL license. Geist Mono handles the inset identity rows and Geist Sans keeps the dialogue readable. Six independent themes use stepped frames, horizontal texture and a faint ball watermark. Show twelve cards per page, two columns above 760px, newest first. Long messages expand in place.
 
 The client book opens a lazy native modal. The five steps cover optional name and trainer, partner, color, required message and final review. Both views render the same TrainerCard. Names default to Anonymous Trainer. The limits are 24 and 280 respectively. Blank messages cannot be saved. Unsaved previews show dashes for their ID. Dates use Mumbai time.
 
-The server reads one uncached page with an exact visible count. The owner (0001, Red and Lucario, Obsidian) sorts first, followed by creation time and ID descending. The page lives in the URL. Only public fields cross the server boundary. Entries are signatures, not unique visitors.
+The server reads one uncached page with an exact visible count. The owner (0001, Red and the database-selected partner, currently Charizard, Obsidian) sorts first, followed by creation time and ID descending. The page lives in the URL. Only public fields cross the server boundary. Entries are signatures, not unique visitors.
 
 Final review loads a dark managed Turnstile widget. A Server Action checks the strict Zod schema, honeypot, verification result and trusted proxy address. PostgreSQL serializes inserts per HMAC digest and deduplicates request UUIDs. Success refreshes the book and highlights the saved entry. Failures preserve the draft. Dashboard moderation controls visibility. Missing credentials disable signing. Explicit development mock mode retains one preview in memory. Old previews remain private. See [setup and moderation](trainerbook-setup.md).
+
+The empty second column invites visitors only while the owner is the sole entry and signing is available. Partner buttons support keyboard, pointer and touch greetings. The pause control and reduced-motion preference suppress sprite movement while preserving text feedback. The editor shows five progress segments, reveals random picks and keeps drafts through verification retries. In-page confirmation uses the returned trainer ID. Page changes use the router and keep the shared player mounted.
+
+Apply `002_trainerbook_cooldown.sql` after 001 and before deploying the new action. The timed RPC wraps the original signing function under its transaction lock and returns the later of the short and rolling daily deadlines. The browser remembers only an expiration timestamp for display. The database enforces both limits. The countdown stops at expiry or unmount and never polls Supabase.
 
 Run `pnpm generate:pokemon` to refresh the 1,025-species snapshot using the paginated PokéAPI species endpoint. Normal builds use the checked-in data. The picker searches locally and renders 24 choices per page. The 24 popular sprites are local copies of the static front sprites from https://github.com/PokeAPI/sprites. Other IDs load from that repository on demand. Change the sprite resolver in `model.ts` to switch hosts. Failed images use a neutral fallback. Credit and review the artwork permissions before public release.
 

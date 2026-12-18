@@ -94,6 +94,7 @@ export function Partner({id,portrait=false}:{id:number;portrait?:boolean}){
     crossOrigin={portrait?"anonymous":undefined}
     style={portrait?placement(box??[12,12,84,84],96):undefined}
     onLoad={event=>{
+      event.currentTarget.dataset.ready="true";
       if(!portrait||box) return;
       measure(event.currentTarget).then(bounds=>{
         if(bounds){partners[id]=bounds;setBox(bounds);}
