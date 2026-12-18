@@ -19,7 +19,7 @@ export default function Home() {
     <TrainerIntro/>
     <script dangerouslySetInnerHTML={{__html:startup}}/>
     <Navbar/>
-    <main>
+    <main id="main-content" tabIndex={-1}>
       <HeroBanner/>
       <section aria-labelledby="name" className="intro">
         <div className="identity">

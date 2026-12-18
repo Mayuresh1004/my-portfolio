@@ -1,5 +1,5 @@
 import { SectionSprite } from "../section-sprite";
-import Link from "next/link";
+import { ListLink } from "../list-link";
 import { ArrowUpRight } from "lucide-react";
 import { orderedProjects } from "@/data/projects";
 import { ProjectCard } from "./project-card";
@@ -16,9 +16,9 @@ export function ProjectsSection() {
       <div className="project-grid">
         {featured.map(project => <ProjectCard key={project.slug} project={project} />)}
       </div>
-      <Link className="all-projects" href="/projects">
+      <ListLink className="all-projects" href="/projects">
         View all projects <ArrowUpRight aria-hidden="true" size={16} />
-      </Link>
+      </ListLink>
     </section>
   );
 }

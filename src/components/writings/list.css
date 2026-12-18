@@ -1,11 +1,7 @@
-.work[aria-current="location"] {color:var(--fg)}
-.work[aria-current="location"]::after {transform:none}
-#writings,.writing-index {padding-bottom:56px}
+#writings,.writing-index {padding-bottom:var(--section-end)}
 #writings h2 {padding-bottom:8px}
-.writing-lead {display:flex;align-items:flex-end;justify-content:space-between;margin:30px 0 10px}
-.writing-lead h1 {font-size:clamp(30px,4vw,36px);margin:0}
+.writing-lead {display:flex;align-items:flex-end;justify-content:space-between}
 .writing-lead a {width:44px;height:44px;display:grid;place-items:center;color:var(--secondary)}
-.writing-index>p,.writing-empty {color:var(--secondary);font-size:15px;line-height:1.7}
 .writing-empty {margin-top:14px}
 .writing-index .filters {margin:16px 0 4px}
 .writing-results h2 {font:500 14px/22px var(--mono),monospace;color:var(--muted);padding:22px 0 2px;letter-spacing:0}

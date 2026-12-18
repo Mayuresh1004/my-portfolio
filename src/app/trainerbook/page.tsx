@@ -1,3 +1,5 @@
+import Link from "next/link";
+import {ArrowLeft} from "lucide-react";
 import {Suspense} from "react";
 import {Skeleton} from "@/components/trainerbook/skeleton";
 import {redirect} from "next/navigation";
@@ -17,9 +19,9 @@ export default async function Trainerbook({searchParams}:{searchParams:Promise<{
   if(raw!==undefined&&raw!==String(page)) redirect("/trainerbook");
   return <>
     <Navbar/>
-    <main className={"tb "+pixel.variable}>
-      <span className="command"><b>$</b> cat trainerbook.log</span>
-      <h1>Trainerbook</h1>
+    <main id="main-content" tabIndex={-1} className={"tb "+pixel.variable}>
+      <Link href="/" className="home-link"><ArrowLeft size={15} aria-hidden="true"/>Back to home</Link>
+      <h1><span className="command" aria-hidden="true"><b>$</b> cat trainerbook.log</span>Trainerbook</h1>
       <p>Choose your partner, leave a message and become part of my journey.</p>
       <Suspense fallback={<Skeleton/>}><Results page={page}/></Suspense>
     </main>

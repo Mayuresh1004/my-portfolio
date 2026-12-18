@@ -1,3 +1,4 @@
+import { SkipToContent } from "@/components/footer-controls";
 import {RadioProvider} from "@/components/mayufm/radio";
 import { Footer } from "@/components/footer";
 import type { Metadata, Viewport } from "next";
@@ -22,6 +23,7 @@ export const viewport: Viewport = {themeColor:"#09090B"};
 export default function Layout({children}: {children: React.ReactNode}) {
   return <html lang="en" className={sans.variable + " " + mono.variable}>
     <body id="top" className="mx-auto max-w-[968px] px-4 sm:px-6">
+      <SkipToContent/>
       <RadioProvider>{children}</RadioProvider>
       <Footer />
     </body>

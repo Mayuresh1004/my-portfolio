@@ -15,9 +15,26 @@ export function CopyEmailButton({email,hero=false}: {email:string; hero?:boolean
     window.clearTimeout(timer.current);
     let feedback = "Copied!";
     try {
-      await navigator.clipboard.writeText(email);
+      if(navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        // Keep the legacy fallback inside the original user activation.
+        const previous=document.activeElement;
+        const field=document.createElement("textarea");
+        field.value=email;
+        field.readOnly=true;
+        field.style.cssText="position:fixed;top:0;left:-10000px;opacity:0";
+        document.body.append(field);
+        try {
+          field.select();
+          if(!document.execCommand("copy")) feedback="Couldn’t copy email.";
+        } finally {
+          field.remove();
+          if(previous instanceof HTMLElement) previous.focus({preventScroll:true});
+        }
+      }
     } catch {
-      feedback = "Copy failed";
+      feedback = "Couldn’t copy email.";
     }
     if (attempt.current !== id) return;
     setMessage(feedback);
@@ -47,4 +64,14 @@ export function BackToTop() {
       Back to top <ArrowUp size={15} aria-hidden="true"/>
     </a>
   );
+}
+
+export function SkipToContent(){
+  return <a className="skip-main" href="#main-content" onClick={event=>{
+    const main=document.getElementById("main-content");
+    if(!main||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey) return;
+    event.preventDefault();
+    main.focus({preventScroll:true});
+    main.scrollIntoView({block:"start"});
+  }}>Skip to content</a>;
 }

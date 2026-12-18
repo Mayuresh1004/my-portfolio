@@ -18,7 +18,7 @@ export default function Writings() {
   const items = writings(true);
   return <>
     <Navbar/>
-    <main className="writing-index">
+    <main id="main-content" tabIndex={-1} className="writing-index">
       <Link href="/" className="home-link"><ArrowLeft size={15}/>Back to home</Link>
       <div className="writing-lead">
         <h1><span className="command" aria-hidden="true"><b>$</b> ls -la ./writings</span>Writings</h1>

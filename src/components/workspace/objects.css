@@ -48,15 +48,18 @@
 }
 @keyframes desk-reveal {from {opacity:0;transform:translateY(3px)}}
 .desk-hint {display:none}
-@media(min-width:1340px){
+@media(min-width:1340px) and (hover:hover) and (pointer:fine){
   .desk-hint {
     display:block;position:absolute;top:24%;left:calc(100% + 18px);width:150px;
     transform:rotate(-6deg);pointer-events:none;user-select:none;
-    color:var(--secondary);font:italic 15px/1.35 "Segoe Print","Bradley Hand",cursive;
+    color:var(--secondary);font:var(--note-font);
     opacity:0;transition:opacity 340ms ease-out
   }
   .desk-hint svg {width:90px;margin:2px 0 0 -10px}
-  .workspace-shell:has([data-discover=true]) .desk-hint {opacity:.8}
+  html:not([data-identifying]):not(:has(.fm-note[data-note=pending])) .workspace-shell:has([data-discover=true]) .desk-hint {opacity:.8}
+  @media(prefers-reduced-motion:no-preference){
+    html:not([data-identifying]):has(.fm-note[data-note=show]) .workspace-shell:has([data-discover=true]) .desk-hint {transition-delay:2.6s}
+  }
 }
 @media(prefers-reduced-motion:reduce){
   .sip-steam {display:none}

@@ -1,4 +1,4 @@
-#experience {padding-bottom:48px;scroll-margin-top:16px}
+#experience {padding-bottom:var(--section-end);scroll-margin-top:16px}
 #experience h2 {padding-bottom:22px}
 .job {position:relative;padding-left:30px;color:var(--secondary);font-size:14px}
 .job:not(:last-child) {padding-bottom:32px}

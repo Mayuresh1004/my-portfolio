@@ -47,7 +47,7 @@ export default async function ArticlePage({params}:Props) {
     author:{"@type":"Person",name:author},image:item.cover ? site.domain+item.cover : undefined};
   return <>
     <Navbar/>
-    <main className="reader">
+    <main id="main-content" tabIndex={-1} className="reader">
       <ReadingProgress/>
       {isPublic(item) && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>}
       <article>

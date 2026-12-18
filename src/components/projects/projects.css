@@ -1,16 +1,14 @@
-.project-section,.project-index {padding-bottom:64px}
+.project-section,.project-index {padding-bottom:var(--section-end)}
 .project-section h2 {padding-bottom:22px}
-.project-index h1 {font-size:clamp(28px,4vw,36px);margin:30px 0 12px}
 .project-index .filters {margin-bottom:22px}
-.home-link,.all-projects,.project-body a {
+.all-projects,.project-body a {
   display:inline-flex;align-items:center;gap:8px;transition:color var(--quick),background-color var(--quick),border-color var(--quick),transform var(--quick)
 }
-.home-link {min-height:44px;color:var(--secondary);font-size:14px}
 .all-projects {
   display:flex;width:fit-content;margin:32px auto 0;min-height:44px;padding:0 21px;
   background:var(--raised);border:1px solid #36363d;border-radius:999px;font-size:14px;font-weight:500;
 }
-.home-link svg,.all-projects svg,.project-body h3 svg {transition:transform var(--normal),color var(--normal)}
+.all-projects svg,.project-body h3 svg {transition:transform var(--normal),color var(--normal)}
 .project-grid {display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 .project-result:not([hidden]) {display:grid}
 @media(min-width:728px) {
@@ -87,7 +85,7 @@
 @media (hover:hover) and (pointer:fine) {
   .project-card:hover {border-color:color-mix(in srgb,var(--project-accent) 34%,var(--border))}
   .project-card:hover .project-tech:not(:hover,:focus-visible,[aria-expanded=true]) {--step:3px}
-  .project-card:hover footer a,.home-link:hover {color:var(--fg)}
+  .project-card:hover footer a {color:var(--fg)}
   .project-body footer a:hover,.project-card:hover h3 svg {color:var(--project-accent)}
   .project-tech:hover {--step:var(--spread,13px)}
   .project-tech:hover .tech-orb {color:var(--brand,var(--fg))}
@@ -100,7 +98,6 @@
     .tech-orb:hover {--lift:-3px;--zoom:1.08}
     .project-card:hover h3 svg,.all-projects:hover svg {transform:translate(2px,-2px)}
     .project-body footer a:hover {transform:translateY(-2px)}
-    .home-link:hover svg {transform:translateX(-2px)}
   }
 }
 @media(prefers-reduced-motion:no-preference) {

@@ -1,6 +1,6 @@
 import { SectionSprite } from "../section-sprite";
 import Image from "next/image";
-import Link from "next/link";
+import { ListLink } from "../list-link";
 import { ArrowUpRight, Cloud, FileCode2, Network, Server, Terminal } from "lucide-react";
 import { isPublic, writings, type Writing } from "@/lib/writings/content";
 import "./list.css";
@@ -28,7 +28,7 @@ function Thumbnail({item}:{item:Writing}) {
 }
 
 export function Row({item,index=false}:{item:Writing;index?:boolean}) {
-  return <Link className="writing-row" href={"/writings/"+item.slug}>
+  return <ListLink className="writing-row" href={"/writings/"+item.slug}>
     <Thumbnail item={item}/>
     <div className="writing-info">
       <h3>{item.title}</h3>
@@ -36,7 +36,7 @@ export function Row({item,index=false}:{item:Writing;index?:boolean}) {
       <Byline item={item}/>
     </div>
     <ArrowUpRight aria-hidden="true" size={19}/>
-  </Link>;
+  </ListLink>;
 }
 
 export function Empty() {
@@ -48,6 +48,6 @@ export function WritingsSection() {
   return <section id="writings" aria-labelledby="writings-title">
     <h2 id="writings-title"><span className="command" aria-hidden="true"><b>$</b> ls ./writings</span>Writings<SectionSprite placement="writings" /></h2>
     {latest.length ? latest.map(item=><Row item={item} key={item.slug}/>) : <Empty/>}
-    <Link className="all-projects" href="/writings">View all writings <ArrowUpRight aria-hidden="true" size={16}/></Link>
+    <ListLink className="all-projects" href="/writings">View all writings <ArrowUpRight aria-hidden="true" size={16}/></ListLink>
   </section>;
 }

@@ -23,6 +23,7 @@ export function Tooltip({label, children, feedback="", prefix}: {
       const box = node.parentElement!.getBoundingClientRect();
       const half = node.offsetWidth / 2 + 8;
       const center = Math.max(half,Math.min(document.documentElement.clientWidth-half,box.left+box.width/2));
+      // top/left values are relative to the trigger, including when it scrolls.
       node.style.left = (center-box.left)+"px";
       node.dataset.below = String(box.top < node.offsetHeight + 12);
     }
@@ -32,9 +33,11 @@ export function Tooltip({label, children, feedback="", prefix}: {
     position();
     document.addEventListener("keydown",dismiss);
     window.addEventListener("resize",position);
+    window.addEventListener("scroll",position,{passive:true,capture:true});
     return ()=>{
       document.removeEventListener("keydown",dismiss);
       window.removeEventListener("resize",position);
+      window.removeEventListener("scroll",position,true);
     };
   },[open,text]);
 
@@ -47,7 +50,7 @@ export function Tooltip({label, children, feedback="", prefix}: {
         setTrigger("hover");setDismissed(false);
       }
     }}
-    onPointerLeave={()=>setTrigger(null)}>
+    onPointerLeave={()=>setTrigger(current=>current==="focus"?"focus":null)}>
     {children}
     <TooltipBubble ref={tip} data-open={open}
       data-immediate={Boolean(feedback) || trigger==="focus"}>{!feedback && prefix && <span className="tip-prefix">{prefix}</span>}{text}</TooltipBubble>

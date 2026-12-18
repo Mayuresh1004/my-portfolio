@@ -5,6 +5,8 @@
   --bg:#09090b; --surface:#101012; --raised:#18181b;
   --fg:#fafafa; --secondary:#a1a1aa; --muted:#90909a;
   --border:#27272a; --subtle:#1c1c1f; --accent:#ffcb05;
+  --section-end:56px;
+  --note-font:italic 15px/1.35 "Segoe Print","Bradley Hand",cursive;
   --duration-instant:100ms; --duration-fast:150ms; --duration-normal:200ms;
   --duration-medium:300ms; --duration-slow:450ms;
   --ease-out:cubic-bezier(.16,1,.3,1);
@@ -27,8 +29,8 @@ nav,#links {gap:28px;font-weight:500;font-size:14px;color:var(--secondary)}
 #links button,.work {min-height:44px;display:flex;align-items:center;position:relative;transition:color var(--quick)}
 #links small {display:none}
 .work::after {content:"";position:absolute;bottom:8px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--normal)}
-.work[aria-current="page"] {color:var(--fg)}
-.work[aria-current="page"]::after,.work:focus-visible::after {transform:none}
+.work[aria-current] {color:var(--fg)}
+.work[aria-current]::after,.work:focus-visible::after {transform:none}
 .round {width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--secondary);
   transition:color var(--quick),background var(--quick),transform var(--quick)}
 .audio {margin-inline:-10px}
@@ -39,8 +41,8 @@ nav,#links {gap:28px;font-weight:500;font-size:14px;color:var(--secondary)}
   background:var(--raised);color:var(--fg);border:1px solid #38383e;border-radius:6px;padding:5px 9px;
   transition:opacity var(--quick),transform var(--quick),visibility var(--quick)}
 .tip[data-below=true] {top:calc(100% + 4px);bottom:auto}
-.tip[data-open=true] {visibility:visible;opacity:1;transform:translate(-50%,0);transition-delay:250ms}
-.hint:focus-within .tip {transition-delay:0ms}
+.tip[data-open=true] {visibility:visible;opacity:1;transform:translate(-50%,0);transition-delay:120ms}
+.hint .tip[data-immediate=true] {transition-delay:0ms}
 .scene {aspect-ratio:2048/695;background:var(--surface)}
 .scene img {transition:transform var(--duration-slow) var(--ease-smooth)}
 .intro {padding:30px 0 38px;border-bottom:1px dashed var(--border)}
@@ -53,6 +55,18 @@ nav,#links {gap:28px;font-weight:500;font-size:14px;color:var(--secondary)}
 .cursor-mark {display:inline-block;width:.45em;height:.084em;margin-left:.09em;background:var(--accent)}
 .identity,.details,.actions {animation:enter var(--duration-medium) var(--ease-out) backwards}
 h1 {font-size:48px;font-weight:650;letter-spacing:-.055em;line-height:1.14;margin:10px 0 6px}
+/* Archive and guestbook headers share the same baseline and return link. */
+:is(.project-index,.writing-index,.tb) h1 {font-size:clamp(30px,4vw,36px);margin:0}
+.project-index h1,.writing-lead,.tb h1 {margin:30px 0 10px}
+:is(.writing-index,.tb)>p,.writing-empty,.tb-empty {font-size:15px;line-height:1.7;color:var(--secondary)}
+.home-link {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--secondary);font-size:14px;transition:color var(--quick)}
+.home-link svg {transition:transform var(--normal)}
+@media (hover:hover) and (pointer:fine) {
+  .home-link:hover {color:var(--fg)}
+  @media(prefers-reduced-motion:no-preference) {
+    .home-link:hover svg {transform:translateX(-2px)}
+  }
+}
 .role {font-size:18px;color:#dedee3;letter-spacing:-.025em;font-weight:500;line-height:1.4}
 .details {animation-delay:50ms;color:var(--secondary);font-size:16px;max-width:56ch;line-height:1.65;margin-top:12px}
 .location {margin-top:16px;font:13px/20px var(--mono),monospace;color:var(--secondary)}
@@ -73,14 +87,14 @@ h2 {padding:32px 0 96px;border-top:1px dashed var(--border);font-size:23px;font-
   .brand:hover img {transform:rotate(-6deg) scale(1.06);border-color:var(--fg)}
   .work:hover::after {transform:none}
   .round:hover {background:var(--raised);color:var(--fg)}
-  .primary:hover {background:#dedee2}
-  .primary:hover svg {transform:translate(2px,-2px)}
-  .actions .secondary:hover {border-color:var(--muted);background:var(--surface)}
-  .actions .secondary:hover svg {transform:translateY(2px)}
+  .primary:not(:disabled,[aria-disabled=true]):hover {background:#dedee2}
+  .actions .primary:not(:disabled,[aria-disabled=true]):hover svg {transform:translate(2px,-2px)}
+  .actions .secondary:not(:disabled,[aria-disabled=true]):hover {border-color:var(--muted);background:var(--surface)}
+  .actions .secondary:not(:disabled,[aria-disabled=true]):hover svg {transform:translateY(2px)}
   .scene:hover img {transform:scale(1.01)}
 }
 header .brand:active img {transform:scale(.94)}
-.actions .btn:active {transform:scale(.98)}
+
 @media(max-width:639px) {
   header {height:64px;margin:2px 0 8px}
   .brand {font-size:17px}
@@ -199,4 +213,36 @@ header .brand:active img {transform:scale(.94)}
   .stack ul {gap:8px}
   .stack li {padding:4px 7px;font-size:12px;gap:5px}
   .stack svg {width:14px;height:14px}
+}
+
+.skip-main {
+  position:fixed;top:10px;left:12px;z-index:2147483646;padding:10px 16px;
+  background:var(--accent);color:var(--bg);font-weight:600;border-radius:7px;
+  transform:translateY(-160%)
+}
+.skip-main:focus {transform:none}
+#main-content:focus-visible {outline-offset:2px}
+.btn[aria-disabled=true] {cursor:not-allowed}
+@keyframes route-enter {from {opacity:.65;translate:0 6px}}
+@media(prefers-reduced-motion:no-preference) {
+  /* Animate a newly mounted page only. Keep the reader's fixed progress bar stationary. */
+  :is(main.project-index,main.writing-index,main.tb,main.missing-route,main.reader>article) {
+    animation:route-enter var(--duration-normal) var(--ease-out)
+  }
+  :is(.btn,.round,.social-action,.filters button,.tb-pages button,.tb-bar button):not(:disabled,[aria-disabled=true]) {
+    transition-property:color,background-color,border-color,transform,scale;
+    transition-duration:150ms,150ms,150ms,150ms,100ms
+  }
+  :is(.btn,.round,.social-action,.filters button,.tb-pages button,.tb-bar button):not(:disabled,[aria-disabled=true]):active {
+    scale:.97
+  }
+}
+.missing-route {min-height:56svh;padding:48px 0 72px;display:grid;place-items:center;align-content:center;text-align:center}
+.missing-route h1 {position:relative;font:650 clamp(78px,10vw,110px)/1 var(--geist);letter-spacing:-.065em;margin:8px 0 16px}
+.missing-route img {position:absolute;bottom:-5%;right:-.65em;width:.94em;image-rendering:pixelated}
+.missing-route h2 {border:0;padding:0}
+.missing-route p {max-width:40ch;margin:10px auto 26px;line-height:1.65;color:var(--secondary);text-wrap:balance}
+.missing-route>div {display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+@media(hover:hover) and (pointer:fine) {
+  .missing-route .secondary:hover {background:var(--surface);border-color:var(--muted)}
 }

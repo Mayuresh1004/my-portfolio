@@ -15,7 +15,7 @@ export const metadata = {
 export default function ProjectsPage() {
   return <>
     <Navbar />
-    <main className="project-index">
+    <main id="main-content" tabIndex={-1} className="project-index">
       <Link href="/" className="home-link"><ArrowLeft size={15} aria-hidden="true" />Back to home</Link>
       <h1><span className="command" aria-hidden="true"><b>$</b> ls -la ./projects</span>All Projects</h1>
       <ProjectFilters categories={categories} items={orderedProjects.map(project => ({

@@ -1,10 +1,9 @@
-.tb {padding:34px 0 52px;min-height:55vh}
-.tb>p,.tb-empty,.tb-fields p {color:var(--secondary);line-height:1.6}
+.tb {padding-bottom:var(--section-end);min-height:55vh}
+.tb-fields p {color:var(--secondary);line-height:1.6}
 .tb-summary,.tb-id,.tb-bar,.tb-bottom,.tb-tabs,.tb-pages,.tb-pages span {display:flex;align-items:center}
 .tb-summary {justify-content:space-between;gap:16px;margin:22px 0 24px;flex-wrap:wrap}
 .tb-summary p,.tb small,.tb-selection {font:12px/1.55 var(--mono),monospace;color:#b5b5bf}
 .tb button {cursor:pointer}
-.tb .primary:hover {background:var(--accent)}
 .tb-empty {padding:68px 16px;text-align:center;border-block:1px dashed var(--border)}
 .tb-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .tb [data-theme] {
@@ -102,16 +101,14 @@ html:has(.tb-modal[open]) {overflow:hidden}
 .tb-fields .tb-pages span {gap:1px}
 @media(hover:hover){
   .tb-cards .tb-card:hover {transform:translateY(-2px);background:white}
-  .tb-choices button:hover {transform:translateY(-2px);border-color:var(--accent)}
-  .tb .secondary:hover,.tb-pages button:enabled:not([aria-current]):hover,.tb-bar button:hover {background:#2d2d33}
+  .tb-choices button:enabled:hover {transform:translateY(-2px);border-color:var(--accent)}
+  .tb .secondary:enabled:hover,.tb-pages button:enabled:not([aria-current]):hover,.tb-bar button:enabled:hover {background:#2d2d33}
 }
 @media(min-width:761px) and (max-width:935px){
   .tb-species {grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media(max-width:760px){
   .tb-cards {grid-template-columns:1fr}
-  .tb h1 {font-size:38px}
-  .tb {padding-top:24px}
   .tb-modal {width:100%;height:100dvh;border:0;border-radius:0}
   .tb-modal form {height:100%;max-height:100%}
   .tb-scroll {display:flex;flex:1;flex-direction:column;align-items:stretch;gap:20px;padding:16px}
@@ -138,7 +135,7 @@ html:has(.tb-modal[open]) {overflow:hidden}
   .tb-card[data-fresh=true] {animation:tb-enter .2s ease-out,tb-created 2.6s ease-out}
 }
 @media(prefers-reduced-motion:reduce){
-  .tb-choices button:hover,.tb-cards .tb-card:hover {transform:none}
+  .tb-choices button:enabled:hover,.tb-cards .tb-card:hover {transform:none}
 }
 .tb .tb-id .tb-owner {color:#ffda72;font-size:.76em;white-space:nowrap}
 .tb-book button:disabled,.tb-modal button:disabled {opacity:.55;cursor:not-allowed}
@@ -151,7 +148,7 @@ html:has(.tb-modal[open]) {overflow:hidden}
 .tb-success {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;color:var(--accent);border:1px solid #7a6631;font:14px/1.6 var(--mono)}
 .tb-success button {padding:8px}
 .tb-invite {align-self:stretch;border:1px dashed #50505a;text-align:center;display:grid;place-items:center;align-content:center;gap:12px}
-.tb-invite .primary:hover {color:#111}
+@media(hover:hover) and (pointer:fine){.tb-invite .primary:enabled:hover {color:#111;background:var(--accent)}}
 .tb-invite p {max-width:32ch;color:var(--secondary);font-size:14px}
 .tb-invite .btn {background:#222228;color:#eee;border:1px solid #48484e}
 .tb-skeleton {aspect-ratio:1.65;border:3px solid #303037;display:grid;gap:12px;grid-template-rows:1fr 5fr 2fr}
@@ -181,7 +178,7 @@ html:has(.tb-modal[open]) {overflow:hidden}
   .tb-book .btn svg {transition:rotate .18s}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .tb-book .btn:hover svg {rotate:90deg}
+  .tb-book .btn:enabled:hover svg {rotate:90deg}
   .tb-cards .tb-card:hover {transform:translateY(-3px);background:var(--edge)}
   .tb-cards .tb-card:hover .tb-face {box-shadow:inset 0 0 12px color-mix(in srgb,var(--edge) 25%,transparent)}
   .tb-book[data-paused=false] .tb-card:hover .tb-greet {animation:tb-hop .3s ease-out}
