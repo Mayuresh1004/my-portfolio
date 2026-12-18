@@ -78,3 +78,11 @@
 @media(min-width:768px) and (max-width:840px) {
   .gh-days,.gh-axis {--size:calc((100cqw - 28px) / var(--cols) - 3px)}
 }
+
+@media(max-width:420px) {
+  .gh-controls {flex-wrap:wrap;row-gap:3px}
+  .gh-controls button,.gh-controls a,.gh-year select {min-height:44px}
+  .gh-controls>a,.gh-controls>.hint>a {margin-right:0}
+  .gh-year {max-width:100%}
+  .gh-scroll {min-width:0}
+}

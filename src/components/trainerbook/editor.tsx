@@ -79,6 +79,34 @@ export default function Editor({save,cancel,mock,cooldown,blocked}:{mock:boolean
     return ()=>dialog.close();
   },[]);
   useLayoutEffect(()=>{
+    // iOS can shrink and pan the visual viewport without resizing the CSS viewport.
+    const dialog=modal.current;
+    const viewport=window.visualViewport;
+    if(!dialog||!viewport) return;
+    const compact=matchMedia("(max-width:760px), (max-height:480px) and (pointer:coarse)");
+    function sync(){
+      if(!dialog||!viewport) return;
+      const editing=dialog.contains(document.activeElement)&&document.activeElement?.matches("input:not([hidden]),textarea");
+      if(compact.matches&&editing&&viewport.scale===1&&innerHeight-viewport.height>90){
+        dialog.style.setProperty("--tb-visible-height",Math.floor(viewport.height)+"px");
+        dialog.style.setProperty("--tb-visible-top",Math.floor(viewport.offsetTop)+"px");
+      }else{
+        dialog.style.removeProperty("--tb-visible-height");
+        dialog.style.removeProperty("--tb-visible-top");
+      }
+    }
+    viewport.addEventListener("resize",sync);
+    viewport.addEventListener("scroll",sync);
+    dialog.addEventListener("focusin",sync);
+    compact.addEventListener("change",sync);
+    return ()=>{
+      viewport.removeEventListener("resize",sync);
+      viewport.removeEventListener("scroll",sync);
+      dialog.removeEventListener("focusin",sync);
+      compact.removeEventListener("change",sync);
+    };
+  },[]);
+  useLayoutEffect(()=>{
     heading.current?.focus({preventScroll:true});
     heading.current?.closest(".tb-scroll")?.scrollTo(0,0);
   },[step]);

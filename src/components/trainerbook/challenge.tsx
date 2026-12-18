@@ -44,7 +44,7 @@ export function Challenge({change,retry}:{change:(s:string)=>void;retry:()=>void
   },[change]);
   return <>
     {!ready&&!failed&&<small role="status">Waiting for verification…</small>}
-    <div ref={host} style={{minHeight:70}}/>
+    <div ref={host} className="tb-captcha" style={{minHeight:70}}/>
     {failed&&<p role="alert">Verification unavailable. <button type="button" onClick={retry}>Try again</button></p>}
   </>;
 }

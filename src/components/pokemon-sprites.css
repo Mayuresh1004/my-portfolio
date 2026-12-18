@@ -13,8 +13,6 @@
 }
 .pokemon-sprite .tip[data-open=true] {transition-delay:120ms}
 .pokemon-sprite .tip-prefix {color:var(--secondary)}
-.identity-prompt {display:flex;align-items:end;gap:10px}
-.pokemon-hero {--sprite-width:48px;--sprite-ratio:47/63}
 .about,.project-section h2,#experience h2 {position:relative}
 .pokemon-about,.pokemon-projects,.pokemon-experience,.pokemon-footer {position:absolute}
 .pokemon-about,.pokemon-projects,.pokemon-footer {right:3%;bottom:100%}
@@ -31,7 +29,6 @@
 .sprite-motion:hover {color:var(--fg)}
 .site-footer:has(.pokemon-footer) {margin-top:26px}
 @media (max-width:639px) {
-  .pokemon-hero {--sprite-width:38px}
   .pokemon-about {--sprite-width:40px}
   .pokemon-stack {--sprite-width:41px}
   .pokemon-projects {--sprite-width:49px}

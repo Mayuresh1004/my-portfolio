@@ -23,11 +23,8 @@ export default function Home() {
       <HeroBanner/>
       <section aria-labelledby="name" className="intro">
         <div className="identity">
-          <div className="identity-prompt">
-            <SectionSprite placement="hero"/>
-            <div className="prompt" aria-hidden="true">
-              <span>mayuresh@mayulabs</span>:<i>~</i><b>$</b> whoami
-            </div>
+          <div className="prompt" aria-hidden="true">
+            <span>mayuresh@mayulabs</span>:<i>~</i><b>$</b> whoami
           </div>
           <h1 id="name">Hey, I&rsquo;m {site.name}<span className="cursor-mark" aria-hidden="true" /></h1>
           <p className="role">{site.role}</p>

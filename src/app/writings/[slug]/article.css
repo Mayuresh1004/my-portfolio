@@ -96,3 +96,8 @@
   .code-block,.terminal-output {font-size:13px}
   .code-bar {padding:0 10px;gap:5px}
 }
+
+@media(max-width:639px) {
+  .sharing,.code-bar {flex-wrap:wrap}
+  .code-bar>span {min-width:0;overflow-wrap:anywhere}
+}

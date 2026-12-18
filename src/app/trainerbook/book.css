@@ -187,3 +187,15 @@ html:has(.tb-modal[open]) {overflow:hidden}
   .tb-invite {width:100%;max-width:520px;margin:auto;padding:16px;gap:8px}
   .tb-preview .tb-card {flex-shrink:0}
 }
+
+@media(max-width:760px), (max-height:480px) and (pointer:coarse) {
+  .tb-modal {inset:var(--tb-visible-top,0px) 0 auto;margin:0 auto;width:100%;height:var(--tb-visible-height,100dvh);border:0;border-radius:0}
+  .tb-modal form {height:100%;max-height:100%}
+  .tb-scroll {flex:1;min-height:0;min-width:0}
+  .tb-fields {min-width:0}
+  .tb-bar,.tb-bottom,.tb-scroll {padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
+  .tb-bar {padding-top:max(4px,env(safe-area-inset-top))}
+  .tb-bar button {min-width:44px;min-height:44px}
+  .tb-bottom {padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .tb-captcha {max-width:100%;overflow-x:auto}
+}

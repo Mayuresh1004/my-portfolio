@@ -5,7 +5,6 @@ import "./pokemon-sprites.css";
 
 const path = "/assets/sprites/";
 const sprites = {
-  hero: { file: "lucario.gif", name: "Lucario", number: "0448", eager: true },
   about: { file: "eevee.gif", name: "Eevee", number: "0133" },
   stack: { file: "rotom.gif", name: "Rotom", number: "0479" },
   projects: { file: "gliscor.gif", name: "Gliscor", number: "0472" },

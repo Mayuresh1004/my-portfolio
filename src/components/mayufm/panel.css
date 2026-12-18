@@ -87,3 +87,11 @@
   .fm-panel button:active {transform:none}
   .fm-panel::backdrop {animation:none;transition:none}
 }
+
+@media (max-width:639px), (max-height:480px) and (pointer:coarse) {
+  .fm-title {position:sticky;top:0;z-index:1;background:var(--surface)}
+  .fm-title button {min-width:44px;min-height:44px}
+}
+@media (max-height:480px) and (pointer:coarse) {
+  .fm-art {max-height:84px}
+}
