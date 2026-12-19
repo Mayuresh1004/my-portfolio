@@ -65,3 +65,45 @@
   .sip-steam {display:none}
   .desk-panel,.desk-object,.desk-hint {transition:none;animation:none}
 }
+
+/* Phase 13.4 — Workspace touch accessibility */
+.desk-lamp-target {min-width:44px;min-height:44px}
+
+@media(max-width:639px){
+  .desk-books-target {display:none}
+  .desk-photo-target {
+    left:14.6%!important;
+    top:34%!important;
+    translate:0 -50%;
+    width:max(25px,5.2%)!important;
+    height:max(25px,17%)!important;
+    clip-path:none;
+  }
+  .desk-hat-target {min-width:36px;min-height:40px}
+  .desk-pokedex-target {
+    min-width:38px;
+    min-height:36px;
+    clip-path:ellipse(50% 48%);
+  }
+  .desk-mug-target {
+    min-width:36px;
+    min-height:36px;
+    clip-path:ellipse(50% 48%);
+  }
+  .desk-lamp-target {
+    clip-path:ellipse(47% 40% at 52% 57%);
+  }
+}
+
+@media(max-width:480px){
+  .desk-hat-target {
+    min-width:28px;
+    min-height:32px;
+    left:max(22.32%,calc(14.6% + 40px))!important;
+  }
+  .desk-lamp-target {
+    min-width:32px;
+    min-height:32px;
+    top:max(48.1%,calc(34% + 29px))!important;
+  }
+}
