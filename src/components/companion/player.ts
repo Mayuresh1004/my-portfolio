@@ -77,9 +77,7 @@ export function player(el:HTMLElement,fail:()=>void) {
     el.style.marginTop=-(offset||0)*settings.scale+"px";
     if (sheet.ticks.length>1 && (loop || frame<sheet.ticks.length-1)) timer=window.setTimeout(draw,Math.ceil((end-ticks)/0.06));
   }
-  load("Idle");
-  load("Walk");
-  load("Run");
+
   return {
     play(action:Action,direction:number,heading:number) {
       // The walk rows have a broad horizontal dead zone. Use actual velocity
@@ -98,6 +96,9 @@ export function player(el:HTMLElement,fail:()=>void) {
       name=action;
       row=direction;
       active=true;
+      // A fine pointer can be present without ever moving on the page.
+      load("Idle");
+      if (name==="Run") load("Walk");
       load(name);
       draw();
     },

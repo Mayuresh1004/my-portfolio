@@ -60,7 +60,7 @@ function placement([left,top,right,bottom]:Bounds,size:number){
 export function Avatar({id}:{id:Entry["avatar"]}){
   return <span className="tb-avatar">
     <Image key={id} alt="" src={"/sprites/trainers/"+id+".png"} width={80} height={80}
-      style={placement(trainers[id],80)} unoptimized loading="eager"/>
+      style={placement(trainers[id],80)} unoptimized loading="lazy"/>
   </span>;
 }
 

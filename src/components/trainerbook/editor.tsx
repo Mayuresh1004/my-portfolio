@@ -160,7 +160,8 @@ export default function Editor({save,cancel,mock,cooldown,blocked}:{mock:boolean
           <h2 id="tb-step" ref={heading} tabIndex={-1}>{steps[step]}</h2>
           {step===0&&<>
             <label>Trainer name <small>Optional</small>
-              <input value={draft.name} maxLength={24} placeholder={anonymous} onChange={e=>{setError("");setDraft({...draft,name:e.target.value});}}/>
+              <input aria-invalid={!!error} aria-describedby={error ? "tb-error" : undefined}
+                value={draft.name} maxLength={24} placeholder={anonymous} onChange={e=>{setError("");setDraft({...draft,name:e.target.value});}}/>
             </label>
             <fieldset><legend>Trainer avatar</legend><div className="tb-choices tb-trainers">
               {avatars.map(name=><button key={name} type="button" aria-pressed={draft.avatar===name} onClick={()=>setDraft({...draft,avatar:name})}>
@@ -173,7 +174,7 @@ export default function Editor({save,cancel,mock,cooldown,blocked}:{mock:boolean
             <i/>{theme}<Mark active={draft.theme===theme}/></button>)}</div>}
           {step===3&&<>
             <label>Message
-              <textarea required aria-describedby="tb-count" aria-invalid={!!error} maxLength={280} rows={6} value={draft.message}
+              <textarea required aria-describedby={error ? "tb-count tb-error" : "tb-count"} aria-invalid={!!error} maxLength={280} rows={6} value={draft.message}
                 placeholder="Say hello, share some feedback or tell me about your favourite Pokémon..."
                 onChange={e=>{setDraft({...draft,message:e.target.value});setError("");}}/>
             </label>
@@ -184,7 +185,7 @@ export default function Editor({save,cancel,mock,cooldown,blocked}:{mock:boolean
             <p>{mock?"Development preview only.":"No account required. Your name, partner and message will be publicly visible."}</p>
             {!mock&&<Challenge key={attempt} change={setToken} retry={reset}/>}
           </>}
-          {error&&<p role="alert">{error}</p>}
+          {error&&<p id="tb-error" role="alert">{error}</p>}
         </div>
         <div className="tb-preview">
           <small>Card preview</small>
