@@ -1,3 +1,5 @@
+import {homeTitle,sections,feed} from "@/lib/seo";
+import {author} from "@/lib/writings/content";
 import { SkipToContent } from "@/components/footer-controls";
 import {RadioProvider} from "@/components/mayufm/radio";
 import { Footer } from "@/components/footer";
@@ -8,15 +10,14 @@ import "./globals.css";
 
 const sans = localFont({src: "../../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2", weight: "100 900", variable: "--geist"});
 const mono = localFont({src: "../../node_modules/next/dist/next-devtools/server/font/geist-mono-latin.woff2", weight: "100 900", variable: "--mono"});
-const title = site.name + " — " + site.role;
-const description = "Mayuresh's personal portfolio exploring backend engineering, DevOps, cloud infrastructure and distributed systems.";
-const images = [{url: site.banner, alt: site.alt}];
-
+const png = (size:number)=>({url:"/icons/m-"+size+".png",sizes:size+"x"+size,type:"image/png"});
 export const metadata: Metadata = {
-  metadataBase: new URL(site.domain), title, description,
-  alternates: {canonical: "/", types: {"application/rss+xml": "/rss.xml"}},
-  openGraph: {type:"website", siteName:site.brand, url:"/", title, description, images},
-  twitter: {card:"summary_large_image", title, description, images},
+  metadataBase:new URL(site.domain),
+  title:{default:homeTitle,template:"%s — "+site.brand},
+  description:sections.home.description,applicationName:site.brand,
+  authors:[{name:author,url:site.domain}],creator:author,
+  alternates:{types:feed},
+  icons:{icon:[...[16,32,192,512].map(png),{url:"/icon.svg",type:"image/svg+xml",sizes:"any"}],apple:png(180)},
 };
 export const viewport: Viewport = {themeColor:"#09090B"};
 

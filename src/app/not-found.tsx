@@ -3,7 +3,10 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 
-export const metadata = {title:"Route not found — MayuLabs"};
+export const metadata = {
+  title:"Route not found",
+  description:"This MayuLabs page does not exist. Return home or browse Mayuresh’s projects.",
+};
 
 export default function NotFound() {
   return <>

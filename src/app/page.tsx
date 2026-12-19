@@ -1,3 +1,4 @@
+import {Profile,pageMeta} from "@/lib/seo";
 import {startup} from "@/components/intro/startup";
 import {TrainerIntro} from "@/components/intro/trainer-intro";
 import { WritingsSection } from "@/components/writings/list";
@@ -14,8 +15,11 @@ import {Actions} from "@/components/actions";
 import { SectionSprite } from "@/components/section-sprite";
 import {site} from "@/config/site";
 
+export const metadata = pageMeta("home");
+
 export default function Home() {
   return <>
+    <Profile/>
     <TrainerIntro/>
     <script dangerouslySetInnerHTML={{__html:startup}}/>
     <Navbar/>

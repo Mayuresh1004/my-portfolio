@@ -1,3 +1,4 @@
+import {Blog,pageMeta} from "@/lib/seo";
 import Link from "next/link";
 import { ArrowLeft, Rss } from "lucide-react";
 import { Navbar } from "@/components/navbar";
@@ -6,17 +7,12 @@ import { Filters } from "@/components/writings/filters";
 import { introduction, writings, preview } from "@/lib/writings/content";
 import "@/components/projects/projects.css";
 
-const title = "Writings — MayuLabs";
-export const metadata = {
-  title,description:introduction,
-  alternates:{canonical:"/writings",types:{"application/rss+xml":"/rss.xml"}},
-  openGraph:{title,description:introduction,url:"/writings"},
-  twitter:{title,description:introduction},robots:preview ? {index:false} : undefined,
-};
+export const metadata = {...pageMeta("writings"),robots:preview ? {index:false} : undefined};
 
 export default function Writings() {
   const items = writings(true);
   return <>
+    <Blog posts={writings()}/>
     <Navbar/>
     <main id="main-content" tabIndex={-1} className="writing-index">
       <Link href="/" className="home-link"><ArrowLeft size={15}/>Back to home</Link>

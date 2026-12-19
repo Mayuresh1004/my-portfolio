@@ -1,3 +1,4 @@
+import {articleImage,personId,feed} from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {notFound} from "next/navigation";
@@ -22,14 +23,14 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   if (!post) notFound();
   const {item}=post;
   if (!isPublic(item)) return {title:"Local preview",robots:{index:false,follow:false}};
-  const title=item.title+" — MayuLabs", url=address(item);
-  const images=item.cover ? [{url:item.cover,alt:item.coverAlt || item.title}] : [];
+  const title=item.title+" — "+site.brand, url=address(item);
+  const images=[{url:articleImage(item),alt:item.coverAlt || item.title}];
   return {
-    title,description:item.description,authors:[{name:author}],keywords:item.tags,
-    alternates:{canonical:url,types:{"application/rss+xml":"/rss.xml"}},
-    openGraph:{title,description:item.description,type:"article",url,images,authors:[author],
+    title:item.title,description:item.description,authors:[{name:author}],keywords:item.tags,
+    alternates:{canonical:url,types:feed},
+    openGraph:{siteName:site.brand,locale:"en_IN",title,description:item.description,type:"article",url,images,authors:[author],
       publishedTime:item.publishedAt,modifiedTime:item.updatedAt,tags:item.tags},
-    twitter:{card:item.cover?"summary_large_image":"summary",title,description:item.description,images},
+    twitter:{card:"summary_large_image",title,description:item.description,images},
   };
 }
 
@@ -44,7 +45,7 @@ export default async function ArticlePage({params}:Props) {
   const url=address(item), encoded=encodeURIComponent(url);
   const schema={"@context":"https://schema.org","@type":"BlogPosting",headline:item.title,url,
     description:item.description,datePublished:item.publishedAt,dateModified:item.updatedAt ?? item.publishedAt,
-    author:{"@type":"Person",name:author},image:item.cover ? site.domain+item.cover : undefined};
+    author:{"@type":"Person","@id":personId,name:author,url:site.domain},image:articleImage(item)};
   return <>
     <Navbar/>
     <main id="main-content" tabIndex={-1} className="reader">

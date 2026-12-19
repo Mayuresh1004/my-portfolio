@@ -1,3 +1,4 @@
+import {pageMeta} from "@/lib/seo";
 import Link from "next/link";
 import {ArrowLeft} from "lucide-react";
 import {Suspense} from "react";
@@ -11,7 +12,10 @@ import {Book} from "@/components/trainerbook/book";
 import "./book.css";
 
 const pixel=localFont({src:"./pixel.ttf",variable:"--card-font",display:"swap"});
-export const metadata={title:"Trainerbook — MayuLabs",alternates:{canonical:"/trainerbook"}};
+export async function generateMetadata({searchParams}:{searchParams:Promise<Record<string,unknown>>}) {
+  const hasQuery = Object.keys(await searchParams).length > 0;
+  return {...pageMeta("trainerbook"),robots:hasQuery ? {index:false,follow:true} : undefined};
+}
 
 export default async function Trainerbook({searchParams}:{searchParams:Promise<{page?:string|string[]}>}){
   const raw=(await searchParams).page;
