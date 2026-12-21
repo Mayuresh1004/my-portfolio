@@ -22,6 +22,8 @@ function buildCommit() {
 }
 
 const config: NextConfig = {
+  // Music is served from public URLs. Only the build reads the tracks.
+  outputFileTracingExcludes: {"/*":["./public/audio/music/**/*.mp3"]},
   devIndicators: false,
   poweredByHeader: false,
   async headers() {

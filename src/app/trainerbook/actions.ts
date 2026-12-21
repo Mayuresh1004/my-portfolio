@@ -1,11 +1,11 @@
 "use server";
 import {headers} from "next/headers";
 import {createHmac} from "node:crypto";
-import {isIP} from "node:net";
+import {clientIP} from "@/components/trainerbook/signing-config";
 import {revalidatePath} from "next/cache";
 import {submission,type Entry} from "@/components/trainerbook/model";
 import {verify} from "@/components/trainerbook/verification";
-import {card,database,enabled,hostname,secret,salt,source,minutes,daily,mock} from "@/components/trainerbook/repository";
+import {card,database,enabled,hostname,secret,salt,minutes,daily,mock} from "@/components/trainerbook/repository";
 
 const unavailable="Couldn't reach Trainerbook. Please try again.";
 export async function createTrainerEntry(input:unknown):Promise<({entry:Entry}|{error:string}) & {until?:number;daily?:boolean}>{
@@ -16,9 +16,8 @@ export async function createTrainerEntry(input:unknown):Promise<({entry:Entry}|{
   if(mock) return {entry:{name,avatar,partner,theme,message,id:null,createdAt:new Date().toISOString()}};
   try {
     if(!await verify(token,secret,hostname)) return {error:"Verification expired. Please try again."};
-    // Only use a single address overwritten by our ingress. Never parse X-Forwarded-For.
-    const ip=source==="local"?"127.0.0.1":(await headers()).get("x-real-ip");
-    if(!ip||!isIP(ip)) return {error:unavailable};
+    const ip=clientIP(process.env,await headers());
+    if(!ip) return {error:unavailable};
     const hash=createHmac("sha256",salt).update(ip).digest("hex");
     const {data,error,status}=await database().rpc("sign_trainerbook_timed",{
       p_hash:hash,p_request:request,p_name:name,p_avatar:avatar,p_partner:partner,
