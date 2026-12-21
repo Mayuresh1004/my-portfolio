@@ -1,12 +1,12 @@
 .social-links,.footer-contact,.footer-email {display:flex;align-items:center}
 .footer-contact {justify-content:space-between;flex-wrap:wrap;gap:0 16px;margin-bottom:6px}
-.footer-contact .social-links {margin-right:-12px}
-.footer-email {gap:2px;font-size:14px;color:#d4d4d8}
-.footer-email a,.footer-row a,.footer-commit {
+@media (min-width:1024px) {
+  .footer-contact .social-links {margin-right:-12px}
+}
+.footer-email {margin-left:-12px}
+.footer-row a,.footer-commit {
   display:inline-flex;align-items:center;gap:7px;min-height:44px;transition:color var(--normal)
 }
-.footer-email a {overflow-wrap:anywhere}
-.footer-email svg {flex:none}
 .social-action {
   display:grid;place-items:center;width:44px;height:44px;color:var(--secondary);
   cursor:pointer;transition:color var(--normal);--tint:var(--fg)
@@ -27,7 +27,7 @@
 .social-action:focus-visible {color:var(--tint)}
 @media (hover:hover) and (pointer:fine) {
   .social-action:hover {color:var(--tint)}
-  .footer-email a:hover,.footer-row a:hover {color:var(--fg)}
+  .footer-row a:hover {color:var(--fg)}
   @media (prefers-reduced-motion:no-preference) {
     .social-action:hover svg {transform:translateY(-2px) scale(1.08)}
     .back-top:hover svg {transform:translateY(-3px)}
@@ -48,12 +48,6 @@
 .footer-sprite {position:absolute;bottom:100%;right:3%;width:76px;height:76px;pointer-events:none}
 
 .footer-sprite img {object-fit:contain;object-position:center bottom;image-rendering:pixelated}
-@media (max-width:639px) {
-
-
-  .footer-contact {align-items:flex-start;flex-direction:column}
-  .footer-contact .social-links {margin:0 0 0 -12px}
-}
 @media (max-width:420px) {
   .footer-row {grid-template-columns:1fr auto}
   .footer-commit {grid-column:1;grid-row:2}

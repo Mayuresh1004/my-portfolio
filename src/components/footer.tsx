@@ -1,6 +1,6 @@
 import { SectionSprite, hasSectionSprites } from "./section-sprite";
 import { SpriteMotionControl } from "./pokemon-sprite";
-import { GitBranch, Mail } from "lucide-react";
+import { GitBranch } from "lucide-react";
 import { site } from "@/config/site";
 import { SocialLinks } from "./social-links";
 import { BackToTop, CopyEmailButton } from "./footer-controls";
@@ -29,7 +29,6 @@ export function Footer() {
       <SectionSprite placement="footer" />
       <div className="footer-contact">
         <div className="footer-email">
-          <a href={"mailto:" + site.email}><Mail size={16} aria-hidden="true"/>{site.email}</a>
           <CopyEmailButton email={site.email}/>
         </div>
         <SocialLinks/>
