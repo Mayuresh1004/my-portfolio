@@ -1,3 +1,4 @@
+import {ParserScript} from "@/components/parser-script";
 import {getImageProps} from "next/image";
 import {HeroWorkspace} from "./workspace/hero-workspace";
 import {art,scene,sizes,storageKey} from "./workspace/config";
@@ -20,7 +21,7 @@ const preload=`(()=>{
 
 export function HeroBanner() {
   return <>
-    <script dangerouslySetInnerHTML={{__html:preload}}/>
+    <ParserScript code={preload}/>
     <HeroWorkspace/>
   </>;
 }

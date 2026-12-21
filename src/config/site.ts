@@ -10,7 +10,7 @@ export const site = {
   banner: "/assets/illustrations/workspace.webp",
   alt: "A warmly lit developer workspace overlooking Mumbai’s Sea Link on a rainy evening.",
   projects: "#projects",
-  resume: "",
+  resume: "/Mayuresh_Resume.pdf",
   email: "devopmayu18@gmail.com",
   repository: "https://github.com/Mayuresh1004/my-portfolio",
   socials: {

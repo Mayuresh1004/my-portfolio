@@ -1,3 +1,4 @@
+import {ParserScript} from "@/components/parser-script";
 import {Profile,pageMeta} from "@/lib/seo";
 import {startup} from "@/components/intro/startup";
 import {TrainerIntro} from "@/components/intro/trainer-intro";
@@ -21,7 +22,7 @@ export default function Home() {
   return <>
     <Profile/>
     <TrainerIntro/>
-    <script dangerouslySetInnerHTML={{__html:startup}}/>
+    <ParserScript code={startup}/>
     <Navbar/>
     <main id="main-content" tabIndex={-1}>
       <HeroBanner/>

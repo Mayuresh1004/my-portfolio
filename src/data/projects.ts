@@ -26,6 +26,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "github-stats-tracker",
+    liveUrl: "https://github-stats-tracker.vercel.app/",
     githubUrl: "https://github.com/Mayuresh1004/github-stats-tracker",
     title: "GitHub Stats Tracker",
     description: "A developer analytics dashboard for tracking GitHub activity, repository statistics and contribution trends.",
@@ -42,8 +43,8 @@ export const projects: Project[] = [
   },
   {
     slug: "truthspotter",
+    liveUrl: "https://truth-spotter-phi.vercel.app/",
     githubUrl: "https://github.com/Mayuresh1004/TruthSpotter",
-    liveUrl: "https://truthspotter.vercel.app",
     title: "TruthSpotter",
     description: "An AI-powered fact-checking platform that investigates claims, retrieves supporting evidence and generates credibility assessments using a multi-agent pipeline.",
     technologies: ["nextdotjs", "typescript", "googlegemini", "qdrant"],
@@ -59,12 +60,13 @@ export const projects: Project[] = [
   },
   {
     slug: "duel-code",
+    liveUrl: "https://duel-code.vercel.app/",
     githubUrl: "https://github.com/Mayuresh1004/duel-code",
     title: "Duel Code",
     description: "A coding practice platform featuring an integrated code editor, automated test evaluation and code execution.",
     technologies: ["nextdotjs", "typescript", "postgresql", "prisma", "judge0", "docker"],
     icon: "code",
-    screenshot: "/assets/images/duelcode.webp",
+    screenshot: "/assets/projects/duel-code/cover.webp",
     screenshotAlt: "Duel Code application screenshot",
     featured: true,
     order: 1,
@@ -75,6 +77,7 @@ export const projects: Project[] = [
   },
   {
     slug: "geospy",
+    liveUrl: "https://geospy-neon.vercel.app/",
     githubUrl: "https://github.com/Mayuresh1004/geospy",
     title: "GeoSpy",
     description: "A Generative Engine Optimization platform for analysing brand visibility, competitor positioning and AI-generated search responses.",
@@ -91,6 +94,7 @@ export const projects: Project[] = [
   },
   {
     slug: "askbit",
+    liveUrl: "https://ask-bit-9uml.vercel.app/",
     title: "AskBit",
     description: "A community-driven question-and-answer platform where users can share knowledge, vote on contributions and build their reputation.",
     technologies: ["nextdotjs", "typescript", "appwrite", "zustand", "tailwindcss"],
