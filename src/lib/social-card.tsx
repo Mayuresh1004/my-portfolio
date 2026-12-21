@@ -24,12 +24,12 @@ export async function socialCard(title:string,caption:string,section:string,retr
       <div style={{display:"flex",position:"relative",height:260,marginTop:26,overflow:"hidden",background:"#222e40",
         border:retro?"5px solid "+accent:"1px solid #383b46",borderRadius:retro?2:16,alignItems:"center"}}>
         {art ? /* eslint-disable-next-line @next/next/no-img-element */
-          <img width="1084" height="368" alt="" src={"data:image/png;base64,"+art.toString("base64")}/> :
+          <img width={1084} height={368} alt="" src={"data:image/png;base64,"+art.toString("base64")}/> :
           <span style={{marginLeft:50,fontSize:70,color:accent}}>{site.brand}</span>}
         {trainer && <div style={{display:"flex",position:"absolute",right:36,top:28,
           background:"#102a30",border:"4px solid #cee5dd",padding:9}}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img width="160" height="160" alt="" src={"data:image/png;base64,"+trainer.toString("base64")}/>
+          <img width={160} height={160} alt="" src={"data:image/png;base64,"+trainer.toString("base64")}/>
         </div>}
       </div>
       <div style={{display:"flex",flex:1,alignItems:"center",fontSize:size,lineHeight:1.12,

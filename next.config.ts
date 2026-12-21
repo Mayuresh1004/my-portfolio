@@ -23,6 +23,17 @@ function buildCommit() {
 
 const config: NextConfig = {
   devIndicators: false,
+  poweredByHeader: false,
+  async headers() {
+    // Restrict who can embed the portfolio without blocking the Turnstile iframe.
+    return [{source:"/:path*",headers:[
+      {key:"X-Content-Type-Options",value:"nosniff"},
+      {key:"Referrer-Policy",value:"strict-origin-when-cross-origin"},
+      {key:"Permissions-Policy",value:"camera=(), microphone=(), geolocation=()"},
+      {key:"X-Frame-Options",value:"SAMEORIGIN"},
+      {key:"Content-Security-Policy",value:"frame-ancestors 'self'; object-src 'none'; base-uri 'self'"},
+    ]}];
+  },
   experimental: {cpus: 2},
   // Keep the dynamic homepage in sync with the static archive until the next build.
   env: {

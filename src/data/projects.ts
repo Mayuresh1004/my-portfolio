@@ -64,7 +64,7 @@ export const projects: Project[] = [
     description: "A coding practice platform featuring an integrated code editor, automated test evaluation and code execution.",
     technologies: ["nextdotjs", "typescript", "postgresql", "prisma", "judge0", "docker"],
     icon: "code",
-    screenshot: "public\\assets\\images\\duelcode.webp",
+    screenshot: "/assets/images/duelcode.webp",
     screenshotAlt: "Duel Code application screenshot",
     featured: true,
     order: 1,

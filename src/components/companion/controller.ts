@@ -5,7 +5,7 @@ const backgrounds="html,body,main,section,footer,.intro,.details,.identity,.acti
 function eligible(e:MouseEvent) {
   const target=e.target;
   if (!(target instanceof HTMLElement) || !target.matches(backgrounds) || target.isContentEditable ||
-    target.closest("[data-companion-ignore],a,button,nav,header,article,dialog,form,label,pre,code,[role],[tabindex],.hint,.project-card,.filters,#activity,.gh-options") ||
+    target.closest("[data-companion-ignore],a,button,nav,header,article,dialog,form,label,pre,code,[role],[tabindex]:not(main#main-content),.hint,.project-card,.filters,#activity,.gh-options") ||
     !window.getSelection()?.isCollapsed) return false;
   return !Array.from(target.childNodes).some(n=>n.nodeType===3 && n.textContent?.trim());
 }
@@ -199,6 +199,10 @@ export function startCompanion(root:HTMLElement,onStay:(stay:boolean)=>void,fail
   },options);
   window.addEventListener("pointermove",pointer,options);
   window.addEventListener("pointerdown",press,options);
+  // A second click on empty padding can otherwise select a nearby word.
+  window.addEventListener("mousedown",e=>{
+    if (e.detail===2 && e.button===0 && !ignoreDoubleClick && eligible(e)) e.preventDefault();
+  },{signal:abort.signal});
   window.addEventListener("dblclick",doubleClick,options);
   window.addEventListener("resize",resize,options);
   document.documentElement.addEventListener("mouseleave",leave,options);
