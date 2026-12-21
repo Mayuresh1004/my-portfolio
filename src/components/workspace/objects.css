@@ -6,10 +6,10 @@
 }
 .desk-object:focus-visible {
   outline:none;background-color:#ffdb6230;
-  box-shadow:inset 0 0 0 3px var(--accent);
+  box-shadow:inset 0 0 0 3px var(--highlight);
 }
 .desk-object:focus-visible::after {
-  content:"";position:absolute;inset:25%;border:2px solid var(--accent);border-radius:3px
+  content:"";position:absolute;inset:25%;border:2px solid var(--highlight);border-radius:3px
 }
 @media (hover:hover) and (pointer:fine) {
   .desk-object:hover {background-color:rgb(255 235 188 / 8%)}
@@ -26,7 +26,7 @@
   animation:desk-reveal 160ms ease-out backwards;
 }
 .desk-panel:not(.desk-tip),.desk-panel .tip {
-  background:#19191d;border:1px solid #39393e;border-radius:8px;box-shadow:0 3px 9px #0003
+  background:var(--layer-high,#19191d);border:1px solid var(--line-strong,#39393e);border-radius:8px;box-shadow:0 3px 9px #0003
 }
 .desk-panel:not(.desk-tip) {padding:11px 14px}
 .desk-tip {pointer-events:auto}
@@ -36,10 +36,10 @@
   font:11.5px/17px var(--mono),monospace;padding:5px 9px;border-radius:6px
 }
 .desk-hat::before {content:"> ";color:var(--accent)}
-.desk-panel.desk-photo {border-color:#564331;background:#211d19;color:#e0d8d0}
-.desk-photo strong {display:flex;align-items:center;gap:6px;color:#ffe4ae;margin-bottom:4px}
-.desk-photo time {display:block;color:#f4cb8c;margin-top:8px;padding-top:6px;border-top:1px dotted #5b4935}
-.desk-panel.desk-coffee {color:#ffd465;padding:5px 10px;animation:sip var(--sip-duration) ease-out both}
+.desk-panel.desk-photo {border-color:var(--photo-edge,#564331);background:var(--photo-bg,#211d19);color:var(--photo-ink,#e0d8d0)}
+.desk-photo strong {display:flex;align-items:center;gap:6px;color:var(--gold-text,#ffe4ae);margin-bottom:4px}
+.desk-photo time {display:block;color:var(--gold-text,#f4cb8c);margin-top:8px;padding-top:6px;border-top:1px dotted var(--photo-edge,#5b4935)}
+.desk-panel.desk-coffee {color:var(--gold-text,#ffd465);padding:5px 10px;animation:sip var(--sip-duration) ease-out both}
 .workspace-plane .sip-steam path {animation:brew 1.25s ease-out both;stroke-width:5}
 @keyframes sip {
   0% {opacity:0;transform:translateY(4px)}

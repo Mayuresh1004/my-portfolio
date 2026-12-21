@@ -4,7 +4,7 @@
   color-scheme: dark;
   --bg:#09090b; --surface:#101012; --raised:#18181b;
   --fg:#fafafa; --secondary:#a1a1aa; --muted:#90909a;
-  --border:#27272a; --subtle:#1c1c1f; --accent:#ffcb05;
+  --border:#27272a; --subtle:#1c1c1f; --accent:#ffcb05; --highlight:#ffcb05;
   --section-end:56px;
   --note-font:italic 15px/1.35 "Segoe Print","Bradley Hand",cursive;
   --duration-instant:100ms; --duration-fast:150ms; --duration-normal:200ms;
@@ -14,14 +14,14 @@
   --ease-smooth:cubic-bezier(.22,1,.36,1);
   --quick:var(--duration-fast) var(--ease-standard);
   --normal:var(--duration-normal) var(--ease-smooth);
-  scrollbar-color:#424249 var(--bg);
+  scrollbar-color:var(--scroll-thumb,#424249) var(--bg);
   background:var(--bg); color:var(--fg);
 }
-::selection {background:var(--accent);color:var(--bg)}
+::selection {background:var(--highlight);color:#09090b}
 :focus-visible {outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
 body {font-family:var(--geist),sans-serif;-webkit-font-smoothing:antialiased}
 header {height:72px;margin:8px 0 12px;z-index:2;animation:fade 250ms}
-.brand {font-weight:600;font-size:18px;letter-spacing:-.045em;color:#e8e8eb;transition:color var(--quick)}
+.brand {font-weight:600;font-size:18px;letter-spacing:-.045em;color:var(--text-strong,#e8e8eb);transition:color var(--quick)}
 .brand img {border:1px solid #626268;border-radius:50%;transition:transform var(--normal),border-color var(--normal)}
 .brand::after {content:"_";margin-left:-9px;color:var(--accent);opacity:0;transition:opacity var(--quick)}
 nav,#links {gap:28px;font-weight:500;font-size:14px;color:var(--secondary)}
@@ -38,7 +38,7 @@ nav,#links {gap:28px;font-weight:500;font-size:14px;color:var(--secondary)}
 .hint {display:inline-flex;position:relative}
 .tip {position:absolute;pointer-events:none;white-space:nowrap;z-index:3;bottom:calc(100% + 4px);
   transform:translate(-50%,3px);opacity:0;visibility:hidden;font:400 12px/18px var(--geist);
-  background:var(--raised);color:var(--fg);border:1px solid #38383e;border-radius:6px;padding:5px 9px;
+  background:var(--raised);color:var(--fg);border:1px solid var(--line-strong,#38383e);border-radius:6px;padding:5px 9px;
   transition:opacity var(--quick),transform var(--quick),visibility var(--quick)}
 .tip[data-below=true] {top:calc(100% + 4px);bottom:auto}
 .tip[data-open=true] {visibility:visible;opacity:1;transform:translate(-50%,0);transition-delay:120ms}
@@ -47,9 +47,9 @@ nav,#links {gap:28px;font-weight:500;font-size:14px;color:var(--secondary)}
 .scene img {transition:transform var(--duration-slow) var(--ease-smooth)}
 .intro {padding:30px 0 38px;border-bottom:1px dashed var(--border)}
 .about {padding-top:36px}
-.prompt {font:14px/20px var(--mono),monospace;color:#ddd}
-.prompt span {color:#9ac8ae}
-.prompt i {color:#8dbfd5;font-style:normal}
+.prompt {font:14px/20px var(--mono),monospace;color:var(--text-strong,#ddd)}
+.prompt span {color:var(--success,#9ac8ae)}
+.prompt i {color:var(--info,#8dbfd5);font-style:normal}
 .command {display:block;margin-bottom:6px;font:12px/18px var(--mono),monospace;letter-spacing:0;color:var(--muted)}
 .prompt b,.command b {color:var(--accent);font-weight:500}
 .identity,.details,.actions {animation:enter var(--duration-medium) var(--ease-out) backwards}
@@ -66,7 +66,7 @@ h1 {font-size:48px;font-weight:650;letter-spacing:-.055em;line-height:1.14;margi
     .home-link:hover svg {transform:translateX(-2px)}
   }
 }
-.role {font:500 clamp(15px,4.45vw,18px)/1.4 var(--mono),monospace;color:#b8b8c0;letter-spacing:-.025em}
+.role {font:500 clamp(15px,4.45vw,18px)/1.4 var(--mono),monospace;color:var(--text-soft,#b8b8c0);letter-spacing:-.025em}
 .role-typed {display:block;min-height:1.4em;white-space:pre-wrap;overflow-wrap:anywhere}
 .role-typed[data-running=true]::after {
   content:"";display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;
@@ -81,7 +81,7 @@ h1 {font-size:48px;font-weight:650;letter-spacing:-.055em;line-height:1.14;margi
   transition:background var(--quick),border-color var(--quick),transform var(--quick)}
 .btn svg {transition:transform var(--normal)}
 .primary {background:var(--fg);color:var(--bg)}
-.secondary {border:1px solid #37373e;color:#e7e7ea}
+.secondary {border:1px solid var(--line-strong,#37373e);color:var(--text-strong,#e7e7ea)}
 .actions .social-links {margin-left:6px}
 h2 {padding:32px 0 96px;border-top:1px dashed var(--border);font-size:23px;font-weight:600;letter-spacing:-.035em}
 @keyframes fade {from{opacity:.45}}
@@ -92,7 +92,7 @@ h2 {padding:32px 0 96px;border-top:1px dashed var(--border);font-size:23px;font-
   .brand:hover img {transform:rotate(-6deg) scale(1.06);border-color:var(--fg)}
   .work:hover::after {transform:none}
   .round:hover {background:var(--raised);color:var(--fg)}
-  .primary:not(:disabled,[aria-disabled=true]):hover {background:#dedee2}
+  .primary:not(:disabled,[aria-disabled=true]):hover {background:var(--primary-hover,#dedee2)}
   .actions .primary:not(:disabled,[aria-disabled=true]):hover svg {transform:translate(2px,-2px)}
   .actions .secondary:not(:disabled,[aria-disabled=true]):hover {border-color:var(--muted);background:var(--surface)}
   .actions .secondary:not(:disabled,[aria-disabled=true]):hover svg {transform:translateY(2px)}
@@ -185,9 +185,9 @@ header .brand:active img {transform:scale(.94)}
   align-items:center;
   gap:6px;
   white-space:nowrap;
-  color:#dadade;
-  background:#1c1c1f;
-  border:1px solid #343438;
+  color:var(--text-strong,#dadade);
+  background:var(--layer-low,#1c1c1f);
+  border:1px solid var(--line-strong,#343438);
   border-radius:5px;
   padding:4px 9px;
   font-weight:500;
@@ -195,11 +195,11 @@ header .brand:active img {transform:scale(.94)}
   line-height:18px;
   transition:color var(--quick),border-color var(--quick),background-color var(--quick);
 }
-.stack svg {width:15px;height:15px;color:#b4b4be;transition:color var(--quick),transform var(--normal)}
+.stack svg {width:15px;height:15px;color:var(--text-soft,#b4b4be);transition:color var(--quick),transform var(--normal)}
 @media (hover:hover) and (pointer:fine) {
   .filters button:hover, .stack li:hover {color:var(--fg)}
   .stack li:hover svg {color:var(--brand)}
-  .stack li:hover {background:#242427;border-color:#48484e}
+  .stack li:hover {background:var(--layer-hover,#242427);border-color:var(--line-strong,#48484e)}
 }
 @media (prefers-reduced-motion:no-preference) {
   .stack ul {animation:filter-in var(--duration-normal) var(--ease-out)}
@@ -220,7 +220,7 @@ header .brand:active img {transform:scale(.94)}
 
 .skip-main {
   position:fixed;top:10px;left:12px;z-index:2147483646;padding:10px 16px;
-  background:var(--accent);color:var(--bg);font-weight:600;border-radius:7px;
+  background:var(--highlight);color:#09090b;font-weight:600;border-radius:7px;
   transform:translateY(-160%)
 }
 .skip-main:focus {transform:none}
@@ -249,3 +249,72 @@ header .brand:active img {transform:scale(.94)}
 @media(hover:hover) and (pointer:fine) {
   .missing-route .secondary:hover {background:var(--surface);border-color:var(--muted)}
 }
+
+/* The browser captures the two palettes once. Only the incoming image is clipped. */
+:root[data-revealing] {--theme-duration:650ms}
+@media(max-width:639px) {
+  :root[data-revealing] {--theme-duration:500ms}
+}
+:root[data-revealing]::view-transition-old(root),
+:root[data-revealing]::view-transition-new(root) {
+  animation:none;
+  mix-blend-mode:normal;
+}
+:root[data-revealing]::view-transition-old(root) {z-index:1}
+:root[data-revealing]::view-transition-new(root) {
+  z-index:2;
+  animation:theme-reveal var(--theme-duration) cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes theme-reveal {
+  from {clip-path:circle(0px at var(--theme-origin))}
+  to {clip-path:circle(var(--theme-radius) at var(--theme-origin))}
+}
+:root[data-revealing] * {transition-duration:0s!important;transition-delay:0s!important}
+:root[data-revealing] .tip {visibility:hidden}
+.theme-toggle {cursor:pointer;margin-inline:-10px}
+.theme-toggle:active {transform:scale(.92)}
+.theme-toggle span {display:grid;place-items:center}
+.theme-toggle svg {grid-area:1/1}
+.theme-toggle svg:last-child,html[data-theme=light] .theme-toggle svg:first-child {display:none}
+html[data-theme=light] .theme-toggle svg:last-child {display:block}
+:root[data-revealing] .theme-toggle span {view-transition-name:theme-glyph}
+:root[data-revealing]::view-transition-group(theme-glyph) {z-index:3}
+:root[data-revealing]::view-transition-old(theme-glyph) {animation:glyph-in 220ms ease-in reverse both}
+:root[data-revealing]::view-transition-new(theme-glyph) {animation:glyph-in 300ms ease-out both}
+@keyframes glyph-in {from {opacity:0;transform:rotate(-65deg) scale(.65)} to {opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce) {
+  .theme-toggle:active {transform:none}
+}
+@media(min-width:640px) and (max-width:740px) {
+  nav,#links {gap:16px}
+}
+@media(max-width:639px) {
+  .theme-toggle {margin:0}
+}
+@media(max-width:359px) {
+  header .brand {font-size:15px;gap:5px}
+  header .brand img {width:30px;height:30px}
+  header nav {gap:0}
+}
+.hint:has(.theme-toggle) .tip {right:0;left:auto!important;transform:none}
+
+/* Dark values remain local fallbacks so existing surfaces keep their exact tones. */
+:root[data-theme=light] {
+  color-scheme:light;
+  --bg:#fafaf9;--surface:#fff;--raised:#f2f2f0;--subtle:#efefec;
+  --fg:#18181b;--secondary:#52525b;--muted:#63636a;--accent:#925604;
+  --border:#dededb;--line-strong:#cdcdca;--line-hover:#97979d;
+  --input-border:#898990;--scroll-thumb:#939399;
+  --layer-low:#f5f5f2;--layer-high:#fff;--layer-hover:#e8e8e5;
+  --text-strong:#27272a;--text-soft:#494950;--primary-hover:#37373c;
+  --gold-text:#865004;--info:#205c90;--success:#176745;--warning:#a51a3d;
+  --code-comment:#595965;--code-important:#694198;--code-add:#dff3e6;--code-remove:#fbe4e7;
+  --pattern:#28282015;--photo-bg:#fff8ea;--photo-ink:#563820;--photo-edge:#cfb589;
+  --panel-border:#d4d4d2;--handle:#77777c;--slider-track:#75757b;
+  --shadow:#27251d24;--linked-in:#075ea2;
+}
+:root[data-theme=light] .project-placeholder :is(svg,b) {color:var(--accent)}
+:root[data-theme=light] .fm-panel input {accent-color:var(--highlight)}
+:root[data-theme=light] .fm-panel input::-webkit-slider-thumb {box-shadow:0 0 0 1px #835005}
+:root[data-theme=light] .fm-panel input::-moz-range-thumb {box-shadow:0 0 0 1px #835005}
+:root[data-theme=light] :is(.desk-hint,.fm-note) {color:var(--text-strong)}

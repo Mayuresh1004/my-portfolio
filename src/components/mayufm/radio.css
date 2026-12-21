@@ -10,7 +10,7 @@
   html:not([data-identifying]) .fm-meter[data-visible] i {animation:fm-level var(--tempo) alternate ease-in-out infinite}
 }
 
-/* The audio control is the last visible desktop item at the header's right edge. */
+/* Leave room for the theme button between the meter and its hint. */
 .fm-note {display:none}
 @media(min-width:1340px) and (hover:hover) and (pointer:fine){
   .fm-note {
@@ -18,7 +18,7 @@
     width:140px;pointer-events:none;user-select:none;color:var(--secondary);
     font:var(--note-font);rotate:-5deg;opacity:0
   }
-  .fm-note svg {position:absolute;width:84px;left:-24px;top:9px}
+  .fm-note svg {position:absolute;width:106px;left:-70px;top:18px}
   html:not([data-identifying]) .fm-note[data-note=show] {opacity:.8}
   @media(prefers-reduced-motion:no-preference){
     .fm-note {translate:0 4px;transition:opacity 340ms ease-out,translate 340ms ease-out}

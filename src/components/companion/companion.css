@@ -20,7 +20,7 @@
 }
 .cursor-pet[data-live][data-action=Sleep]::after {
   content:"Zzz";position:absolute;right:2px;top:22px;font:10px var(--mono),monospace;
-  color:#d4d4d8;animation:pet-nap 6.5s linear infinite;opacity:0
+  color:var(--text-strong,#d4d4d8);animation:pet-nap 6.5s linear infinite;opacity:0
 }
 @keyframes pet-nap {
   0%,72% {opacity:0;transform:translateY(7px)}

@@ -10,11 +10,11 @@
 .writing-row+.writing-row {border-top:1px solid var(--border)}
 .writing-thumb {position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:9px;background:var(--surface)}
 .writing-thumb>* {object-fit:cover;transition:transform 380ms var(--ease-smooth)}
-.writing-placeholder {display:grid;place-items:center;height:100%;color:#e3be47;background:radial-gradient(#ffffff0f 1px,transparent 1px) 0 0/12px 12px,linear-gradient(130deg,#1c1b18,#101012)}
+.writing-placeholder {display:grid;place-items:center;height:100%;color:var(--gold-text,#e3be47);background:radial-gradient(var(--pattern,#ffffff0f) 1px,transparent 1px) 0 0/12px 12px,linear-gradient(130deg,var(--layer-low,#1c1b18),var(--surface))}
 .writing-placeholder::before {content:"$_";position:absolute;left:10px;top:8px;font:11px var(--mono);color:var(--muted)}
-.writing-placeholder:has(.lucide-cloud) {color:#ffaa66;background-color:#211917}
-.writing-placeholder:has(.lucide-terminal) {color:#71d6c5}
-.writing-row h3 {font-size:18px;font-weight:600;line-height:1.36;letter-spacing:-.023em;color:#e4e4e7;transition:color var(--normal)}
+.writing-placeholder:has(.lucide-cloud) {color:var(--gold-text,#ffaa66);background-color:var(--layer-low,#211917)}
+.writing-placeholder:has(.lucide-terminal) {color:var(--success,#71d6c5)}
+.writing-row h3 {font-size:18px;font-weight:600;line-height:1.36;letter-spacing:-.023em;color:var(--text-strong,#e4e4e7);transition:color var(--normal)}
 .writing-info {min-width:0;overflow-wrap:anywhere}
 .writing-desc {display:block;font-size:14px;color:var(--secondary);margin-top:5px;line-height:1.55}
 .byline {display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 24px;overflow:hidden;margin-top:9px;color:var(--secondary);font:12px/1.65 var(--mono),monospace}

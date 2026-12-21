@@ -9,6 +9,7 @@ import {Menu, X} from "lucide-react";
 import {useEffect,useRef,useState} from "react";
 import {navigation,site} from "@/config/site";
 import {Tooltip} from "./tooltip";
+import {ThemeToggle} from "./theme-toggle";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -40,6 +41,7 @@ export function Navbar() {
     }}>
       <Companion key={pathname} path={pathname}/>
       <PlayerTrigger home={pathname==="/"} onOpen={()=>setOpen(false)}/>
+      <ThemeToggle/>
       <button ref={toggle} aria-label={open?"Close menu":"Open menu"} className="round toggle"
         aria-controls="links" aria-expanded={open} onClick={()=>setOpen(!open)}>
         <Menu/><X/>

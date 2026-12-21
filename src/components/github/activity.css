@@ -10,7 +10,7 @@
 .gh-options [aria-pressed=true] svg,.gh-options :focus-visible svg {opacity:1}
 .gh-options [aria-pressed=true]::after {content:"";position:absolute;bottom:2px;background:currentColor;width:17px;height:2px;border-radius:2px}
 .gh-year {position:relative;margin-inline:11px 5px;padding-left:16px;font:12px var(--mono),monospace}
-.gh-year::before {content:"";position:absolute;left:0;background:#35353a;width:1px;height:17px}
+.gh-year::before {content:"";position:absolute;left:0;background:var(--line-strong,#35353a);width:1px;height:17px}
 .gh-year select {appearance:none;cursor:pointer;background:transparent;height:40px;padding-right:19px}
 .gh-year option {background:var(--raised)}
 .gh-year svg {position:absolute;right:0;pointer-events:none}
@@ -26,9 +26,9 @@
 .gh-days span {align-self:start}
 .gh-days button,.gh-legend i {border-radius:2.5px;transition:background-color var(--normal),filter var(--quick)}
 .gh-days button {width:var(--size);height:var(--size);cursor:pointer}
-.gh-days button:focus-visible,.gh-days button:hover {outline:1px solid #fafafa;outline-offset:-1px;filter:brightness(1.25)}
+.gh-days button:focus-visible,.gh-days button:hover {outline:1px solid var(--fg);outline-offset:-1px;filter:brightness(1.25)}
 .gh-tip {position:fixed;z-index:20;transform:translateX(-50%);width:162px;pointer-events:none;text-align:center;
-  font-size:12px;line-height:19px;background:var(--raised);color:var(--secondary);border:1px solid #3b3b40;
+  font-size:12px;line-height:19px;background:var(--raised);color:var(--secondary);border:1px solid var(--line-strong,#3b3b40);
   border-radius:8px;box-shadow:0 4px 14px #0005;padding:8px;animation:gh-in .12s}
 .gh-tip strong {display:block;color:var(--fg);font-weight:500}
 @keyframes gh-in {from{opacity:0}}
@@ -86,3 +86,15 @@
   .gh-year {max-width:100%}
   .gh-scroll {min-width:0}
 }
+
+/* Derive light levels from the active Pokémon palette, preserving the user's choice. */
+:root[data-theme=light] :is(.gh-days,.gh-legend) {
+  --l0:#e6e6e3;
+  --l1:color-mix(in srgb,var(--l4) 38%,white);
+  --l2:color-mix(in srgb,var(--l4) 75%,white);
+  --l3:color-mix(in srgb,var(--l4) 74%,black);
+}
+:root[data-theme=light] :is(.gh-days button,.gh-legend i) {
+  --l4:color-mix(in srgb,var(--l3) 68%,black);
+}
+:root[data-theme=light] .gh-options [aria-pressed=true]::after {background:var(--fg)}

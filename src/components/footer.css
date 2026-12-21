@@ -11,19 +11,19 @@
   display:grid;place-items:center;width:44px;height:44px;color:var(--secondary);
   cursor:pointer;transition:color var(--normal);--tint:var(--fg)
 }
-.social-action[data-network="LinkedIn"] {--tint:#60a5fa}
+.social-action[data-network="LinkedIn"] {--tint:var(--linked-in,#60a5fa)}
 .copy-email {--tint:var(--accent)}
 .social-action svg {grid-area:1/1;transition:opacity var(--quick),transform var(--normal)}
 .copy-email svg:last-child,.copy-email[data-copied=true] svg:first-child {opacity:0}
-.copy-email[data-copied=true] svg:last-child {opacity:1;color:#86dca6}
+.copy-email[data-copied=true] svg:last-child {opacity:1;color:var(--success,#86dca6)}
 .actions .tip,.footer-contact .tip {
-  font:11.5px/17px var(--mono),monospace;background:#1b1b1f;box-shadow:0 3px 8px #0003;
+  font:11.5px/17px var(--mono),monospace;background:var(--layer-high,#1b1b1f);box-shadow:0 3px 8px #0003;
   bottom:100%;transform:translate(-50%,4px);transition:opacity 150ms ease-out,transform 150ms ease-out
 }
 :is(.actions,.footer-contact) .tip[data-below=true] {top:100%;bottom:auto}
 :is(.actions,.footer-contact) .tip[data-open=true] {transform:translate(-50%,0);transition-delay:120ms}
 :is(.actions,.footer-contact) .tip[data-immediate=true] {transition-delay:0ms}
-.copy-email[data-copied=true]~.tip {color:#86dca6}
+.copy-email[data-copied=true]~.tip {color:var(--success,#86dca6)}
 .social-action:focus-visible {color:var(--tint)}
 @media (hover:hover) and (pointer:fine) {
   .social-action:hover {color:var(--tint)}

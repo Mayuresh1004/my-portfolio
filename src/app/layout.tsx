@@ -3,7 +3,7 @@ import {author} from "@/lib/writings/content";
 import { SkipToContent } from "@/components/footer-controls";
 import {RadioProvider} from "@/components/mayufm/radio";
 import { Footer } from "@/components/footer";
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import localFont from "next/font/local";
 import {site} from "@/config/site";
 import "./globals.css";
@@ -19,10 +19,12 @@ export const metadata: Metadata = {
   alternates:{types:feed},
   icons:{icon:[16,32,48,192,512].map(png),apple:png(180)},
 };
-export const viewport: Viewport = {themeColor:"#09090B"};
+// Parser-blocking, constant source. The root layout survives client navigation.
+const restoreTheme = `try{if(localStorage.getItem("mayulabs-theme")==="light")document.documentElement.dataset.theme="light"}catch{}`;
 
 export default function Layout({children}: {children: React.ReactNode}) {
-  return <html lang="en" className={sans.variable + " " + mono.variable}>
+  return <html lang="en" suppressHydrationWarning className={sans.variable + " " + mono.variable}>
+    <head><script dangerouslySetInnerHTML={{__html:restoreTheme}}/></head>
     <body id="top" className="mx-auto max-w-[968px] px-4 sm:px-6">
       <SkipToContent/>
       <RadioProvider>{children}</RadioProvider>

@@ -20,7 +20,7 @@ export function Challenge({change,retry}:{change:(s:string)=>void;retry:()=>void
       if(!api) return fail();
       try {
         id=api.render(host.current,{
-          sitekey:process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,theme:"dark",action:"trainerbook",
+          sitekey:process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,theme:document.documentElement.dataset.theme==="light"?"light":"dark",action:"trainerbook",
           size:host.current.clientWidth<300?"compact":"flexible",
           callback:(token:string)=>{if(active){setReady(true);setFailed(false);change(token);}},
           "expired-callback":fail,"error-callback":fail,"timeout-callback":fail

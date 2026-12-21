@@ -8,7 +8,7 @@
 .pokemon-sprite img,.pokemon-sheet {image-rendering:pixelated}
 .pokemon-sprite img {object-fit:contain}
 .pokemon-sprite .tip {
-  font:11.5px/17px var(--mono),monospace;color:var(--fg);background:#1b1b1f;
+  font:11.5px/17px var(--mono),monospace;color:var(--fg);background:var(--layer-high,#1b1b1f);
   padding:3px 7px;transition:opacity 150ms ease-out,transform 150ms ease-out,visibility 150ms ease-out;
 }
 .pokemon-sprite .tip[data-open=true] {transition-delay:120ms}

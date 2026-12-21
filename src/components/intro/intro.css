@@ -2,6 +2,7 @@ html[data-identifying] {overflow:hidden}
 html[data-identifying="gutter"] {scrollbar-gutter:stable}
 html[data-identifying] :is(.brand img,.cursor-pet) {visibility:hidden!important}
 .trainer-intro {
+  --bg:#09090b;--accent:#ffcb05;color-scheme:dark;
   --ice:#a5f3fc;--beam:#67e8f9;--mint:#6ee7b7;
   position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
   margin:0;padding:0;background:transparent;border:none;overflow:hidden;color:var(--ice);

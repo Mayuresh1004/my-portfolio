@@ -5,7 +5,7 @@
 /* Each segment ends at the next node centre, including the entry spacing. */
 .job::before {
   content:"";position:absolute;left:6px;top:13.5px;bottom:-13.5px;width:1px;
-  color:#3f3f46;background:currentColor;transition:color var(--normal);pointer-events:none
+  color:var(--line-hover,#3f3f46);background:currentColor;transition:color var(--normal);pointer-events:none
 }
 .job:last-child::before {
   bottom:-16px;
@@ -24,7 +24,7 @@
 .job-heading h3 {font-size:18px;line-height:27px;letter-spacing:-.025em;font-weight:600;color:var(--fg)}
 .job-dates {grid-area:1/2;color:var(--muted);font:12px/20px var(--mono),monospace;font-variant-numeric:tabular-nums}
 .job-company {grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 9px;line-height:22px}
-.job-company > :first-child {font-weight:500;color:#d4d4d8;transition:color var(--normal)}
+.job-company > :first-child {font-weight:500;color:var(--text-strong,#d4d4d8);transition:color var(--normal)}
 .job-location::before {content:"·";margin-right:9px;color:var(--muted)}
 .job-company a {display:inline-flex;align-items:center;gap:3px;text-decoration:underline transparent;text-underline-offset:4px}
 .job-company a:first-child {transition:color var(--normal),text-decoration-color var(--normal)}
