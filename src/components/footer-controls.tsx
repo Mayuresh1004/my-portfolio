@@ -44,15 +44,7 @@ export function CopyEmailButton({email,hero=false}: {email:string; hero?:boolean
   return <Tooltip label="Copy email" feedback={message}>
     <button className="social-action copy-email" type="button" aria-label="Copy email address"
       data-copied={message === "Copied!"} onClick={copy}>
-      {hero ? <Mail size={19} aria-hidden="true"/> : (
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#4285f4" d="M2 21h3V10L0 6.25V19a2 2 0 0 0 2 2Z"/>
-          <path fill="#34a853" d="M19 21h3a2 2 0 0 0 2-2V6.25L19 10Z"/>
-          <path fill="#fbbc04" d="M19 10V3.5l1-.75A2.5 2.5 0 0 1 24 4.75v1.5Z"/>
-          <path fill="#ea4335" d="M5 3.5 12 8.75 19 3.5V10l-7 5.25L5 10Z"/>
-          <path fill="#c5221f" d="M0 6.25v-1.5a2.5 2.5 0 0 1 4-2l1 .75V10Z"/>
-        </svg>
-      )}
+      <Mail size={hero ? 19 : 22} strokeWidth={hero ? 2 : 1.75} aria-hidden="true"/>
       <Check size={18} aria-hidden="true"/>
     </button>
     <span className="sr-only" role="status">{message}</span>

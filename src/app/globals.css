@@ -52,7 +52,6 @@ nav,#links {gap:28px;font-weight:500;font-size:14px;color:var(--secondary)}
 .prompt i {color:#8dbfd5;font-style:normal}
 .command {display:block;margin-bottom:6px;font:12px/18px var(--mono),monospace;letter-spacing:0;color:var(--muted)}
 .prompt b,.command b {color:var(--accent);font-weight:500}
-.cursor-mark {display:inline-block;width:.45em;height:.084em;margin-left:.09em;background:var(--accent)}
 .identity,.details,.actions {animation:enter var(--duration-medium) var(--ease-out) backwards}
 h1 {font-size:48px;font-weight:650;letter-spacing:-.055em;line-height:1.14;margin:10px 0 6px}
 /* Archive and guestbook headers share the same baseline and return link. */
@@ -67,7 +66,13 @@ h1 {font-size:48px;font-weight:650;letter-spacing:-.055em;line-height:1.14;margi
     .home-link:hover svg {transform:translateX(-2px)}
   }
 }
-.role {font-size:18px;color:#dedee3;letter-spacing:-.025em;font-weight:500;line-height:1.4}
+.role {font:500 clamp(15px,4.45vw,18px)/1.4 var(--mono),monospace;color:#b8b8c0;letter-spacing:-.025em}
+.role-typed {display:block;min-height:1.4em;white-space:pre-wrap;overflow-wrap:anywhere}
+.role-typed[data-running=true]::after {
+  content:"";display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;
+  background:var(--accent);animation:role-blink 1.1s steps(1,end) infinite;
+}
+@keyframes role-blink {50% {opacity:0}}
 .details {animation-delay:50ms;color:var(--secondary);font-size:16px;max-width:56ch;line-height:1.65;margin-top:12px}
 .location {margin-top:16px;font:13px/20px var(--mono),monospace;color:var(--secondary)}
 .actions {animation-duration:250ms;animation-delay:100ms;margin-top:24px}
@@ -115,7 +120,6 @@ header .brand:active img {transform:scale(.94)}
   .scene {aspect-ratio:2}
   .scene img {object-position:45% center}
   .intro {padding:24px 0 36px}
-  .role {font-size:clamp(16px,4.5vw,18px)}
   h1 {font-size:clamp(30px,9.3vw,40px)}
   .prompt {font-size:12px}
   .about {padding-top:28px}
@@ -140,7 +144,6 @@ header .brand:active img {transform:scale(.94)}
 .hint:has(.audio) .tip[data-open=true] {transform:none}
 @media(max-width:639px) {
   #links[data-open=true] {transition-property:opacity,transform}
-  .role {text-wrap:balance}
 }
 
 .about h2, .stack h2 {padding:0;border:0}

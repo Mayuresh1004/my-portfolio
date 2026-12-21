@@ -1,3 +1,4 @@
+import {HeroRole} from "@/components/hero-role";
 import {ParserScript} from "@/components/parser-script";
 import {Profile,pageMeta} from "@/lib/seo";
 import {startup} from "@/components/intro/startup";
@@ -31,8 +32,8 @@ export default function Home() {
           <div className="prompt" aria-hidden="true">
             <span>mayuresh@mayulabs</span>:<i>~</i><b>$</b> whoami
           </div>
-          <h1 id="name">Hey, I&rsquo;m {site.name}<span className="cursor-mark" aria-hidden="true" /></h1>
-          <p className="role">{site.role}</p>
+          <h1 id="name">Hey, I&rsquo;m {site.name}</h1>
+          <HeroRole description={site.role}/>
         </div>
         <div className="details">
           <p>{site.bio}</p>
