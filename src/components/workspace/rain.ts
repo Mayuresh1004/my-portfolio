@@ -33,14 +33,16 @@ export function rainController(canvas:HTMLCanvasElement) {
     ctx.scale(canvas.width/r.width,canvas.height/r.height);
     ctx.translate(-r.x,0);
     ctx.clip(panes);
-    for(let i=0;i<count;i++){
+    const day=document.documentElement.dataset.theme==="light";
+    const limit=day?count/2:count;
+    for(let i=0;i<limit;i++){
       const d=drops[i];
       d.y+=dt*d.speed;
       d.x-=dt*d.speed*0.19;
       if (d.y>r.height+d.length) {d.y=0;d.x=Math.random()*r.width;}
       if (d.x<0) d.x+=r.width;
-      ctx.strokeStyle=i%4?"#b8d3ed":"#e4efff";
-      ctx.globalAlpha=d.alpha;
+      ctx.strokeStyle=day?"#b6cbd8":i%4?"#b8d3ed":"#e4efff";
+      ctx.globalAlpha=d.alpha*(day ? .72 : 1);
       ctx.lineWidth=d.thickness;
       ctx.beginPath();
       ctx.moveTo(r.x+d.x,d.y);

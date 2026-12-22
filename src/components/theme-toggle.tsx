@@ -1,5 +1,6 @@
 "use client";
 
+import {prepareWorkspace} from "./workspace/prepare";
 import {Moon, Sun} from "lucide-react";
 import {useEffect, useSyncExternalStore} from "react";
 import {readPause} from "./pokemon-sprite";
@@ -25,12 +26,40 @@ function apply(light: boolean) {
 
 // Only one snapshot pair can own the root at a time, including across routes.
 let active: {stop: () => void} | undefined;
-function toggle(button: HTMLButtonElement) {
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const interrupted = Boolean(active);
+let pending:boolean | undefined;
+let revision=0;
+function warm() {
+  if (pending===undefined) void prepareWorkspace(!isLight(),true);
+}
+
+async function toggle(button: HTMLButtonElement) {
+  const request=++revision;
   active?.stop();
-  const light = !isLight();
-  if (interrupted || readPause() || motion.matches || document.hidden || !document.startViewTransition) {
+  const light=!(pending ?? isLight());
+  pending=undefined;
+  if(light===isLight()) return;
+  const ready=prepareWorkspace(light);
+  if(ready){
+    pending=light;
+    let timer=0;
+    const decoded=await Promise.race([ready,new Promise<boolean>(resolve=>{
+      timer=window.setTimeout(()=>resolve(false),450);
+    })]);
+    clearTimeout(timer);
+    if(request!==revision) return;
+    pending=undefined;
+    if(!decoded){
+      apply(light);
+      return;
+    }
+  }
+  reveal(button,light);
+}
+
+function reveal(button: HTMLButtonElement,light:boolean) {
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  if(light===isLight()) return;
+  if (readPause() || motion.matches || document.hidden || !document.startViewTransition) {
     apply(light);
     return;
   }
@@ -84,10 +113,11 @@ function toggle(button: HTMLButtonElement) {
 
 export function ThemeToggle() {
   const light = useSyncExternalStore(subscribe, isLight, serverSnapshot);
-  useEffect(() => () => active?.stop(), []);
+  useEffect(() => () => { revision++; pending=undefined; active?.stop(); }, []);
   const label = light ? "Switch to dark mode" : "Switch to light mode";
   return <Tooltip label={label}>
     <button className="round theme-toggle" type="button" aria-label={label}
+      onPointerEnter={warm} onFocus={warm} onPointerDown={warm}
       onClick={event => toggle(event.currentTarget)}>
       <span aria-hidden="true"><Sun size={19}/><Moon size={19}/></span>
     </button>

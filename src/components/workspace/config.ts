@@ -21,4 +21,9 @@ export const lightingMask='url("data:image/svg+xml,'+encodeURIComponent(mask)+'"
 
 export const storageKey="mayulabs-workspace-lamp";
 export const sizes="(max-width:639px) calc(147vw - 47px), (max-width:968px) calc(100vw - 48px), 920px";
-export const art=(on:boolean)=>"/images/workspace/hero-lamp-"+(on?"on":"off")+".png";
+export const workspaceAssets = {
+  dark:{on:"/images/workspace/hero-lamp-on.png",off:"/images/workspace/hero-lamp-off.png"},
+  light:{on:"/images/workspace/hero-day-lamp-on.png",off:"/images/workspace/hero-day-lamp-off.png"},
+} as const;
+export type Theme=keyof typeof workspaceAssets;
+export const art=(theme:Theme,on:boolean)=>workspaceAssets[theme][on?"on":"off"];

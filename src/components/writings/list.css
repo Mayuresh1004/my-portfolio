@@ -1,3 +1,5 @@
+body:has(> main.writing-index) {display:flex;flex-direction:column;min-height:100dvh}
+body > main.writing-index {flex-grow:1}
 #writings,.writing-index {padding-bottom:var(--section-end)}
 #writings h2 {padding-bottom:8px}
 .writing-lead {display:flex;align-items:flex-end;justify-content:space-between}

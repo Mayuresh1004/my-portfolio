@@ -2,10 +2,13 @@
 
 import Image from "next/image";
 import {Pause, Play} from "lucide-react";
-import {useEffect,useSyncExternalStore,useRef,useState} from "react";
+import {useEffect,useLayoutEffect,useSyncExternalStore,useRef,useState} from "react";
 import {site} from "@/config/site";
+import {flushSync} from "react-dom";
+import {currentTheme,lamp,loadArt,migrateLamp,saveLamp} from "./artwork";
+import {registerWorkspace} from "./prepare";
 import {WorkspaceObjects} from "./workspace-objects";
-import {storageKey,sizes,art,scene,percentX,percentY,lightingMask} from "./config";
+import {sizes,art,scene,percentX,percentY,lightingMask} from "./config";
 import {rainController} from "./rain";
 import "./workspace.css";
 
@@ -58,10 +61,6 @@ function Ambience({paused}:{paused:boolean}) {
 }
 
 const subscribe=()=>()=>{};
-function initialLight(){
-  try {return !enabled.lamp || localStorage.getItem(storageKey)!=="off";}
-  catch {return true;}
-}
 
 export function HeroWorkspace(){
   const hydrated=useSyncExternalStore(subscribe,()=>true,()=>false);
@@ -80,42 +79,89 @@ export function HeroWorkspace(){
 }
 
 function Lighting() {
-  const [base]=useState(initialLight);
+  const surface=useRef<HTMLDivElement>(null);
+  const [theme,setTheme]=useState(currentTheme);
+  const [base,setBase]=useState(()=>lamp(theme));
   const [on,setOn]=useState(base);
   const [request,setRequest]=useState(false);
   const [ready,setReady]=useState(false);
-  const [fallback,setFallback]=useState(false);
   const [failed,setFailed]=useState(false);
   const [paused,setPaused]=useState(false);
 
+  useLayoutEffect(()=>{
+    migrateLamp();
+    const host=surface.current!;
+    let staged:ReturnType<typeof loadArt>|undefined;
+    let revision=0;
+    function prepare(light:boolean,intent:boolean){
+      const target=light?"light":"dark";
+      const value=lamp(target);
+      const connection=(navigator as Navigator & {connection?:{saveData?:boolean;effectiveType?:string}}).connection;
+      if(intent && (connection?.saveData || /2g/.test(connection?.effectiveType??""))) return;
+      if(staged?.theme!==target || staged.on!==value)
+        staged=loadArt(target,value,intent?"low":"high");
+      if(!intent) staged.image.fetchPriority="high";
+      return staged.ready;
+    }
+    async function show(initial=false){
+      const id=++revision;
+      const target=currentTheme();
+      const value=lamp(target);
+      let next=staged?.theme===target && staged.on===value?staged:loadArt(target,value,"high");
+      staged=undefined;
+      let ok=next.decoded || await next.ready;
+      if(id!==revision) return;
+      if(!ok){
+        next=loadArt(target,!value,"high");
+        ok=await next.ready;
+        if(id!==revision) return;
+        if(!ok && !host.firstChild){
+          next=loadArt(target,value,"high",true);
+          if(!await next.ready || id!==revision) return;
+        }
+      }
+      if(ok || !host.firstChild) host.replaceChildren(next.image);
+      if(initial && ok && next.on===value) return;
+      flushSync(()=>{
+        setTheme(target);setBase(next.on);setOn(next.on);
+        setRequest(false);setReady(false);setFailed(!ok || next.on!==value);
+      });
+    }
+    const change=()=>{void show();};
+    const unregister=registerWorkspace(prepare);
+    window.addEventListener("mayulabs:theme",change);
+    void show(true);
+    return ()=>{
+      revision++;
+      unregister();
+      window.removeEventListener("mayulabs:theme",change);
+    };
+  },[]);
+
   const alternate=ready && base!==on;
   function toggle(){
-    const next=!on;
+    if(theme!==currentTheme()) return;
     setRequest(true);
-    setOn(next);
-    try {localStorage.setItem(storageKey,next?"on":"off");} catch { /* Session only. */ }
+    setOn(!on);
+    saveLamp(theme,!on);
   }
   const PauseIcon=paused?Play:Pause;
   return <>
-    <div className="workspace-plane" data-warm={alternate?!base:base}>
-      <Image key={fallback?"original":String(base)} src={fallback?site.banner:art(base)}
-        alt={fallback?site.alt:"A developer’s desk overlooking Mumbai and the Bandra-Worli Sea Link at night."}
-        fill sizes={sizes} loading="eager" fetchPriority="high"
-        onError={()=>setFallback(true)}/>
-      {!fallback && <>
-        {request && !failed && <Image src={art(!base)} alt="" fill sizes={sizes}
-          className="workspace-light" style={{opacity:alternate?1:0,maskImage:lightingMask}}
-          loading="eager" fetchPriority="low" onLoad={()=>setReady(true)}
-          onError={()=>{
-            setFailed(true);setReady(false);setOn(base);
-            try {localStorage.setItem(storageKey,base?"on":"off");} catch { /* Session only. */ }
-          }}/>}
-        <Ambience paused={paused}/>
-        <WorkspaceObjects on={on} lampAvailable={!failed} toggle={toggle}
-          prepare={()=>setRequest(true)} paused={paused}/>
-      </>}
+    <div className="workspace-plane" data-warm={alternate?!base:base} data-scene={theme}>
+      <div ref={surface} className="workspace-art" role="img" aria-label="A developer’s desk overlooking Mumbai and the Bandra-Worli Sea Link."/>
+      {request && !failed && <Image key={theme} src={art(theme,!base)} alt="" fill sizes={sizes}
+        className="workspace-light" style={{opacity:alternate?1:0,maskImage:lightingMask}}
+        loading="eager" fetchPriority="low" onLoad={()=>setReady(true)}
+        onError={()=>{
+          if(theme!==currentTheme()) return;
+          setFailed(true);setReady(false);setOn(base);
+          saveLamp(theme,base);
+        }}/>}
+      <Ambience paused={paused}/>
+      <WorkspaceObjects on={on} lampAvailable={!failed} toggle={toggle}
+        prepare={()=>setRequest(true)} paused={paused}/>
     </div>
-    {!fallback && <button type="button" className="workspace-pause" aria-label={paused?"Play workspace animations":"Pause workspace animations"}
-      onClick={()=>setPaused(value=>!value)}><PauseIcon size={14} aria-hidden="true"/></button>}
+    <button type="button" className="workspace-pause" aria-label={paused?"Play workspace animations":"Pause workspace animations"}
+      onClick={()=>setPaused(value=>!value)}><PauseIcon size={14} aria-hidden="true"/></button>
   </>;
 }

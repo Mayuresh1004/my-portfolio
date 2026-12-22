@@ -50,3 +50,12 @@
   .workspace:hover .workspace-plane {transform:none}
   .workspace-pause,.ambience {display:none}
 }
+
+.workspace-art,.workspace-art img {position:absolute;inset:0;width:100%;height:100%}
+[data-scene=light] .coffee-steam {stroke:#e2e8eb;opacity:.85}
+[data-scene=light] .rack-led {transform:translateX(8px);filter:opacity(.72)}
+[data-scene=light] .terminal-caret {transform:translateX(1px)}
+:root[data-theme=light] .scene.workspace {background:linear-gradient(120deg,#937969,#bccbd4)}
+@media (prefers-reduced-motion:reduce) {
+  .scene.workspace .workspace-light {transition:none}
+}

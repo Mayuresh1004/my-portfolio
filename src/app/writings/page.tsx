@@ -10,15 +10,18 @@ import "@/components/projects/projects.css";
 export const metadata = {...pageMeta("writings"),robots:preview ? {index:false} : undefined};
 
 export default function Writings() {
-  const items = writings(true);
+  const published = writings();
+  const items = preview ? writings(true) : published;
   return <>
-    <Blog posts={writings()}/>
+    <Blog posts={published}/>
     <Navbar/>
     <main id="main-content" tabIndex={-1} className="writing-index">
       <Link href="/" className="home-link"><ArrowLeft size={15}/>Back to home</Link>
       <div className="writing-lead">
         <h1><span className="command" aria-hidden="true"><b>$</b> ls -la ./writings</span>Writings</h1>
-        <a href="/rss.xml" aria-label="Writings RSS feed" title="RSS feed"><Rss size={18}/></a>
+        {published.length > 0 && (
+          <a href="/rss.xml" aria-label="Writings RSS feed" title="RSS feed"><Rss size={18}/></a>
+        )}
       </div>
       <p>{introduction}</p>
       {items.length ? <Filters entries={items.map(item=>({
